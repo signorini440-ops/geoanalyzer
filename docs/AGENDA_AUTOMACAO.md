@@ -1,8 +1,8 @@
-# GeoAnalyzer — Agenda de desenvolvimento automático e melhoria contínua
-Versão inicial proposta. Este documento organiza a automação do desenvolvimento, não a automação dos dados ambientais em produção. Nenhum agendamento é ativado por este arquivo.
+# GeoAnalyzer: agenda de desenvolvimento
+Primeira versão. Trata das rotinas de desenvolvimento do projeto. A atualização automática de dados ambientais é outro assunto. Este arquivo não ativa nenhum agendamento.
 
 ## 1. Objetivo
-Executar tarefas pequenas aprovadas, testar, documentar, observar problemas e propor melhorias. O responsável humano aprova escopo, mudanças metodológicas, integração e publicação. Aprender Python, GIS e dados continua sendo objetivo do projeto. O Claude não treina seu próprio modelo: melhora o código e o processo de trabalho.
+Fazer tarefas pequenas e já aprovadas, testar, documentar, anotar problemas e sugerir melhorias. O responsável aprova escopo, mudanças de método, integração e publicação. O projeto continua servindo para aprender Python, GIS e dados. As rotinas melhoram o código e o jeito de trabalhar; o modelo do Claude não é treinado por elas.
 
 ## 2. Fonte de verdade e arquivos
 - CLAUDE.md: regras permanentes do projeto.
@@ -49,7 +49,7 @@ Iniciar por duas rotinas semanais se o plano de Claude estiver com uso limitado;
 ### Rotina de quarta: desenvolvimento funcional
 "Leia o estado atual do GeoAnalyzer e as regras permanentes. Verifique alterações desde a última execução e se há tarefa aprovada e pronta na fase atual. Respeite a prioridade definida no backlog e não duplique uma tarefa nem avance fases. Implemente uma tarefa pequena em branch própria, com critérios de aceite, testes, documentação e revisão do diff. Se houver trabalho em revisão que possa conflitar, não escreva código. Ao terminar, prepare entrega para revisão humana e explique o que o código faz. Não faça merge, não publique, não instale dependências sem aprovação e não altere metodologia GIS por conta própria."
 
-### Rotina de sexta: auditoria e automelhoria
+### Rotina de sexta: auditoria
 "Faça uma auditoria do GeoAnalyzer na versão integrada atual. Verifique os testes, erros reproduzíveis, cálculo de áreas e percentuais, CRS, validações, sobreposições, cobertura de dados, exports, regressões, qualidade de documentação, desempenho observado e segurança de uploads. Se o projeto ainda não tem uma função, marque como não aplicável; não invente execução. Liste até cinco achados por prioridade, com arquivo/teste/evidência, reprodução e sugestão de correção. Compare com o relatório anterior para identificar regressões. Não altere critérios de aceite, testes ou código principal; se uma correção já estiver explicitamente APROVADA e PRONTA, implemente no máximo uma em branch isolada, com testes. Caso contrário registre as propostas no backlog. Não altere CLAUDE.md nem permissões; sugira mudanças de processo para revisão."
 
 ### Rotina de domingo: produto e aprendizado

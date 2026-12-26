@@ -1,38 +1,38 @@
-# GeoAnalyzer — Especificação funcional e técnica
-Versão 0.1 | Documento inicial de desenvolvimento | 24/12/2026
+# GeoAnalyzer: especificação funcional e técnica
+Versão 0.1, de 24/12/2026
 
 ## 0. Como usar
-Documento de referência para desenvolvimento incremental no Claude Code. É um projeto proposto, não um sistema já construído. Os nomes de tecnologias, limites e estimativas abaixo são decisões iniciais revisáveis. Não iniciar todas as etapas simultaneamente. Executar uma fase, validar, documentar e só então avançar. Antes de adotar qualquer fonte externa, confirmar documentação, cobertura, licença, disponibilidade, método e versão do dado.
+Este documento orienta o desenvolvimento no Claude Code. O sistema descrito aqui ainda não existe. Tecnologias, limites e estimativas são um ponto de partida e podem mudar. Faça uma fase por vez: termine, valide, documente e só então passe para a próxima. Antes de usar uma fonte externa, confira documentação, cobertura, licença, disponibilidade, método e versão do dado.
 
-## 1. Visão e proposta de valor
-Construir um analisador geoespacial reutilizável para receber uma área de interesse (AOI), cruzar dados espaciais, calcular indicadores verificáveis, apresentar resultados em mapa e exportar uma análise auditável.
-Público inicial: profissional/estudante de Engenharia Ambiental e GIS que possui uma área e camadas locais. Público posterior: consultorias, planejamento municipal, agro e pesquisa. Não se trata de certificador ambiental, parecer jurídico ou substituto de vistoria.
-Problema central: reduzir tarefas manuais repetitivas de preparação, recorte, interseção, cálculo e organização de resultados sem perder rastreabilidade.
-Benefício profissional: aprender Python, GeoPandas, SQL, PostGIS, processamento de rasters, testes, automação, API e interfaces conforme a maturidade.
+## 1. O que é e para quem
+O GeoAnalyzer recebe uma área de interesse (AOI), cruza com outras camadas, calcula áreas e percentuais, mostra o resultado em um mapa e exporta tudo com os dados e parâmetros usados, para que outra pessoa possa conferir.
+Serve primeiro para quem estuda ou trabalha com Engenharia Ambiental e GIS e já tem a área e as camadas no computador. Mais tarde pode servir a consultorias, prefeituras, agro e pesquisa. Não emite certificado ambiental nem parecer jurídico e não substitui vistoria.
+Hoje, preparar, recortar, cruzar, calcular e organizar esses resultados é um trabalho manual e repetitivo. A ideia é encurtar esse caminho e manter o registro de como cada número foi obtido.
+O projeto também serve para aprender Python, GeoPandas, SQL, PostGIS, rasters, testes, automação, API e interfaces, conforme avança.
 
 ## 2. Escopo e releases
-### R0 — Fundação (sem interface)
+### R0: Fundação (sem interface)
 - Repositório, ambiente virtual, estrutura, configuração, README e testes.
 - Fixtures geométricas sintéticas com resultados previamente conhecidos.
 - Núcleo Python independente de interface, banco ou internet.
-### R1 — MVP local: diagnóstico vetorial
+### R1: MVP local: diagnóstico vetorial
 - Importar AOI poligonal e camada temática local em GeoJSON, com CRS conhecido.
 - Validar, reprojetar, unir AOI, recortar camada temática, calcular área total/coberta e percentual por classe.
 - Uma camada temática por execução e classe selecionada pelo usuário.
 - Mostrar mapa, tabela, gráfico simples, metadados e avisos.
 - Exportar CSV, GeoJSON (CRS de intercâmbio documentado) e JSON de metadados.
 - Uso individual, local, sem login, banco de dados servidor, APIs externas ou cobrança.
-### R2 — Ferramenta vetorial completa
+### R2: Ferramenta vetorial completa
 - GeoPackage, shapefile ZIP com validação de arquivos, camadas múltiplas, seleção de município de uma base local, desenho da AOI.
 - Pontos, linhas, buffers, cruzamentos, distâncias e sobreposições; escolha de parâmetros.
 - Exportar GeoPackage, PDF e pacote reproduzível.
-### R3 — Rasters e diagnóstico ambiental
+### R3: Rasters e diagnóstico ambiental
 - GeoTIFF, estatísticas zonais, classes raster, cobertura válida, NDVI em insumos adequados, comparações temporais.
 - Catálogo de bases públicas versionadas, primeiro por importação local; conectores automáticos apenas quando estáveis e autorizados.
-### R4 — Plataforma de dados
+### R4: Plataforma de dados
 - PostgreSQL/PostGIS, projetos persistentes, consultas executadas no banco, catálogo, jobs, histórico, cache.
-- API FastAPI, interface mais robusta se justificada, autorização/autenticação quando multiusuário.
-### R5 — Automação e publicação
+- API FastAPI, interface mais completa, se fizer falta, autorização/autenticação quando multiusuário.
+### R5: Automação e publicação
 - ETL incremental, logs, observabilidade, atualização programada, publicação e demonstração com dados públicos ou sintéticos.
 - Segurança de uploads, limites de uso, backups e procedimento de recuperação. Nenhum dado privado em repositório público.
 
@@ -42,7 +42,7 @@ Benefício profissional: aprender Python, GeoPandas, SQL, PostGIS, processamento
 3. Inspecionar prévia: tipo, CRS, número de elementos, extensão, áreas e alertas.
 4. Adicionar camada temática, conferir atributos e selecionar campo de categoria.
 5. Escolher tipo de análise, parâmetros (unidades, datas, distância, quando aplicável), e confirmar metodologia.
-6. Sistema valida geometria, CRS, extensão e qualidade; bloqueia entradas incompatíveis com mensagem acionável.
+6. Sistema valida geometria, CRS, extensão e qualidade; bloqueia entradas incompatíveis com mensagem que diga o que corrigir.
 7. Sistema reprojeta para análise, recorta, agrega e calcula dentro da AOI.
 8. Apresenta resultado, mapa com camadas alternáveis, tabela, gráfico, cobertura e avisos.
 9. Exporta resultados, parâmetros, data, fontes e metodologia.
@@ -129,11 +129,11 @@ Fontes candidatas a confirmar antes de integração. No MVP, não depender de AP
 Não coletar identificadores privados; preferir dados agregados ou públicos licenciados. Cada item do catálogo deve incluir provider, dataset_id, version, license, source_url, acquired_at, reference_period, coverage, CRS, resolution/scale, checksum, local_path/storage_uri, class_dictionary e limitations. Conectores devem respeitar autorizações, limites, termos e falhas; nunca inventar URL ou dado.
 
 ## 7. UX e interface
-Tela A — entrada: projeto/área, botão de upload, tipo aceito, tamanho máximo, demonstração sintética.
-Tela B — inspeção: prévia do mapa, sistema de coordenadas, extensão, número de feições, validação, seleção do campo de classes.
-Tela C — configuração: análise disponível, parâmetros, camada(s), unidades, metodologia resumida, execução.
-Tela D — resultados: área total, coberta e sem cobertura; tabela com classe/área/percentual; gráfico quando dados são mutuamente exclusivos; mapa com zoom e legenda; alertas, fontes e data.
-Tela E — exportação: CSV, GeoJSON, metadados; posteriormente PDF e GeoPackage.
+Tela A, entrada: projeto/área, botão de upload, tipo aceito, tamanho máximo, demonstração sintética.
+Tela B, inspeção: prévia do mapa, sistema de coordenadas, extensão, número de feições, validação, seleção do campo de classes.
+Tela C, configuração: análise disponível, parâmetros, camada(s), unidades, metodologia resumida, execução.
+Tela D, resultados: área total, coberta e sem cobertura; tabela com classe/área/percentual; gráfico quando dados são mutuamente exclusivos; mapa com zoom e legenda; alertas, fontes e data.
+Tela E, exportação: CSV, GeoJSON, metadados; posteriormente PDF e GeoPackage.
 Interface inicial clara, em português, responsiva para desktop; mapa visível sem depender de imagens externas. Mapas base opcionais conforme serviço/licença/atribuição. Estados vazios e mensagens de erro úteis. Não mostrar medidores ou botões fictícios.
 Relatório: identificação, objetivo, mapa/escala/legenda/norte quando apropriado, dados utilizados, metodologia, indicadores, limitações e anexos técnicos. Resultados demonstrativos rotulados como sintéticos.
 
@@ -280,7 +280,7 @@ F8: ETL, observabilidade, automatização, deploy.
 Após cada fase, explicar o código em linguagem simples, registrar o que aprendeu e fazer alteração curta manualmente. Não permitir que Claude Code esconda decisões ou invente testes.
 
 ## 17. Portfólio
-README em português e inglês, demo com dados sintéticos/públicos licenciados, diagrama, metodologia, como reproduzir, limitações, resultados testados, screenshots reais, instruções de execução. Publicar sem dados confidenciais; código e licença escolhidos conscientemente. Evidenciar contribuições próprias, testes, comparações com QGIS e documentação das decisões. GitHub Releases por versão.
+README em português e inglês, demo com dados sintéticos/públicos licenciados, diagrama, metodologia, como reproduzir, limitações, resultados testados, screenshots reais, instruções de execução. Publicar sem dados confidenciais; escolher a licença antes. Mostrar o que é contribuição própria, os testes, as comparações com QGIS e documentação das decisões. GitHub Releases por versão.
 Métricas de projeto: tempo de execução em benchmark, diferença entre resultado manual e automático, número de testes críticos, quantidade de formatos/operações realmente testados e tempo operacional economizado em comparação demonstrada. Não anunciar ganhos não medidos.
 
 ## 18. Primeira sessão no Claude Code

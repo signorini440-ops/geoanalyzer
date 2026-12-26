@@ -1,17 +1,20 @@
 # GeoAnalyzer
 
-Analisador geoespacial local, educativo e reproduzível. Vai receber uma área de interesse e uma
-camada temática, calcular quanto cada classe ocupa e exportar um resultado que dá para conferir.
+Você tem o contorno de uma área e um mapa de uso do solo. Quantos hectares são de vegetação,
+quantos de agropecuária e quanto da área ficou sem informação? O GeoAnalyzer vai responder isso a
+partir de dois arquivos GeoJSON, no seu computador.
 
-> **Situação: Fase 0 (fundação).** Ainda não há análise pronta para usar. Existem a estrutura, os
-> dados sintéticos com resultado conhecido e os testes. Veja o [plano](docs/PLANO.md).
+É um projeto de estudo em Python e GIS e ainda está no começo. Por enquanto o repositório tem a
+base do pacote, um conjunto de áreas inventadas com as respostas calculadas à mão e os testes que
+comparam uma coisa com a outra. A leitura dos arquivos é o próximo passo. O resto está no
+[plano](docs/PLANO.md).
 
-## Instalar
+## Como instalar
 
-Precisa de Python 3.12 ou mais novo. Testado em Linux com 3.12 e 3.13. A instalação usa a
-internet para baixar as bibliotecas; depois disso, tudo roda offline.
+Você precisa do Python 3.12 ou mais novo. Foi testado em Linux, com 3.12 e 3.13; no Windows ainda não.
+A internet só é usada para baixar as bibliotecas.
 
-Windows (PowerShell):
+No Windows (PowerShell):
 
 ```powershell
 py -m venv .venv
@@ -20,7 +23,7 @@ py -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
-Linux ou macOS:
+No Linux ou macOS:
 
 ```bash
 python3 -m venv .venv
@@ -29,24 +32,16 @@ python3 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-Resultado esperado: `24 passed`.
+No fim deve aparecer `24 passed`.
 
-## O que há aqui
+## Onde fica cada coisa
 
-| Caminho | Para que serve |
-|---|---|
-| `geoanalyzer/` | O pacote Python. Por enquanto só tem a versão. |
-| `tests/fixtures/gerar.py` | Desenha as áreas sintéticas. |
-| `tests/fixtures/sinteticas/` | As áreas, em GeoJSON. Nenhuma é um lugar real. |
-| `tests/fixtures/esperado.json` | Os resultados calculados à mão. |
-| `tests/test_*.py` | Os testes. |
-| `docs/PLANO.md` | Plano, riscos e decisões em aberto. |
-| `docs/DECISIONS.md` | O que já foi decidido e por quê. |
-| `docs/LEARNING.md` | Conceitos da fase e exercícios. |
-| `docs/ESPECIFICACAO.md` | A especificação completa. |
+- `geoanalyzer/`: o pacote. Hoje só tem o número da versão.
+- `tests/fixtures/gerar.py`: desenha as áreas de teste, que ficam em `tests/fixtures/sinteticas/`.
+- `tests/fixtures/esperado.json`: as respostas calculadas à mão.
+- `docs/`: o plano, as decisões, as anotações de estudo e a especificação.
 
-## Limitações
+## Cuidados
 
-- Não calcula nada para o usuário ainda. As contas dos testes usam GeoPandas diretamente.
-- As áreas são inventadas. Os números não descrevem nenhum lugar.
-- Não substitui parecer ambiental, jurídico ou vistoria.
+As áreas de teste são inventadas e os números delas não descrevem nenhum lugar. Mesmo quando
+estiver pronto, o GeoAnalyzer não substitui vistoria nem parecer ambiental ou jurídico.

@@ -1,4 +1,4 @@
-"""Sanidade do ambiente: o pacote instala e as bibliotecas geográficas funcionam offline."""
+"""Confere se o pacote instalou e se as bibliotecas geográficas funcionam sem internet."""
 
 from importlib.metadata import version
 

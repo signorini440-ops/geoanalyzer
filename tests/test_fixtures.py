@@ -1,7 +1,7 @@
-"""Confere as fixtures sintéticas contra resultados calculados à mão.
+"""Compara as áreas de teste com as respostas calculadas à mão.
 
-As contas aqui usam GeoPandas direto, de propósito. O núcleo que fará essas contas nasce nas
-Fases 1 e 2 e terá de chegar aos mesmos números.
+Aqui a conta é feita direto no GeoPandas. Quando o pacote souber calcular, na Fase 2, vai ter de
+chegar aos mesmos números.
 """
 
 import json

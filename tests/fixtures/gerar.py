@@ -1,7 +1,7 @@
-"""Gera as fixtures SINTÉTICAS (áreas inventadas) usadas nos testes.
+"""Desenha as áreas de teste. São sintéticas: nenhuma é um lugar real.
 
 As formas são desenhadas em metros, em SIRGAS 2000 / UTM 23S (EPSG:31983), e gravadas em
-graus (WGS84), que é a convenção do GeoJSON. A posição no mapa é arbitrária.
+graus (WGS84), que é a convenção do GeoJSON. A posição no mapa não significa nada.
 
 Uso, na raiz do projeto:  python tests/fixtures/gerar.py
 """
@@ -63,7 +63,7 @@ FIXTURES: dict[str, list[Feicao]] = {
     "tema_externo": [classe("vegetacao", retangulo(2000, 2400))],
     "tema_toque_borda": [classe("vegetacao", retangulo(1000, 1400))],
 }
-# Coordenadas em metros gravadas sem declarar o CRS: arquivo defeituoso, de propósito.
+# Coordenadas em metros gravadas sem declarar o CRS: o arquivo está errado de propósito.
 FIXTURES_SEM_CRS: dict[str, list[Feicao]] = {
     "aoi_metros_sem_crs": [({}, retangulo(0, 1000))],
 }
