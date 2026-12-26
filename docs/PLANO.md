@@ -41,7 +41,6 @@ não foram adicionados.
 2. **Tolerância numérica (antes da Fase 2).** Os testes usam 0,1 m². Recomendação: manter.
 3. **Repositório e licença.** Recomendação: repositório privado agora, público quando o MVP
    passar, licença MIT.
-4. **Imagens de satélite.** Ver abaixo.
 
 ## Diferença entre o objetivo do portfólio e a especificação
 
@@ -49,9 +48,9 @@ O objetivo do projeto pede sensoriamento remoto, com mapas, matriz de confusão 
 especificação, imagens só entram na R3, e nem ali há classificação de imagens ou matriz de
 confusão. Seguindo a ordem atual, elas só viriam depois de toda a R2.
 
-Recomendação: terminar o MVP (Fases 1 a 4) e, em seguida, antecipar um recorte pequeno da R3 com
-um estudo de classificação Sentinel-2 validado. R2, R4 e R5 ficariam para depois. Isso respeita a
-regra de não começar a R3 antes de validar a R1. **Não decidido: nada muda sem o responsável.**
+Decisão do responsável (2026-12-25): terminar o MVP (Fases 1 a 4) e, logo em seguida, antecipar um
+recorte pequeno da R3 com um estudo de classificação Sentinel-2 e medida de acerto. R2, R4, R5 e o
+restante da R3 ficam para depois. A R3 continua sem começar antes de a R1 estar validada.
 
 ## Critério de pronto da Fase 0
 
