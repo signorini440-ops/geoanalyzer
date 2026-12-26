@@ -25,3 +25,29 @@ o pedaço em comum uma vez só.
    de novo. O caso novo entra sozinho.
 
 Resposta do item 2: 250 × 1.000 = 250.000 m², ou 25 ha. Sobram 75 ha sem cobertura.
+
+## Fase 1
+
+**Exceção.** É como uma função diz que não conseguiu fazer o trabalho. `load_vector` levanta
+`ReadError` com a explicação, e quem chamou decide o que mostrar. Veja o `try` em
+`examples/conferir.py`.
+
+**Tipo.** Em `def class_fields(data: gpd.GeoDataFrame) -> list[str]`, dá para ler o que entra e o
+que sai sem abrir a função.
+
+**GeoDataFrame.** É uma tabela em que uma das colunas guarda geometrias. `data["classe"]` devolve
+as classes e `data.is_valid` testa cada polígono.
+
+**Atribuir CRS e transformar.** `set_crs` só cola uma etiqueta. `to_crs` refaz as coordenadas. Usar
+o primeiro no lugar do segundo põe a área no lugar errado.
+
+### Exercício (uns 30 minutos)
+
+1. Rode `examples/conferir.py` com `aoi_invalida.geojson`. Em [geojson.io](https://geojson.io), abra
+   o arquivo e ache o ponto onde o contorno se cruza.
+2. Em `geoanalyzer/config.py`, mude `max_features` para 1 e confira `tema_disjunto.geojson` como se
+   fosse a área. Leia a mensagem e desfaça.
+3. Em `tests/test_validation.py`, escreva um teste com três feições em que uma tem a classe `""`.
+   Quantas o aviso deve contar?
+
+Resposta do item 3: uma, com a mensagem começando em "1 de 3 feições".

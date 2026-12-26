@@ -11,3 +11,7 @@ As técnicas podem ser revistas a qualquer momento. As demais são do responsáv
 | 25/12/2026 | Estudo com satélite logo depois da primeira versão, antes da R2 | O portfólio precisa mostrar sensoriamento remoto | Responsável |
 | 25/12/2026 | Repositório privado no GitHub | Guardar o histórico e facilitar a revisão | Responsável |
 | 25/12/2026 | Textos reescritos em linguagem mais natural | Os anteriores soavam artificiais | Responsável |
+| 25/12/2026 | Fase 0 aprovada | Base testada e textos revistos | Responsável |
+| 25/12/2026 | O GeoJSON é aberto como JSON, sem o leitor do GeoPandas | Aquele leitor assume WGS84 sem avisar quando falta o CRS | Técnica |
+| 25/12/2026 | CRS antigo, declarado no arquivo e conhecido, é aceito com aviso | O arquivo diz qual é; ninguém está supondo | Técnica |
+| 25/12/2026 | Texto em branco conta como sem classe | Um espaço não é nome de classe | Técnica |

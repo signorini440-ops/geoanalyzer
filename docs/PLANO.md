@@ -8,8 +8,18 @@ Nesta fase entram o projeto instalável, as áreas de teste e os testes. Leitura
 para a Fase 1, e o cálculo para a Fase 2. As pastas da seção 9 da especificação vão aparecer
 conforme forem usadas, para não haver módulo vazio.
 
-O que falta: a revisão do responsável. A instalação do zero funcionou e os testes passaram em
-Python 3.12 e 3.13.
+Aprovada em 25/12/2026. A instalação do zero funcionou e os testes passaram em Python 3.12 e 3.13.
+
+## Fase 1: ler e conferir
+
+O programa lê a área e a camada temática e barra o que não serve. A meta da especificação é que
+entrada ruim não gere resultado. Para isso, o cálculo da Fase 2 só vai aceitar uma camada que
+passou pela conferência.
+
+Um arquivo gerado para teste, com 20 mil polígonos e 17 MB, levou menos de 1 segundo e usou cerca
+de 230 MB de memória. Os limites da especificação ficam como estão.
+
+O que falta: a revisão do responsável.
 
 ## Bibliotecas
 
@@ -27,7 +37,7 @@ Medidos no quadrado de teste, que tem 100 ha:
 
 | Problema | Quanto pesa | Quando resolver |
 |---|---|---|
-| Um GeoJSON sem CRS é lido como WGS84, sem aviso | Um arquivo em metros entrou com longitude 333000 | Fase 1: olhar o arquivo bruto e o limite das coordenadas |
+| Um GeoJSON sem CRS é lido como WGS84, sem aviso | Um arquivo em metros entrou com longitude 333000 | Resolvido na Fase 1 |
 | Gravar com poucas casas decimais muda a área | 25 m² a mais com 6 casas; 0,02 m² com 9 | Fase 4: escolher a precisão da exportação |
 | A projeção UTM deforma um pouco a área | 0,01% a menos aqui; na zona, de 0,08% a menos até 0,2% a mais | Fase 2: escolher o CRS e registrar a diferença |
 | Web Mercator aumenta a área | 19,6% a mais | A especificação já proíbe, e há um teste para isso |
