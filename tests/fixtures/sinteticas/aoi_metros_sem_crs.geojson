@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "origem": "sintetica"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              334000.0,
+              7394000.0
+            ],
+            [
+              334000.0,
+              7395000.0
+            ],
+            [
+              333000.0,
+              7395000.0
+            ],
+            [
+              333000.0,
+              7394000.0
+            ],
+            [
+              334000.0,
+              7394000.0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "origem": "sintetica"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [
+          [
+            -46.6361856198,
+            -23.5557823508
+          ],
+          [
+            -46.63609747,
+            -23.5557832784
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_nota": "Valores em hectares calculados À MÃO (largura x altura / 10000). Não gerar por código.",
+  "tema_disjunto": {
+    "classes": {"vegetacao": 40, "agropecuaria": 50},
+    "coberta": 90, "sem_cobertura": 10, "sobreposta": 0
+  },
+  "tema_sobreposto": {
+    "classes": {"vegetacao": 50, "agropecuaria": 50},
+    "coberta": 90, "sem_cobertura": 10, "sobreposta": 10
+  },
+  "tema_classe_nula": {
+    "classes": {"vegetacao": 40, "(sem classe)": 50},
+    "coberta": 90, "sem_cobertura": 10, "sobreposta": 0
+  },
+  "tema_externo": {
+    "classes": {"vegetacao": 0},
+    "coberta": 0, "sem_cobertura": 100, "sobreposta": 0
+  },
+  "tema_toque_borda": {
+    "classes": {"vegetacao": 0},
+    "coberta": 0, "sem_cobertura": 100, "sobreposta": 0
+  }
+}

@@ -1,0 +1,15 @@
+# Ambiente e caches
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Segredos
+.env
+
+# Dados e saídas locais: nunca versionar (podem ser privados ou grandes)
+data/
+outputs/
