@@ -39,8 +39,8 @@ não foram adicionados.
 1. **CRS de cálculo (antes da Fase 2).** Recomendação: SIRGAS 2000 / UTM da zona para AOI dentro
    de uma zona, e Brazil Albers (EPSG:10857), de área equivalente, para as demais.
 2. **Tolerância numérica (antes da Fase 2).** Os testes usam 0,1 m². Recomendação: manter.
-3. **Repositório e licença.** Recomendação: repositório privado agora, público quando o MVP
-   passar, licença MIT.
+3. **Licença e publicação.** O repositório privado já existe. Recomendação: público quando o MVP
+   passar, com licença MIT.
 
 ## Diferença entre o objetivo do portfólio e a especificação
 
