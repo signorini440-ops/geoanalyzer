@@ -1,12 +1,12 @@
 # GeoAnalyzer
 
 Você tem o contorno de uma área e um mapa de uso do solo. Quantos hectares são de vegetação,
-quantos de agropecuária e quanto da área ficou sem informação? O GeoAnalyzer vai responder isso a
+quantos de agropecuária e quanto da área ficou sem informação? O GeoAnalyzer responde isso a
 partir de dois arquivos GeoJSON, no seu computador.
 
-É um projeto de estudo em Python e GIS e ainda está no começo. Hoje ele lê os dois arquivos e diz
-se dá para usar ou o que precisa ser corrigido. O cálculo das áreas é o próximo passo. O resto está
-no [plano](docs/PLANO.md).
+É um projeto de estudo em Python e GIS e ainda está no começo. Hoje ele confere os dois
+arquivos, calcula as áreas e mostra uma tabela no terminal. O mapa e a tela são o próximo passo. O
+resto está no [plano](docs/PLANO.md).
 
 ## Como instalar
 
@@ -31,40 +31,46 @@ python3 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-No fim deve aparecer `74 passed`.
+No fim deve aparecer `148 passed`.
 
-## Como testar um arquivo
+## Como usar
 
 Os comandos abaixo são para Linux e macOS. No Windows, troque `.venv/bin/python` por
 `.venv\Scripts\python`.
 
 ```bash
-.venv/bin/python examples/conferir.py tests/fixtures/sinteticas/aoi_quadrada.geojson \
-    tests/fixtures/sinteticas/tema_classe_nula.geojson classe
+.venv/bin/python examples/analisar.py tests/fixtures/sinteticas/aoi_quadrada.geojson \
+    tests/fixtures/sinteticas/tema_disjunto.geojson classe
 ```
 
 O último argumento é o nome do campo que guarda a classe. A resposta deve ser:
 
 ```
-Área: pode usar
-  feições: 1 (Polygon)
-  CRS: EPSG:4326
-Camada: pode usar
-  feições: 2 (Polygon)
-  CRS: EPSG:4326
-  aviso: 1 de 2 feições estão sem classe em "classe". Elas serão contadas à parte.
+                              hectares         %
+agropecuaria                     50,00     50,00
+vegetacao                        40,00     40,00
+------------------------------------------------
+Coberto                          90,00     90,00
+Sem dados                        10,00     10,00
+Área total                      100,00    100,00
+
+CRS do cálculo: EPSG:31983. A área cabe em uma zona UTM.
 ```
 
-Com `aoi_metros_sem_crs.geojson` ou `aoi_invalida.geojson` ele recusa o arquivo e explica por quê.
-As regras estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+Para só conferir se os arquivos servem, use `examples/conferir.py` com os mesmos argumentos. Se
+houver problema, os dois explicam o que corrigir. Experimente com `aoi_metros_sem_crs.geojson`.
+As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 ## Onde fica cada coisa
 
 - `geoanalyzer/io/vector.py`: abre o arquivo.
-- `geoanalyzer/geo/crs.py`: descobre o CRS e confere as coordenadas.
+- `geoanalyzer/geo/crs.py`: descobre o CRS, confere as coordenadas e escolhe o CRS do cálculo.
 - `geoanalyzer/geo/validate.py`: decide se a camada serve.
+- `geoanalyzer/geo/vector.py`: une a área e recorta a camada.
+- `geoanalyzer/geo/metrics.py`: faz as contas.
+- `geoanalyzer/services/analysis.py`: junta tudo em uma análise.
 - `geoanalyzer/config.py`: limites de tamanho.
-- `examples/conferir.py`: o comando mostrado acima.
+- `examples/`: os dois comandos de terminal.
 - `tests/fixtures/gerar.py`: desenha as áreas de teste, que ficam em `tests/fixtures/sinteticas/`.
 - `tests/fixtures/esperado.json`: as respostas calculadas à mão.
 - `docs/`: o plano, as decisões, as regras de validação, as anotações de estudo e a especificação.

@@ -15,3 +15,7 @@ class CrsError(GeoAnalyzerError):
 
 class ValidationError(GeoAnalyzerError):
     """O arquivo abriu, mas o conteúdo não serve para a análise."""
+
+
+class CalculationError(GeoAnalyzerError):
+    """As áreas calculadas não fecham entre si. O resultado não pode ser usado."""

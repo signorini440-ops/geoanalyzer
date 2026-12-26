@@ -51,3 +51,29 @@ o primeiro no lugar do segundo põe a área no lugar errado.
    Quantas o aviso deve contar?
 
 Resposta do item 3: uma, com a mensagem começando em "1 de 3 feições".
+
+## Fase 2
+
+**Interseção.** É o pedaço que duas formas têm em comum. O recorte da camada pela área é uma
+interseção para cada polígono.
+
+**Agrupar.** `aggregate_by_class` junta os polígonos da mesma classe em um dicionário e une cada
+grupo. A união vem antes da área para não contar duas vezes o que se repete.
+
+**Projeção e área.** Nenhum mapa plano mostra a Terra sem deformar. O UTM erra pouco dentro da zona
+dele, e o Web Mercator erra cerca de 20% na altura de São Paulo.
+
+**Conferir com outro método.** `tests/test_metrics.py` conta quadradinhos de 10 m em uma matriz. Se
+dois caminhos bem diferentes chegam ao mesmo número, fica difícil os dois estarem errados.
+
+### Exercício (uns 40 minutos)
+
+1. Rode `examples/analisar.py` com `tema_sobreposto.geojson`. As classes somam 100%, mas ainda há 10%
+   sem dados. Explique por quê.
+2. Em `geoanalyzer/geo/vector.py`, troque `aoi.geometry.union_all()` por `aoi.geometry.iloc[0]`. Rode
+   os testes, veja quais falham e desfaça.
+3. Abra `aoi_quadrada.geojson` e `tema_disjunto.geojson` no QGIS. Meça a área de cada classe com
+   `area(transform($geometry, 'EPSG:4326', 'EPSG:31983')) / 10000` e compare com o programa.
+
+Resposta do item 1: 10 ha têm as duas classes ao mesmo tempo e entram na conta de cada uma. As
+classes somam 100 ha, mas ocupam 90.

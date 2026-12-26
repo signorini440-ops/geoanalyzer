@@ -1,15 +1,24 @@
-"""Descobre o CRS de um GeoJSON e confere se as coordenadas combinam com ele."""
+"""Descobre o CRS do arquivo, confere as coordenadas e escolhe o CRS do cálculo."""
 
 import math
 from typing import Any
 
 import geopandas as gpd
+import shapely
 from pyproj import CRS, Transformer
+from pyproj.aoi import AreaOfInterest
+from pyproj.database import query_utm_crs_info
 from pyproj.exceptions import CRSError as ProjError
 
 from geoanalyzer.exceptions import CrsError
 
 WGS84 = CRS.from_epsg(4326)
+BRAZIL_ALBERS = CRS.from_epsg(10857)
+WORLD_EQUAL_AREA = CRS.from_epsg(6933)
+SAME_POSITION_DATUMS = ("World Geodetic System 1984", "Sistema de Referencia Geocentrico")
+# Uma reta em graus vira curva em metros. Arestas maiores que isto (cerca de 1 km) ganham pontos
+# no meio, para o contorno continuar no mesmo lugar depois da projeção.
+MAX_SEGMENT_DEGREES = 0.01
 
 
 def crs_from_geojson(content: dict[str, Any]) -> tuple[CRS, list[str]]:
@@ -74,3 +83,68 @@ def check_extent(data: gpd.GeoDataFrame) -> list[str]:
     if west < area.west or east > area.east or south < area.south or north > area.north:
         return [f"Parte dos dados está fora da região indicada para o CRS {crs.name}."]
     return []
+
+
+def choose_analysis_crs(aoi: gpd.GeoDataFrame) -> tuple[CRS, str]:
+    """Escolhe um CRS em metros para a área e explica a escolha."""
+    west, south, east, north = (float(v) for v in aoi.to_crs(WGS84).total_bounds)
+    bounds = AreaOfInterest(west, south, east, north)
+
+    for datum in ("SIRGAS 2000", "WGS 84"):
+        options = query_utm_crs_info(datum_name=datum, area_of_interest=bounds, contains=True)
+        if options:
+            hemisphere = "N" if (south + north) / 2 >= 0 else "S"
+            best = next((o for o in options if o.name.endswith(hemisphere)), options[0])
+            return CRS.from_epsg(best.code), "A área cabe em uma zona UTM."
+
+    if _contains(BRAZIL_ALBERS, bounds):
+        reason = "A área passa de uma zona UTM. Foi usada uma projeção do Brasil que preserva área."
+        return BRAZIL_ALBERS, reason
+    if _contains(WORLD_EQUAL_AREA, bounds):
+        reason = "A área passa de uma zona UTM. Foi usada uma projeção mundial que preserva área."
+        return WORLD_EQUAL_AREA, reason
+    raise CrsError("A área está perto demais dos polos para as projeções disponíveis.")
+
+
+def _contains(crs: CRS, bounds: AreaOfInterest) -> bool:
+    area = crs.area_of_use
+    return (
+        area.west <= bounds.west_lon_degree
+        and area.east >= bounds.east_lon_degree
+        and area.south <= bounds.south_lat_degree
+        and area.north >= bounds.north_lat_degree
+    )
+
+
+def parse_target_crs(value: str | int) -> CRS:
+    """Lê o CRS pedido pelo usuário. Só aceita CRS projetado em metros."""
+    try:
+        crs = CRS.from_user_input(value)
+    except ProjError as error:
+        raise CrsError(f"Não reconheço o CRS de cálculo {value!r}.") from error
+    if not crs.is_projected or {axis.unit_name for axis in crs.axis_info} != {"metre"}:
+        raise CrsError(f"O CRS de cálculo precisa ser projetado e em metros. {crs.name} não é.")
+    return crs
+
+
+def reproject(data: gpd.GeoDataFrame, crs: CRS) -> gpd.GeoDataFrame:
+    """Leva os dados para o CRS do cálculo, mantendo o contorno no lugar."""
+    if CRS(data.crs).equals(crs):
+        return data
+    if CRS(data.crs).is_geographic:
+        data = data.set_geometry(data.geometry.segmentize(MAX_SEGMENT_DEGREES))
+    projected = data.to_crs(crs)
+    if not shapely.is_valid(projected.geometry.values).all():
+        raise CrsError(
+            f"Um polígono ficou inválido ao passar para {crs.name}. "
+            "Ele pode ser grande demais para essa projeção ou ter partes quase coladas."
+        )
+    return projected
+
+
+def datum_warning(crs: CRS, name: str) -> list[str]:
+    """Avisa quando o arquivo usa um datum antigo, como SAD69 ou Córrego Alegre."""
+    datum = CRS(crs).geodetic_crs.datum.name
+    if datum.startswith(SAME_POSITION_DATUMS):
+        return []
+    return [f"{name} usa o datum {datum}. A conversão pode deslocar os dados em alguns metros."]

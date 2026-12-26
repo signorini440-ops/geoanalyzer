@@ -19,6 +19,15 @@ passou pela conferência.
 Um arquivo gerado para teste, com 20 mil polígonos e 17 MB, levou menos de 1 segundo e usou cerca
 de 230 MB de memória. Os limites da especificação ficam como estão.
 
+Aprovada em 25/12/2026.
+
+## Fase 2: calcular
+
+O programa une a área, recorta a camada e calcula hectares e percentuais por classe, a parte sem
+dados e a sobreposição. As regras estão em [METHODOLOGY.md](METHODOLOGY.md).
+
+Um teste com 20 mil polígonos levou menos de 2 segundos, da leitura ao resultado.
+
 O que falta: a revisão do responsável.
 
 ## Bibliotecas
@@ -39,15 +48,12 @@ Medidos no quadrado de teste, que tem 100 ha:
 |---|---|---|
 | Um GeoJSON sem CRS é lido como WGS84, sem aviso | Um arquivo em metros entrou com longitude 333000 | Resolvido na Fase 1 |
 | Gravar com poucas casas decimais muda a área | 25 m² a mais com 6 casas; 0,02 m² com 9 | Fase 4: escolher a precisão da exportação |
-| A projeção UTM deforma um pouco a área | 0,01% a menos aqui; na zona, de 0,08% a menos até 0,2% a mais | Fase 2: escolher o CRS e registrar a diferença |
+| A projeção UTM deforma um pouco a área | 0,01% a menos aqui; na zona, de 0,08% a menos até 0,2% a mais | Resolvido na Fase 2: a diferença é medida em cada análise |
 | Web Mercator aumenta a área | 19,6% a mais | A especificação já proíbe, e há um teste para isso |
 
 ## O que falta decidir
 
-1. **CRS dos cálculos, antes da Fase 2.** Sugestão: SIRGAS 2000 / UTM quando a área cabe em uma
-   zona e Brazil Albers (EPSG:10857), que preserva área, nos outros casos.
-2. **Tolerância, antes da Fase 2.** Os testes aceitam diferença de 0,1 m². Sugestão: manter.
-3. **Licença e publicação.** Sugestão: abrir o repositório quando a primeira versão estiver pronta,
+1. **Licença e publicação.** Sugestão: abrir o repositório quando a primeira versão estiver pronta,
    com licença MIT.
 
 ## Imagens de satélite
