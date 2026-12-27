@@ -31,3 +31,10 @@ As técnicas podem ser revistas a qualquer momento. As demais são do responsáv
 | 27/12/2026 | O mapa pronto é medido de novo antes de sair | Trocar de projeção e arredondar poderia mudar a área sem ninguém ver | Técnica |
 | 27/12/2026 | Gravar nunca substitui um arquivo existente | Evita perder um resultado antigo | Técnica |
 | 27/12/2026 | Cada fase vem com uma aula detalhada | Aprender com o projeto | Responsável |
+| 27/12/2026 | Fase 4 aprovada e início do estudo com satélite | Exportação testada | Responsável |
+| 27/12/2026 | Estudo em pasta própria, com bibliotecas à parte | O programa principal continua pequeno e sem internet | Técnica |
+| 27/12/2026 | Região de sete quadros no interior de São Paulo, ano de 2022 | Um município só tem poucos pontos conferidos: Rio Claro tem sete | Técnica |
+| 27/12/2026 | Pontos do MapBiomas como referência | São vistos por três analistas, livres para uso com citação, e não saem de outro modelo | Técnica |
+| 27/12/2026 | Teste em blocos de 0,25 grau | Pontos vizinhos se parecem; separar por bloco evita um acerto inflado | Técnica |
+| 27/12/2026 | Modelo fixado antes de ver o acerto, sem ajuste depois | Ajustar olhando o teste melhora o número sem melhorar o mapa | Técnica |
+| 27/12/2026 | O desconto de 1000 é decidido pela imagem, e não pelo aviso do catálogo | O aviso está errado em uma das 77 cenas | Técnica |

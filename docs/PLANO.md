@@ -52,8 +52,7 @@ o projeto passou para a versão 0.1.0.
 Além dos testes, 150 mapas sorteados foram exportados e lidos de volta. Todos ficaram com polígonos
 válidos e com a mesma área da tabela.
 
-O que falta: a revisão do responsável. Antes de divulgar, falta comparar um caso real no QGIS e
-testar no Windows.
+Aprovada em 27/12/2026. Antes de divulgar, falta comparar um caso real no QGIS e testar no Windows.
 
 ## Bibliotecas
 
@@ -88,3 +87,8 @@ especificação deixa as imagens para a R3 e não fala em classificar imagens.
 
 Decisão de 25/12/2026: depois das Fases 1 a 4, fazer um estudo pequeno de classificação com
 Sentinel-2 e medir o acerto. R2, R4, R5 e o restante da R3 ficam para depois.
+
+O estudo está em [estudo_satelite](../estudo_satelite/README.md). O modelo acertou 71% de 786 pontos
+do interior de São Paulo que não tinha visto, e depois mapeou Rio Claro. Os hectares saíram do
+GeoAnalyzer. O estudo usa a internet e bibliotecas próprias; o programa principal continua sem as duas
+coisas. O que falta: a revisão do responsável.

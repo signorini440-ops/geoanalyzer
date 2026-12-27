@@ -13,3 +13,8 @@ build/
 # Dados e saídas locais: nunca versionar (podem ser privados ou grandes)
 data/
 outputs/
+
+# Estudo com satélite: o que é grande fica fora e volta ao rodar os passos
+estudo_satelite/baixados/
+estudo_satelite/resultados/*.geojson
+estudo_satelite/resultados/geoanalyzer/*_mapa.geojson

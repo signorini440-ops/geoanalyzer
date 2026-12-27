@@ -1,0 +1,787 @@
+id,lon,lat,classe,concordancia,borda,previsto,bloco
+20639,-47.626,-23.133,Pastagem e campo,3,0,Pastagem e campo,0
+20649,-47.844,-21.816,Outras lavouras,2,1,Cana,1
+20694,-47.129,-23.473,Pastagem e campo,3,0,Pastagem e campo,2
+20709,-47.693,-23.4,Pastagem e campo,2,0,Outras lavouras,3
+20757,-47.362,-21.313,Pastagem e campo,3,0,Outras lavouras,4
+20777,-47.482,-21.34,Pastagem e campo,1,1,Floresta,4
+20873,-47.791,-21.547,Cana,3,1,Cana,5
+20896,-47.514,-22.422,Floresta,3,0,Floresta,6
+21007,-47.416,-22.264,Cana,1,0,Pastagem e campo,7
+21086,-47.204,-23.369,Pastagem e campo,3,0,Pastagem e campo,2
+21098,-47.504,-20.874,Cana,1,1,Cana,8
+21110,-47.019,-22.518,Outras lavouras,1,0,Pastagem e campo,9
+21111,-47.73,-23.274,Silvicultura,1,0,Floresta,3
+21131,-47.621,-22.222,Floresta,2,0,Floresta,10
+21167,-47.29,-22.237,Pastagem e campo,3,1,Pastagem e campo,11
+21283,-47.998,-23.699,Pastagem e campo,2,0,Pastagem e campo,12
+21323,-47.74,-23.45,Outras lavouras,3,0,Pastagem e campo,3
+44209,-48.86,-24.415,Pastagem e campo,3,0,Cana,13
+44330,-48.481,-23.517,Pastagem e campo,3,0,Pastagem e campo,14
+44525,-48.367,-21.817,Outras lavouras,2,0,Cana,15
+44543,-48.603,-23.773,Pastagem e campo,1,1,Pastagem e campo,16
+44576,-48.041,-22.344,Cana,3,0,Cana,17
+44596,-48.799,-21.03,Cana,3,0,Cana,18
+44715,-49.04,-21.302,Silvicultura,2,1,Silvicultura,19
+44723,-48.05,-21.361,Cana,3,0,Cana,20
+44730,-48.594,-23.146,Pastagem e campo,3,0,Cana,21
+44744,-48.814,-21.921,Pastagem e campo,3,1,Cana,22
+44858,-48.851,-21.159,Cana,3,0,Cana,18
+44890,-49.05,-21.929,Cana,3,0,Cana,23
+44900,-48.753,-24.316,Silvicultura,3,0,Silvicultura,13
+44940,-48.684,-21.502,Outras lavouras,1,0,Pastagem e campo,24
+44990,-48.245,-21.594,Pastagem e campo,3,0,Outras lavouras,25
+45169,-48.715,-22.055,Cana,1,1,Outras lavouras,26
+45230,-48.861,-23.065,Cana,2,0,Cana,27
+45236,-48.348,-23.936,Silvicultura,3,0,Silvicultura,28
+45259,-48.975,-21.615,Outras lavouras,1,1,Cana,29
+45356,-48.797,-22.29,Cana,2,0,Outras lavouras,30
+45373,-48.059,-22.159,Outras lavouras,2,0,Floresta,31
+45384,-48.736,-22.777,Cana,1,0,Cana,32
+45411,-48.833,-23.074,Floresta,2,1,Floresta,27
+45417,-48.494,-23.191,Silvicultura,3,0,Silvicultura,33
+45438,-47.147,-22.964,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,34
+45589,-47.64,-21.403,Cana,3,0,Cana,35
+45700,-47.709,-21.668,Silvicultura,3,0,Silvicultura,36
+46006,-47.401,-21.7,Cana,3,0,Cana,37
+46113,-47.819,-21.006,Cana,3,0,Cana,38
+46203,-47.557,-23.497,Outras lavouras,2,1,Floresta,3
+46204,-47.815,-21.607,Floresta,3,0,Floresta,5
+46226,-48.829,-20.823,Água,3,0,Água,39
+46290,-48.038,-21.603,Cana,2,0,Cana,25
+46349,-48.523,-24.092,Floresta,2,1,Floresta,40
+46368,-48.829,-24.249,Pastagem e campo,3,0,Outras lavouras,41
+46377,-48.633,-22.353,Cana,2,0,Pastagem e campo,42
+46471,-48.439,-21.182,Pastagem e campo,1,1,Pastagem e campo,43
+46483,-48.777,-23.297,Água,3,0,Água,44
+46510,-48.256,-21.65,Outras lavouras,2,1,Cana,45
+46548,-48.39,-23.032,Floresta,3,0,Floresta,33
+46640,-48.146,-22.004,Outras lavouras,2,0,Cana,31
+46680,-48.149,-23.304,Pastagem e campo,3,0,Pastagem e campo,46
+46715,-48.451,-21.674,Cana,2,0,Cana,45
+46768,-48.414,-21.405,Cana,3,0,Cana,47
+46800,-48.44,-22.562,Pastagem e campo,2,1,Pastagem e campo,48
+46904,-48.348,-22.982,Floresta,3,0,Floresta,49
+46960,-48.607,-23.441,Outras lavouras,2,0,Outras lavouras,50
+46994,-48.171,-24.243,Floresta,3,0,Floresta,51
+47051,-47.844,-21.896,Pastagem e campo,3,0,Pastagem e campo,1
+47102,-47.951,-23.222,Área urbana ou solo exposto,3,1,Cana,52
+47132,-47.128,-21.143,Pastagem e campo,2,1,Cana,53
+47163,-47.636,-23.097,Floresta,3,1,Floresta,0
+47188,-47.382,-22.522,Outras lavouras,2,0,Cana,54
+47253,-47.993,-22.668,Água,2,0,Água,55
+47280,-47.034,-23.48,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,2
+47370,-47.831,-21.699,Cana,2,0,Cana,5
+47446,-47.48,-22.688,Outras lavouras,3,0,Outras lavouras,54
+47460,-47.334,-22.277,Cana,3,0,Cana,7
+47653,-47.944,-23.354,Outras lavouras,2,0,Cana,56
+47973,-48.0,-21.545,Pastagem e campo,3,0,Pastagem e campo,5
+48104,-47.64,-20.897,Silvicultura,2,0,Silvicultura,8
+48300,-47.953,-22.219,Silvicultura,3,0,Silvicultura,57
+48463,-47.862,-22.277,Silvicultura,3,0,Floresta,58
+48705,-48.956,-24.179,Silvicultura,3,0,Silvicultura,41
+48716,-48.412,-22.961,Área urbana ou solo exposto,2,1,Pastagem e campo,49
+48725,-49.0,-23.341,Água,3,0,Água,44
+48732,-48.741,-22.824,Pastagem e campo,3,0,Pastagem e campo,32
+48817,-48.495,-21.427,Cana,2,0,Cana,47
+48829,-48.469,-21.715,Outras lavouras,1,0,Pastagem e campo,45
+48899,-48.4,-21.684,Cana,3,0,Cana,45
+48901,-48.563,-20.947,Floresta,2,1,Floresta,59
+48951,-48.256,-24.042,Silvicultura,3,0,Silvicultura,60
+49041,-48.325,-23.202,Floresta,1,1,Floresta,33
+49060,-48.776,-24.247,Silvicultura,3,0,Floresta,41
+49077,-48.289,-22.988,Floresta,3,0,Floresta,49
+49158,-48.646,-23.159,Outras lavouras,3,0,Cana,21
+49183,-48.808,-24.124,Outras lavouras,2,0,Outras lavouras,41
+49221,-48.504,-21.217,Pastagem e campo,3,0,Pastagem e campo,61
+49229,-48.235,-23.197,Pastagem e campo,1,0,Floresta,62
+49262,-48.481,-22.486,Cana,3,0,Cana,63
+49324,-49.042,-22.149,Pastagem e campo,3,0,Pastagem e campo,64
+49501,-48.836,-24.365,Silvicultura,3,0,Silvicultura,13
+49703,-48.412,-22.674,Cana,2,0,Cana,48
+49777,-48.552,-20.786,Cana,2,0,Cana,59
+49827,-48.118,-21.552,Outras lavouras,1,1,Outras lavouras,25
+49925,-48.199,-21.996,Floresta,3,0,Floresta,65
+49977,-48.048,-22.339,Cana,2,0,Cana,17
+50053,-48.185,-21.115,Cana,2,1,Cana,66
+50097,-48.868,-22.519,Cana,3,0,Cana,67
+50151,-48.564,-23.056,Silvicultura,2,0,Silvicultura,21
+50157,-48.659,-22.232,Cana,2,1,Floresta,26
+54379,-48.969,-21.516,Pastagem e campo,2,0,Outras lavouras,29
+54400,-48.803,-22.554,Outras lavouras,1,1,Floresta,67
+54667,-48.764,-22.979,Cana,2,0,Cana,68
+55009,-48.719,-21.837,Pastagem e campo,1,0,Pastagem e campo,69
+55463,-48.622,-22.784,Silvicultura,3,0,Silvicultura,32
+55550,-48.938,-22.539,Silvicultura,3,0,Silvicultura,67
+55560,-48.841,-21.817,Cana,2,0,Outras lavouras,22
+55653,-48.39,-21.516,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,45
+55746,-48.771,-21.276,Outras lavouras,3,0,Floresta,70
+55791,-47.166,-21.251,Pastagem e campo,3,0,Pastagem e campo,71
+55796,-47.244,-22.509,Cana,2,0,Cana,9
+56196,-47.933,-22.994,Pastagem e campo,3,0,Pastagem e campo,72
+56281,-47.466,-21.239,Floresta,3,0,Floresta,73
+56310,-47.556,-22.142,Cana,3,0,Cana,10
+56580,-47.997,-22.783,Outras lavouras,2,0,Cana,72
+56650,-47.914,-23.54,Pastagem e campo,3,0,Pastagem e campo,12
+57083,-47.145,-21.341,Floresta,2,1,Floresta,71
+57101,-47.186,-22.538,Pastagem e campo,3,1,Pastagem e campo,9
+57419,-47.798,-22.538,Silvicultura,2,1,Pastagem e campo,55
+57822,-47.705,-22.25,Pastagem e campo,1,0,Pastagem e campo,10
+57825,-47.993,-23.559,Outras lavouras,3,0,Outras lavouras,12
+57877,-47.591,-21.544,Silvicultura,3,0,Floresta,36
+57957,-48.781,-22.342,Pastagem e campo,2,0,Cana,30
+58192,-49.048,-22.195,Pastagem e campo,2,0,Pastagem e campo,64
+58547,-48.586,-22.328,Cana,3,0,Cana,42
+58878,-47.111,-21.775,Floresta,1,0,Floresta,74
+58986,-47.304,-22.557,Pastagem e campo,2,1,Pastagem e campo,54
+59223,-47.33,-22.643,Área urbana ou solo exposto,1,0,Área urbana ou solo exposto,54
+59315,-47.781,-21.958,Cana,2,0,Cana,1
+59426,-47.255,-22.047,Pastagem e campo,1,1,Pastagem e campo,11
+59495,-47.589,-21.58,Silvicultura,3,0,Silvicultura,36
+59626,-47.009,-23.396,Área urbana ou solo exposto,2,0,Área urbana ou solo exposto,2
+59710,-47.449,-21.442,Cana,1,0,Cana,4
+59736,-47.066,-21.908,Silvicultura,1,0,Floresta,74
+59771,-47.568,-21.351,Silvicultura,3,0,Floresta,35
+59857,-47.242,-22.311,Cana,2,0,Cana,75
+60256,-48.575,-23.94,Outras lavouras,3,0,Cana,16
+60336,-48.915,-24.31,Silvicultura,3,0,Silvicultura,13
+60379,-49.019,-23.176,Pastagem e campo,3,0,Pastagem e campo,76
+60530,-48.034,-21.802,Silvicultura,2,0,Silvicultura,65
+60634,-48.048,-22.871,Floresta,2,0,Floresta,77
+60665,-48.994,-24.364,Silvicultura,3,0,Outras lavouras,13
+75323,-48.839,-21.451,Cana,1,0,Cana,70
+75328,-48.049,-21.483,Pastagem e campo,3,0,Pastagem e campo,20
+75333,-48.571,-20.891,Cana,2,0,Cana,59
+75341,-48.589,-21.355,Outras lavouras,3,0,Pastagem e campo,78
+75342,-48.316,-23.185,Silvicultura,3,0,Pastagem e campo,33
+75346,-48.293,-21.955,Cana,1,0,Cana,15
+75352,-48.834,-20.917,Cana,3,0,Cana,39
+75355,-48.046,-21.286,Outras lavouras,2,0,Cana,20
+75359,-48.934,-20.875,Outras lavouras,3,0,Floresta,39
+75369,-48.561,-20.855,Cana,3,0,Cana,59
+75371,-48.425,-21.731,Outras lavouras,2,0,Floresta,45
+75376,-48.179,-21.441,Pastagem e campo,1,1,Pastagem e campo,20
+75380,-48.647,-21.624,Cana,2,0,Área urbana ou solo exposto,24
+75383,-48.982,-21.631,Outras lavouras,2,0,Cana,29
+75385,-48.97,-20.884,Cana,3,0,Cana,39
+75390,-48.341,-20.805,Cana,3,0,Cana,79
+75391,-48.61,-20.822,Cana,2,0,Cana,59
+75402,-48.953,-21.809,Cana,2,0,Cana,22
+75404,-48.761,-21.897,Água,3,0,Água,22
+75405,-48.176,-20.967,Cana,3,0,Cana,80
+75408,-48.375,-20.926,Cana,2,0,Cana,79
+75418,-48.028,-21.167,Área urbana ou solo exposto,2,0,Área urbana ou solo exposto,66
+75431,-48.263,-21.221,Cana,3,0,Cana,43
+75435,-48.371,-21.942,Cana,3,0,Cana,15
+75439,-48.644,-21.997,Outras lavouras,2,0,Área urbana ou solo exposto,69
+75444,-48.32,-21.808,Cana,2,0,Cana,15
+75448,-48.775,-21.55,Cana,3,0,Outras lavouras,29
+75449,-48.685,-21.389,Floresta,3,1,Outras lavouras,78
+75450,-48.345,-21.169,Outras lavouras,2,0,Cana,43
+75459,-48.584,-21.105,Outras lavouras,1,0,Outras lavouras,61
+75469,-48.412,-20.905,Outras lavouras,2,0,Cana,79
+75472,-48.114,-20.865,Cana,2,0,Cana,80
+75475,-48.001,-22.493,Floresta,2,1,Floresta,17
+75478,-48.321,-21.588,Cana,2,0,Cana,45
+75484,-48.206,-21.486,Cana,2,0,Outras lavouras,20
+75497,-48.06,-20.896,Outras lavouras,2,0,Cana,80
+75503,-49.023,-20.966,Área urbana ou solo exposto,2,1,Cana,81
+75510,-48.943,-21.565,Cana,2,1,Pastagem e campo,29
+75514,-48.876,-21.042,Cana,3,0,Cana,18
+75517,-48.455,-20.917,Pastagem e campo,1,0,Pastagem e campo,79
+75520,-48.775,-24.361,Floresta,3,0,Floresta,13
+75522,-48.556,-20.836,Cana,3,0,Área urbana ou solo exposto,59
+75525,-48.788,-21.029,Pastagem e campo,2,1,Pastagem e campo,18
+75546,-48.131,-21.927,Cana,2,0,Cana,65
+75548,-48.874,-21.405,Floresta,2,0,Floresta,70
+75549,-48.631,-21.746,Floresta,3,0,Pastagem e campo,24
+75552,-48.803,-21.528,Outras lavouras,1,0,Outras lavouras,29
+75564,-48.724,-21.528,Cana,1,0,Cana,24
+75569,-48.637,-21.716,Cana,2,0,Cana,24
+75576,-49.015,-21.116,Cana,3,0,Cana,82
+75578,-48.148,-21.185,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,66
+75580,-49.013,-21.789,Cana,3,0,Cana,23
+75583,-48.974,-20.946,Cana,3,0,Cana,39
+75585,-48.495,-22.889,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,49
+75587,-48.348,-22.466,Pastagem e campo,2,0,Outras lavouras,63
+75590,-48.061,-21.262,Cana,2,0,Cana,20
+75591,-48.087,-21.474,Pastagem e campo,3,0,Pastagem e campo,20
+75592,-48.929,-21.556,Outras lavouras,1,0,Outras lavouras,29
+75599,-48.929,-21.112,Cana,3,1,Pastagem e campo,18
+75605,-48.229,-21.259,Pastagem e campo,2,0,Pastagem e campo,20
+75611,-48.812,-24.422,Silvicultura,3,0,Silvicultura,13
+75612,-48.393,-21.42,Cana,2,0,Cana,47
+75617,-48.851,-21.994,Outras lavouras,1,0,Cana,22
+75619,-48.313,-21.588,Cana,1,0,Cana,45
+75627,-49.0,-21.428,Cana,2,0,Cana,70
+75633,-48.783,-23.218,Floresta,2,0,Floresta,27
+75640,-48.027,-21.605,Cana,1,0,Cana,25
+75647,-48.452,-21.277,Outras lavouras,1,0,Outras lavouras,47
+75652,-49.056,-21.052,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,82
+75653,-48.936,-21.336,Outras lavouras,1,0,Outras lavouras,70
+75662,-48.738,-23.916,Outras lavouras,3,0,Outras lavouras,16
+75664,-48.988,-21.102,Cana,2,0,Cana,18
+75665,-48.296,-21.702,Cana,2,0,Cana,45
+75679,-48.167,-21.667,Cana,3,0,Cana,25
+75682,-48.223,-22.338,Pastagem e campo,3,0,Pastagem e campo,17
+75685,-48.998,-22.353,Pastagem e campo,3,1,Floresta,30
+75691,-48.257,-21.017,Cana,2,0,Cana,43
+75693,-48.999,-21.627,Cana,2,0,Cana,29
+75700,-48.634,-21.171,Área urbana ou solo exposto,2,1,Pastagem e campo,61
+75703,-48.82,-24.024,Cana,3,0,Outras lavouras,41
+75704,-48.229,-21.663,Cana,2,0,Cana,25
+75708,-48.602,-22.984,Silvicultura,3,0,Silvicultura,32
+75709,-48.773,-21.323,Cana,3,0,Área urbana ou solo exposto,70
+75720,-48.351,-21.201,Cana,3,0,Cana,43
+75724,-48.337,-21.5,Cana,2,0,Cana,47
+75726,-48.728,-21.744,Floresta,3,1,Pastagem e campo,24
+75733,-49.021,-22.966,Cana,2,0,Cana,83
+75734,-48.237,-21.783,Água,3,1,Água,65
+75738,-48.868,-21.812,Pastagem e campo,2,0,Cana,22
+75751,-48.572,-21.046,Outras lavouras,1,0,Cana,61
+75756,-49.011,-21.03,Floresta,3,0,Floresta,82
+75765,-49.015,-21.294,Outras lavouras,2,1,Cana,19
+75772,-48.979,-21.044,Cana,3,0,Cana,18
+75777,-48.665,-21.677,Cana,1,0,Cana,24
+75780,-48.971,-21.291,Cana,3,0,Cana,70
+75782,-48.05,-21.368,Cana,1,1,Pastagem e campo,20
+75783,-49.041,-21.672,Floresta,2,1,Floresta,84
+75785,-48.425,-21.463,Cana,3,0,Cana,47
+75788,-48.556,-21.135,Outras lavouras,2,1,Cana,61
+75791,-48.593,-21.586,Cana,3,0,Cana,24
+75802,-48.932,-21.243,Cana,2,0,Cana,18
+75803,-48.363,-20.817,Cana,3,0,Cana,79
+75813,-48.186,-21.461,Cana,3,0,Cana,20
+75816,-48.787,-21.061,Cana,2,0,Cana,18
+75829,-48.565,-21.068,Outras lavouras,3,0,Pastagem e campo,61
+75843,-48.256,-23.628,Pastagem e campo,3,0,Pastagem e campo,14
+75844,-48.754,-21.55,Cana,2,0,Outras lavouras,29
+75845,-48.66,-21.612,Outras lavouras,1,0,Cana,24
+75847,-48.412,-21.499,Cana,3,0,Cana,47
+75848,-48.599,-20.957,Cana,3,0,Cana,59
+75851,-48.556,-21.164,Outras lavouras,2,0,Outras lavouras,61
+75853,-48.594,-21.806,Outras lavouras,3,0,Cana,69
+75860,-48.078,-21.593,Outras lavouras,1,1,Floresta,25
+75866,-48.004,-21.93,Floresta,1,1,Pastagem e campo,65
+75879,-48.893,-21.346,Cana,3,0,Cana,70
+75892,-48.476,-21.433,Outras lavouras,2,0,Cana,47
+75899,-48.864,-21.398,Pastagem e campo,2,0,Floresta,70
+75904,-48.666,-24.235,Floresta,3,0,Floresta,40
+75921,-48.474,-21.126,Pastagem e campo,3,1,Cana,43
+75929,-48.51,-21.125,Cana,3,0,Cana,61
+75932,-48.762,-21.753,Cana,1,0,Cana,22
+75939,-48.435,-21.56,Floresta,3,0,Floresta,45
+75941,-49.002,-21.03,Cana,1,1,Pastagem e campo,82
+75951,-48.878,-21.772,Floresta,3,0,Floresta,22
+75963,-48.516,-20.919,Floresta,2,0,Floresta,59
+75965,-48.678,-21.409,Outras lavouras,1,0,Cana,78
+75967,-49.022,-21.613,Cana,1,0,Cana,84
+75972,-48.667,-21.108,Outras lavouras,2,0,Pastagem e campo,61
+75982,-48.485,-20.961,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,79
+75984,-48.158,-21.897,Cana,2,0,Cana,65
+75985,-48.717,-21.319,Cana,2,0,Cana,78
+75992,-48.058,-21.975,Cana,2,0,Cana,65
+75995,-48.471,-21.991,Floresta,1,0,Pastagem e campo,15
+76001,-48.423,-21.413,Outras lavouras,2,0,Pastagem e campo,47
+76010,-48.376,-21.182,Cana,2,0,Cana,43
+76012,-48.697,-21.797,Cana,2,0,Cana,69
+76022,-49.051,-21.245,Cana,3,0,Cana,82
+76027,-48.238,-21.483,Cana,2,0,Cana,20
+76029,-48.994,-21.162,Floresta,1,1,Outras lavouras,18
+76032,-48.364,-21.226,Cana,2,0,Cana,43
+76035,-48.081,-21.231,Cana,3,0,Cana,66
+76037,-48.679,-21.504,Floresta,3,0,Floresta,24
+76049,-48.201,-21.54,Cana,3,1,Floresta,25
+76052,-48.757,-23.361,Silvicultura,3,0,Silvicultura,44
+76072,-48.391,-21.953,Cana,3,0,Outras lavouras,15
+76073,-48.353,-21.053,Cana,2,0,Cana,43
+76077,-48.184,-21.901,Cana,2,0,Cana,65
+76078,-48.269,-21.363,Cana,2,0,Cana,47
+76084,-49.033,-21.759,Outras lavouras,2,0,Outras lavouras,23
+76091,-48.112,-21.981,Pastagem e campo,2,1,Outras lavouras,65
+76096,-48.081,-21.301,Cana,2,0,Cana,20
+76102,-48.535,-21.273,Floresta,2,0,Pastagem e campo,78
+76104,-48.742,-23.313,Água,3,0,Água,50
+76105,-49.038,-23.072,Outras lavouras,2,0,Outras lavouras,76
+76106,-48.474,-22.767,Pastagem e campo,2,0,Cana,49
+76107,-48.642,-22.014,Cana,1,0,Cana,26
+76112,-48.711,-22.768,Floresta,3,0,Floresta,32
+76114,-48.423,-23.19,Silvicultura,3,0,Silvicultura,33
+76120,-48.045,-23.53,Outras lavouras,2,0,Outras lavouras,85
+76128,-48.316,-23.372,Silvicultura,3,0,Silvicultura,86
+76129,-48.745,-23.296,Outras lavouras,2,0,Outras lavouras,50
+76140,-48.681,-23.52,Outras lavouras,3,0,Outras lavouras,87
+76142,-48.566,-23.574,Outras lavouras,1,1,Floresta,87
+76157,-48.071,-22.28,Cana,2,0,Cana,17
+76158,-48.077,-22.815,Água,2,0,Água,77
+76161,-48.353,-23.437,Floresta,1,1,Pastagem e campo,86
+76163,-48.867,-23.447,Silvicultura,3,1,Pastagem e campo,44
+76171,-48.638,-23.321,Água,3,0,Água,50
+76181,-48.163,-22.932,Pastagem e campo,2,0,Floresta,77
+76188,-48.757,-23.867,Outras lavouras,3,0,Cana,88
+76196,-48.894,-23.187,Outras lavouras,1,0,Outras lavouras,27
+76198,-48.947,-22.736,Silvicultura,3,0,Silvicultura,67
+76200,-48.854,-23.542,Cana,2,0,Outras lavouras,89
+76206,-49.011,-23.372,Área urbana ou solo exposto,2,0,Cana,90
+76214,-48.635,-23.508,Água,1,0,Pastagem e campo,87
+76216,-48.857,-22.064,Outras lavouras,2,0,Cana,91
+76225,-48.732,-23.036,Silvicultura,3,0,Silvicultura,21
+76230,-48.47,-22.156,Cana,2,0,Cana,92
+76234,-48.735,-23.141,Silvicultura,3,0,Silvicultura,21
+76235,-48.754,-22.762,Cana,2,0,Cana,68
+76244,-48.497,-23.16,Silvicultura,3,0,Silvicultura,33
+76246,-48.353,-23.169,Pastagem e campo,3,0,Pastagem e campo,33
+76254,-48.444,-22.507,Água,2,0,Água,48
+76256,-48.792,-23.446,Outras lavouras,3,0,Outras lavouras,44
+76259,-48.657,-23.06,Silvicultura,3,0,Silvicultura,21
+76265,-48.25,-22.018,Pastagem e campo,3,0,Pastagem e campo,31
+76269,-48.313,-23.788,Silvicultura,1,0,Floresta,28
+76271,-48.616,-22.74,Floresta,3,1,Floresta,93
+76272,-48.051,-22.369,Floresta,3,0,Floresta,17
+76278,-48.113,-23.129,Pastagem e campo,3,0,Pastagem e campo,62
+76279,-48.712,-23.194,Pastagem e campo,2,0,Pastagem e campo,21
+76281,-49.004,-23.225,Pastagem e campo,3,0,Outras lavouras,76
+76299,-48.413,-22.346,Cana,3,0,Cana,63
+76303,-48.162,-22.971,Pastagem e campo,3,1,Floresta,77
+76306,-48.254,-22.443,Outras lavouras,2,0,Silvicultura,63
+76316,-48.88,-22.97,Pastagem e campo,3,0,Outras lavouras,68
+76322,-48.66,-23.942,Pastagem e campo,2,0,Pastagem e campo,16
+76324,-48.705,-22.894,Silvicultura,3,0,Floresta,32
+76326,-48.02,-23.176,Pastagem e campo,3,0,Pastagem e campo,62
+76328,-49.024,-22.924,Pastagem e campo,2,0,Floresta,83
+76329,-48.895,-22.918,Outras lavouras,3,0,Outras lavouras,68
+76330,-48.68,-22.238,Cana,2,0,Cana,26
+76331,-48.001,-21.018,Cana,3,0,Cana,66
+76340,-48.901,-22.786,Silvicultura,3,0,Cana,68
+76341,-48.558,-22.497,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,42
+76342,-48.881,-22.572,Cana,2,0,Cana,67
+76344,-48.062,-22.223,Cana,2,0,Cana,31
+76347,-48.323,-22.796,Silvicultura,2,0,Silvicultura,49
+76357,-48.226,-23.436,Outras lavouras,2,0,Outras lavouras,46
+76360,-48.563,-23.172,Floresta,2,1,Floresta,21
+76368,-48.033,-23.085,Floresta,3,1,Floresta,62
+76372,-48.594,-22.345,Cana,3,0,Cana,42
+76373,-49.018,-22.7,Silvicultura,3,0,Cana,94
+76375,-48.542,-23.957,Outras lavouras,2,0,Outras lavouras,16
+76376,-48.694,-22.346,Cana,1,0,Floresta,42
+76377,-48.738,-22.404,Floresta,1,0,Floresta,42
+76380,-48.056,-22.968,Pastagem e campo,2,0,Pastagem e campo,77
+76382,-48.998,-21.609,Cana,1,0,Cana,29
+76386,-48.622,-21.517,Outras lavouras,2,0,Cana,24
+76389,-48.374,-22.826,Floresta,3,0,Floresta,49
+76390,-48.665,-23.845,Silvicultura,2,0,Silvicultura,16
+76397,-48.881,-22.648,Cana,3,0,Cana,67
+76399,-48.88,-22.658,Cana,3,0,Cana,67
+76400,-48.773,-22.726,Cana,2,0,Cana,67
+76405,-48.205,-23.57,Pastagem e campo,3,0,Pastagem e campo,85
+76411,-48.147,-22.1,Cana,1,0,Cana,31
+76417,-48.529,-23.719,Silvicultura,3,0,Silvicultura,87
+76418,-48.197,-22.336,Cana,1,0,Cana,17
+76419,-48.959,-22.617,Outras lavouras,2,0,Cana,67
+76422,-48.734,-23.24,Silvicultura,3,0,Silvicultura,21
+76426,-48.862,-22.126,Água,1,1,Água,91
+76428,-48.5,-22.079,Pastagem e campo,2,0,Pastagem e campo,92
+76431,-48.282,-23.948,Outras lavouras,3,0,Outras lavouras,28
+76445,-48.656,-22.143,Cana,3,0,Cana,26
+76448,-48.482,-23.228,Silvicultura,3,0,Silvicultura,33
+76453,-48.334,-22.113,Cana,2,0,Cana,92
+76455,-48.574,-23.646,Silvicultura,2,0,Silvicultura,87
+76457,-48.757,-21.482,Cana,2,0,Pastagem e campo,70
+76460,-48.042,-23.123,Pastagem e campo,3,0,Pastagem e campo,62
+76464,-48.041,-23.402,Cana,3,0,Área urbana ou solo exposto,46
+76465,-48.314,-23.078,Pastagem e campo,3,0,Pastagem e campo,33
+76470,-48.316,-21.539,Cana,2,0,Cana,45
+76477,-48.849,-22.706,Cana,1,0,Cana,67
+76478,-48.602,-21.379,Outras lavouras,2,0,Outras lavouras,78
+76485,-48.154,-22.12,Floresta,3,0,Floresta,31
+76489,-48.43,-22.497,Cana,3,0,Cana,63
+76491,-48.213,-23.923,Pastagem e campo,3,0,Pastagem e campo,95
+76495,-48.079,-22.13,Outras lavouras,2,0,Floresta,31
+76496,-48.686,-22.719,Cana,2,0,Cana,93
+76497,-48.133,-22.869,Floresta,3,0,Floresta,77
+76500,-48.273,-23.757,Pastagem e campo,3,0,Cana,28
+76504,-49.028,-23.417,Silvicultura,2,0,Área urbana ou solo exposto,90
+76509,-48.078,-23.046,Pastagem e campo,3,0,Pastagem e campo,62
+76515,-48.428,-22.373,Cana,1,0,Cana,63
+76525,-48.757,-23.73,Floresta,3,1,Floresta,89
+76528,-48.241,-22.189,Cana,1,0,Cana,31
+76540,-48.601,-23.153,Pastagem e campo,3,0,Pastagem e campo,21
+76543,-48.49,-22.824,Cana,2,0,Outras lavouras,49
+76546,-48.276,-22.129,Pastagem e campo,3,0,Pastagem e campo,92
+76548,-48.348,-21.75,Cana,1,0,Cana,45
+76553,-48.702,-23.164,Pastagem e campo,3,0,Cana,21
+76555,-48.554,-22.743,Cana,2,0,Cana,93
+76558,-48.101,-22.519,Silvicultura,3,0,Pastagem e campo,96
+76561,-48.508,-22.874,Floresta,2,1,Floresta,32
+76564,-48.863,-22.628,Pastagem e campo,3,0,Pastagem e campo,67
+76567,-48.741,-22.409,Cana,2,0,Cana,42
+76569,-48.547,-22.402,Cana,3,0,Cana,42
+76570,-48.171,-22.319,Cana,1,0,Cana,17
+76572,-48.374,-23.083,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,33
+76573,-48.432,-23.466,Pastagem e campo,2,0,Pastagem e campo,86
+76594,-48.317,-22.451,Pastagem e campo,2,0,Pastagem e campo,63
+76598,-48.998,-23.989,Silvicultura,3,0,Silvicultura,88
+76609,-48.142,-23.485,Outras lavouras,2,0,Pastagem e campo,46
+76613,-48.98,-23.017,Outras lavouras,2,0,Outras lavouras,27
+76619,-48.702,-23.716,Pastagem e campo,2,1,Floresta,87
+76622,-48.622,-23.341,Silvicultura,3,0,Silvicultura,50
+76627,-48.46,-23.53,Outras lavouras,2,1,Pastagem e campo,14
+76638,-48.683,-23.642,Floresta,2,0,Floresta,87
+76640,-48.872,-23.811,Floresta,3,0,Floresta,88
+76643,-48.152,-23.377,Pastagem e campo,2,0,Pastagem e campo,46
+76645,-48.248,-23.408,Floresta,3,1,Floresta,46
+76648,-48.593,-22.267,Pastagem e campo,3,0,Pastagem e campo,42
+76650,-48.882,-22.009,Cana,3,0,Pastagem e campo,91
+76651,-48.027,-22.039,Cana,1,0,Área urbana ou solo exposto,31
+76660,-48.585,-22.99,Silvicultura,3,0,Silvicultura,32
+76662,-48.393,-23.228,Silvicultura,3,0,Silvicultura,33
+76665,-48.527,-22.857,Cana,1,0,Pastagem e campo,32
+76666,-48.85,-22.266,Cana,3,0,Cana,30
+76671,-48.401,-23.493,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,86
+76674,-48.522,-23.143,Silvicultura,3,0,Silvicultura,21
+76686,-48.974,-23.59,Floresta,3,0,Floresta,89
+76687,-48.142,-23.401,Pastagem e campo,3,1,Pastagem e campo,46
+76688,-48.685,-23.469,Floresta,3,0,Floresta,50
+76691,-48.681,-22.283,Cana,3,0,Cana,42
+76704,-48.435,-23.702,Floresta,3,0,Floresta,14
+76705,-48.262,-22.656,Silvicultura,1,0,Outras lavouras,48
+76707,-48.308,-23.39,Silvicultura,2,1,Floresta,86
+76708,-48.509,-23.794,Floresta,2,1,Silvicultura,16
+76711,-48.815,-22.821,Silvicultura,3,0,Silvicultura,68
+76733,-48.828,-23.022,Floresta,3,0,Silvicultura,27
+76744,-48.168,-22.113,Floresta,3,1,Floresta,31
+76748,-48.222,-23.221,Floresta,3,0,Floresta,62
+76749,-48.586,-22.46,Floresta,1,1,Floresta,42
+76767,-48.25,-23.157,Floresta,3,0,Floresta,62
+76855,-48.223,-23.22,Pastagem e campo,3,0,Pastagem e campo,62
+76919,-48.684,-20.876,Cana,3,0,Pastagem e campo,59
+76951,-48.96,-21.784,Água,3,0,Água,22
+77008,-48.536,-24.119,Pastagem e campo,3,1,Pastagem e campo,40
+77106,-48.863,-21.945,Pastagem e campo,3,0,Pastagem e campo,22
+77298,-48.426,-23.591,Outras lavouras,3,1,Outras lavouras,14
+77333,-48.7,-22.291,Cana,2,0,Outras lavouras,42
+77415,-48.467,-23.67,Outras lavouras,3,0,Outras lavouras,14
+77444,-48.511,-21.47,Outras lavouras,1,0,Outras lavouras,78
+77447,-48.703,-23.719,Outras lavouras,2,1,Pastagem e campo,87
+77613,-47.547,-20.844,Pastagem e campo,3,0,Pastagem e campo,8
+77656,-47.938,-21.785,Cana,2,0,Cana,1
+77975,-47.647,-23.021,Cana,3,0,Cana,0
+78204,-47.297,-22.509,Área urbana ou solo exposto,1,1,Pastagem e campo,54
+78258,-47.772,-21.381,Cana,3,0,Cana,97
+78268,-47.854,-21.513,Cana,3,0,Cana,5
+78272,-47.315,-21.304,Floresta,3,0,Floresta,4
+78275,-47.801,-21.926,Cana,3,0,Cana,1
+78276,-47.727,-21.8,Cana,3,0,Cana,98
+78277,-47.817,-21.441,Cana,3,0,Cana,97
+78279,-47.664,-21.838,Cana,3,0,Cana,98
+78280,-47.377,-21.385,Floresta,3,1,Pastagem e campo,4
+78282,-47.741,-21.832,Cana,3,0,Cana,98
+78285,-47.399,-21.849,Cana,3,0,Cana,99
+78299,-47.613,-21.195,Pastagem e campo,2,1,Pastagem e campo,100
+78312,-47.877,-21.809,Cana,2,0,Cana,1
+78316,-47.914,-21.515,Silvicultura,3,0,Silvicultura,5
+78317,-47.904,-21.345,Cana,3,0,Cana,97
+78320,-47.673,-20.845,Cana,3,0,Cana,8
+78326,-47.941,-21.003,Pastagem e campo,1,0,Pastagem e campo,38
+78329,-47.919,-21.482,Cana,3,0,Cana,97
+78330,-47.596,-21.483,Cana,2,0,Cana,35
+78331,-47.381,-21.588,Silvicultura,2,0,Silvicultura,37
+78333,-47.672,-21.68,Cana,3,0,Cana,36
+78338,-47.633,-21.152,Água,3,0,Água,100
+78343,-47.653,-21.817,Pastagem e campo,3,0,Pastagem e campo,98
+78347,-47.642,-21.185,Cana,2,0,Pastagem e campo,100
+78352,-47.752,-21.054,Cana,2,0,Cana,38
+78368,-47.642,-21.157,Cana,3,0,Cana,100
+78369,-47.653,-21.009,Outras lavouras,2,0,Cana,100
+78371,-47.118,-22.918,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,34
+78374,-47.152,-20.827,Outras lavouras,2,0,Floresta,101
+78375,-47.324,-21.671,Cana,2,0,Cana,37
+78377,-47.37,-21.606,Floresta,3,0,Floresta,37
+78378,-47.623,-21.397,Pastagem e campo,2,1,Pastagem e campo,35
+78380,-47.174,-21.557,Cana,3,0,Cana,102
+78381,-47.758,-21.229,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,38
+78386,-47.77,-21.242,Floresta,3,0,Floresta,38
+78388,-47.256,-21.925,Cana,3,0,Cana,99
+78391,-47.746,-21.534,Cana,3,0,Cana,36
+78402,-47.194,-21.489,Cana,2,0,Cana,71
+78408,-47.472,-21.596,Pastagem e campo,2,1,Pastagem e campo,37
+78410,-47.553,-21.627,Silvicultura,3,0,Outras lavouras,36
+78411,-47.803,-22.791,Pastagem e campo,3,0,Pastagem e campo,72
+78419,-47.554,-21.585,Silvicultura,3,0,Outras lavouras,36
+78421,-47.983,-21.24,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,38
+78422,-47.411,-20.909,Outras lavouras,1,0,Floresta,103
+78425,-47.827,-21.714,Outras lavouras,1,0,Cana,5
+78432,-47.312,-20.958,Pastagem e campo,1,0,Pastagem e campo,103
+78433,-47.322,-21.27,Pastagem e campo,3,1,Pastagem e campo,4
+78440,-47.173,-21.327,Cana,3,0,Cana,71
+78442,-47.511,-20.797,Cana,2,0,Cana,8
+78444,-47.646,-21.414,Cana,1,0,Cana,35
+78452,-47.386,-21.592,Silvicultura,3,0,Silvicultura,37
+78453,-47.311,-21.663,Silvicultura,1,0,Cana,37
+78459,-47.599,-21.849,Silvicultura,3,0,Silvicultura,98
+78460,-47.577,-21.863,Cana,3,1,Pastagem e campo,98
+78462,-47.949,-21.363,Outras lavouras,2,0,Cana,97
+78463,-47.615,-21.099,Cana,1,0,Cana,100
+78470,-47.039,-21.912,Floresta,3,1,Floresta,74
+78474,-47.64,-20.916,Cana,2,0,Cana,8
+78481,-47.916,-21.443,Cana,2,0,Cana,97
+78482,-47.087,-21.222,Outras lavouras,1,0,Pastagem e campo,53
+78486,-47.981,-20.968,Cana,3,0,Cana,104
+78488,-47.962,-21.83,Floresta,2,1,Floresta,1
+78513,-47.979,-21.753,Floresta,2,0,Floresta,1
+78516,-47.165,-20.911,Pastagem e campo,2,1,Pastagem e campo,101
+78520,-47.744,-21.758,Cana,2,0,Outras lavouras,98
+78524,-47.576,-21.976,Cana,1,0,Pastagem e campo,98
+78526,-47.281,-21.494,Cana,2,0,Cana,4
+78530,-47.909,-21.749,Cana,2,0,Cana,5
+78534,-47.195,-22.478,Pastagem e campo,2,1,Pastagem e campo,75
+78549,-47.447,-21.667,Cana,3,0,Cana,37
+78553,-47.561,-21.679,Outras lavouras,2,0,Cana,36
+78562,-47.765,-21.62,Floresta,3,0,Cana,5
+78565,-47.351,-21.295,Floresta,3,0,Floresta,4
+78571,-47.25,-20.947,Silvicultura,3,0,Cana,101
+78572,-47.866,-21.972,Floresta,2,0,Pastagem e campo,1
+78573,-47.059,-21.968,Outras lavouras,1,0,Floresta,74
+78575,-47.672,-21.704,Cana,2,0,Cana,36
+78580,-47.152,-21.151,Pastagem e campo,2,1,Outras lavouras,53
+78583,-47.17,-20.821,Silvicultura,2,0,Silvicultura,101
+78584,-47.357,-20.873,Floresta,2,1,Floresta,103
+78618,-47.273,-21.621,Cana,1,0,Cana,37
+78621,-47.6,-21.959,Cana,1,0,Cana,98
+78622,-47.792,-21.951,Floresta,2,1,Floresta,1
+78630,-47.385,-21.251,Cana,2,0,Outras lavouras,4
+78639,-47.688,-21.326,Cana,2,0,Cana,35
+78640,-47.46,-21.737,Cana,2,0,Cana,37
+78641,-47.245,-21.812,Cana,3,1,Cana,74
+78649,-47.104,-20.781,Área urbana ou solo exposto,1,0,Pastagem e campo,101
+78658,-47.032,-22.419,Outras lavouras,1,0,Cana,75
+78665,-47.688,-21.461,Cana,2,0,Cana,35
+78667,-47.458,-20.943,Floresta,3,0,Floresta,103
+78670,-47.898,-21.079,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,38
+78703,-47.075,-21.166,Outras lavouras,2,1,Pastagem e campo,53
+78713,-47.563,-21.8,Outras lavouras,2,0,Cana,98
+78722,-47.761,-21.54,Cana,2,0,Pastagem e campo,5
+78724,-47.37,-21.681,Outras lavouras,2,0,Pastagem e campo,37
+78726,-47.996,-20.89,Cana,2,0,Cana,104
+78731,-47.575,-21.008,Pastagem e campo,2,0,Cana,100
+78738,-47.387,-21.918,Pastagem e campo,3,0,Pastagem e campo,99
+78745,-47.578,-22.369,Pastagem e campo,2,0,Pastagem e campo,6
+78755,-47.241,-21.12,Floresta,3,1,Floresta,53
+78774,-47.553,-21.412,Cana,2,0,Cana,35
+78775,-47.247,-21.503,Cana,1,0,Cana,102
+78780,-47.187,-21.13,Pastagem e campo,3,0,Pastagem e campo,53
+78808,-47.587,-20.832,Floresta,2,1,Água,8
+78819,-47.056,-21.185,Outras lavouras,2,1,Cana,53
+78821,-47.942,-21.207,Cana,2,1,Pastagem e campo,38
+78824,-47.321,-21.52,Silvicultura,1,1,Floresta,37
+78831,-47.675,-21.069,Pastagem e campo,3,0,Pastagem e campo,100
+78834,-47.879,-21.05,Cana,3,0,Cana,38
+78836,-47.239,-21.56,Silvicultura,2,0,Silvicultura,102
+78855,-47.414,-21.436,Floresta,3,0,Floresta,4
+78902,-47.458,-21.532,Silvicultura,3,0,Silvicultura,37
+78918,-47.686,-20.956,Pastagem e campo,3,0,Pastagem e campo,8
+78920,-47.608,-21.366,Cana,1,0,Cana,35
+78924,-47.715,-20.942,Pastagem e campo,2,0,Pastagem e campo,8
+78928,-47.635,-21.015,Pastagem e campo,2,0,Floresta,100
+78948,-47.514,-20.985,Pastagem e campo,2,0,Pastagem e campo,8
+78960,-47.518,-22.687,Cana,3,0,Cana,105
+78972,-47.395,-22.191,Área urbana ou solo exposto,3,0,Cana,11
+78976,-47.167,-22.844,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,34
+78985,-47.487,-23.552,Área urbana ou solo exposto,2,0,Área urbana ou solo exposto,106
+78989,-47.999,-23.668,Silvicultura,3,1,Outras lavouras,12
+78993,-47.862,-21.464,Cana,3,0,Cana,97
+78995,-47.257,-22.93,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,107
+78996,-47.952,-22.691,Pastagem e campo,2,0,Pastagem e campo,55
+79001,-47.538,-23.471,Outras lavouras,3,0,Silvicultura,3
+79002,-47.488,-23.153,Cana,2,1,Floresta,108
+79005,-47.18,-22.328,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,75
+79007,-47.035,-22.089,Outras lavouras,1,0,Outras lavouras,109
+79008,-47.717,-23.406,Floresta,3,0,Floresta,3
+79014,-47.894,-22.187,Água,3,0,Água,57
+79021,-47.177,-22.931,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,34
+79023,-47.371,-23.156,Pastagem e campo,3,0,Pastagem e campo,108
+79024,-47.321,-23.073,Outras lavouras,2,0,Silvicultura,108
+79025,-47.727,-22.154,Cana,2,0,Outras lavouras,10
+79028,-47.794,-22.177,Outras lavouras,1,0,Outras lavouras,57
+79030,-47.931,-22.246,Outras lavouras,1,0,Outras lavouras,57
+79033,-47.188,-23.536,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,110
+79035,-47.548,-22.086,Cana,2,0,Cana,10
+79038,-47.73,-22.541,Cana,2,0,Cana,105
+79043,-47.804,-23.172,Cana,2,1,Pastagem e campo,52
+79044,-47.969,-22.184,Silvicultura,3,0,Silvicultura,57
+79049,-47.085,-22.931,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,34
+79050,-47.032,-22.028,Outras lavouras,3,0,Outras lavouras,109
+79056,-47.459,-22.553,Pastagem e campo,2,0,Pastagem e campo,54
+79057,-47.138,-22.962,Floresta,2,1,Outras lavouras,34
+79058,-47.318,-23.29,Pastagem e campo,2,0,Cana,111
+79059,-47.191,-22.026,Floresta,2,0,Floresta,109
+79060,-47.545,-23.263,Floresta,3,0,Floresta,3
+79061,-47.752,-22.224,Silvicultura,2,0,Silvicultura,57
+79066,-47.708,-22.302,Pastagem e campo,2,0,Pastagem e campo,6
+79068,-47.977,-22.574,Silvicultura,3,0,Silvicultura,55
+79071,-47.99,-22.759,Pastagem e campo,1,0,Pastagem e campo,72
+79073,-47.471,-22.976,Área urbana ou solo exposto,2,1,Área urbana ou solo exposto,107
+79076,-47.195,-23.228,Silvicultura,3,0,Silvicultura,112
+79077,-47.116,-22.36,Pastagem e campo,2,0,Água,75
+79079,-47.319,-22.076,Outras lavouras,3,0,Pastagem e campo,11
+79086,-47.957,-23.277,Água,2,0,Água,56
+79088,-47.22,-22.572,Cana,1,0,Cana,9
+79089,-47.775,-23.268,Pastagem e campo,2,0,Pastagem e campo,56
+79094,-47.937,-22.832,Cana,2,0,Cana,72
+79096,-47.527,-23.408,Cana,3,0,Cana,3
+79097,-47.578,-21.876,Cana,1,0,Cana,98
+79098,-47.869,-22.34,Outras lavouras,2,0,Cana,58
+79100,-47.707,-23.433,Cana,3,0,Pastagem e campo,3
+79101,-47.184,-22.06,Floresta,3,0,Floresta,109
+79107,-47.311,-22.164,Cana,1,0,Pastagem e campo,11
+79115,-47.223,-22.597,Outras lavouras,2,0,Outras lavouras,9
+79116,-47.726,-22.446,Cana,3,0,Cana,6
+79118,-47.21,-22.695,Cana,1,0,Cana,9
+79123,-47.87,-22.952,Pastagem e campo,3,0,Pastagem e campo,72
+79126,-47.875,-22.076,Pastagem e campo,2,0,Cana,57
+79128,-47.532,-22.646,Cana,1,1,Pastagem e campo,105
+79134,-47.954,-23.112,Cana,3,0,Cana,52
+79136,-47.752,-22.946,Pastagem e campo,2,0,Pastagem e campo,72
+79147,-47.539,-23.458,Pastagem e campo,2,0,Pastagem e campo,3
+79148,-47.18,-22.689,Cana,2,0,Cana,9
+79153,-47.284,-22.229,Cana,2,1,Cana,11
+79154,-47.803,-22.07,Área urbana ou solo exposto,2,0,Pastagem e campo,57
+79158,-47.391,-22.92,Floresta,2,0,Floresta,107
+79162,-47.351,-22.201,Outras lavouras,2,1,Pastagem e campo,11
+79163,-47.838,-22.986,Pastagem e campo,3,0,Pastagem e campo,72
+79170,-47.562,-22.312,Floresta,3,1,Floresta,6
+79171,-47.64,-23.281,Outras lavouras,2,0,Cana,3
+79172,-47.842,-23.448,Pastagem e campo,3,0,Pastagem e campo,56
+79174,-47.185,-22.874,Pastagem e campo,2,0,Pastagem e campo,34
+79176,-47.797,-22.052,Outras lavouras,3,0,Cana,57
+79179,-47.586,-22.931,Cana,3,0,Cana,113
+79183,-47.981,-23.265,Água,2,1,Água,56
+79185,-47.166,-22.394,Outras lavouras,2,0,Outras lavouras,75
+79186,-47.595,-22.786,Área urbana ou solo exposto,2,0,Área urbana ou solo exposto,113
+79190,-47.719,-22.149,Cana,2,0,Cana,10
+79193,-47.218,-22.023,Outras lavouras,3,0,Outras lavouras,109
+79196,-47.177,-23.437,Floresta,3,0,Silvicultura,2
+79198,-47.546,-23.444,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,3
+79199,-47.695,-23.014,Cana,3,0,Cana,0
+79203,-47.973,-23.863,Outras lavouras,2,1,Outras lavouras,114
+79205,-47.943,-23.241,Pastagem e campo,1,1,Floresta,52
+79211,-47.866,-23.52,Área urbana ou solo exposto,1,1,Pastagem e campo,12
+79215,-47.638,-22.507,Pastagem e campo,3,0,Cana,105
+79219,-47.905,-22.161,Pastagem e campo,3,0,Cana,57
+79221,-47.791,-22.087,Outras lavouras,2,0,Pastagem e campo,57
+79223,-47.195,-21.368,Pastagem e campo,3,0,Pastagem e campo,71
+79227,-47.107,-23.42,Pastagem e campo,1,1,Outras lavouras,2
+79236,-47.002,-23.204,Pastagem e campo,2,1,Área urbana ou solo exposto,112
+79240,-47.515,-22.953,Cana,3,0,Cana,113
+79241,-47.753,-23.525,Cana,3,0,Cana,12
+79242,-47.301,-23.134,Pastagem e campo,3,0,Pastagem e campo,108
+79254,-47.337,-23.197,Pastagem e campo,3,0,Pastagem e campo,108
+79255,-47.674,-23.177,Pastagem e campo,3,0,Pastagem e campo,0
+79263,-47.693,-22.427,Área urbana ou solo exposto,1,0,Cana,6
+79265,-47.668,-22.924,Cana,3,0,Cana,113
+79270,-47.986,-23.732,Outras lavouras,2,0,Outras lavouras,12
+79271,-47.692,-22.606,Cana,2,0,Outras lavouras,105
+79272,-47.514,-23.094,Cana,2,0,Cana,0
+79273,-47.151,-23.402,Floresta,1,0,Floresta,2
+79280,-47.448,-23.075,Cana,3,0,Cana,108
+79283,-47.993,-24.055,Pastagem e campo,3,0,Pastagem e campo,115
+79287,-47.503,-22.392,Floresta,3,0,Floresta,6
+79291,-47.578,-22.507,Floresta,2,1,Pastagem e campo,105
+79292,-47.037,-22.314,Outras lavouras,2,0,Pastagem e campo,75
+79294,-47.833,-22.479,Silvicultura,3,1,Silvicultura,58
+79300,-47.18,-22.212,Outras lavouras,2,0,Cana,109
+79307,-47.547,-22.609,Cana,3,0,Cana,105
+79315,-47.319,-23.121,Pastagem e campo,3,0,Pastagem e campo,108
+79321,-47.938,-22.592,Floresta,3,1,Floresta,55
+79323,-47.712,-23.166,Pastagem e campo,2,1,Floresta,0
+79324,-47.943,-21.434,Cana,3,0,Outras lavouras,97
+79330,-47.161,-23.298,Pastagem e campo,3,0,Cana,2
+79335,-47.962,-23.545,Outras lavouras,3,0,Pastagem e campo,12
+79340,-47.396,-23.51,Floresta,3,0,Floresta,106
+79341,-47.297,-23.125,Pastagem e campo,3,0,Pastagem e campo,108
+79352,-47.251,-23.291,Pastagem e campo,3,0,Pastagem e campo,111
+79356,-47.972,-22.766,Pastagem e campo,2,0,Pastagem e campo,72
+79357,-47.501,-23.477,Área urbana ou solo exposto,2,0,Floresta,3
+79361,-47.12,-23.081,Pastagem e campo,2,0,Pastagem e campo,112
+79369,-47.92,-23.014,Pastagem e campo,3,0,Pastagem e campo,52
+79370,-47.601,-22.486,Floresta,3,0,Floresta,6
+79373,-47.921,-22.372,Silvicultura,3,0,Silvicultura,58
+79375,-47.964,-22.801,Silvicultura,2,0,Pastagem e campo,72
+79378,-47.784,-22.408,Silvicultura,2,0,Silvicultura,58
+79386,-47.378,-23.364,Cana,3,0,Cana,111
+79388,-47.235,-23.457,Silvicultura,1,0,Cana,2
+79390,-47.537,-23.437,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,3
+79391,-47.493,-22.463,Outras lavouras,2,0,Área urbana ou solo exposto,7
+79394,-47.961,-22.224,Pastagem e campo,2,0,Floresta,57
+79396,-47.521,-22.153,Cana,1,0,Cana,10
+79414,-47.992,-23.932,Outras lavouras,3,0,Outras lavouras,114
+79418,-47.601,-23.313,Pastagem e campo,3,1,Pastagem e campo,3
+79434,-47.512,-23.386,Cana,3,0,Cana,3
+79438,-47.609,-22.148,Outras lavouras,1,0,Pastagem e campo,10
+79440,-47.618,-23.327,Pastagem e campo,3,1,Pastagem e campo,3
+79448,-47.842,-22.657,Cana,3,0,Cana,55
+79462,-47.456,-23.236,Pastagem e campo,3,0,Pastagem e campo,108
+79463,-47.388,-22.723,Floresta,3,0,Floresta,54
+79464,-47.596,-22.422,Pastagem e campo,3,0,Pastagem e campo,6
+79466,-47.363,-22.371,Área urbana ou solo exposto,3,0,Área urbana ou solo exposto,7
+79470,-47.118,-22.375,Outras lavouras,2,0,Floresta,75
+79493,-47.224,-21.239,Cana,3,0,Cana,53
+79526,-47.972,-22.739,Floresta,3,0,Floresta,55
+79537,-47.407,-23.555,Floresta,3,0,Floresta,106
+79587,-47.117,-23.529,Pastagem e campo,2,1,Pastagem e campo,110
+79597,-47.377,-23.535,Floresta,3,1,Floresta,106
+79612,-47.188,-21.36,Floresta,2,0,Floresta,71
+79694,-47.541,-23.273,Floresta,3,1,Floresta,3
+79759,-48.998,-24.052,Outras lavouras,3,0,Outras lavouras,41
+79820,-48.105,-24.053,Silvicultura,3,0,Cana,51
+79846,-48.406,-24.074,Silvicultura,3,1,Floresta,60
+79849,-48.111,-24.088,Silvicultura,3,0,Floresta,51
+79864,-48.494,-24.125,Pastagem e campo,2,1,Floresta,60
+79889,-48.952,-24.471,Pastagem e campo,2,1,Floresta,13
+79895,-48.265,-24.032,Outras lavouras,3,1,Pastagem e campo,60
+79918,-48.82,-20.982,Floresta,3,0,Floresta,39
+79932,-48.278,-24.022,Floresta,3,1,Floresta,60
+79991,-48.19,-24.004,Outras lavouras,2,0,Outras lavouras,51
+80015,-48.36,-24.294,Floresta,3,0,Floresta,116
+80047,-48.959,-24.156,Silvicultura,3,0,Silvicultura,41
+80064,-48.436,-24.277,Floresta,3,0,Floresta,116
+80070,-48.863,-24.165,Silvicultura,3,0,Pastagem e campo,41
+80099,-48.786,-24.242,Pastagem e campo,3,0,Pastagem e campo,41
+80107,-48.748,-24.425,Floresta,3,0,Floresta,117
+80149,-48.543,-24.033,Pastagem e campo,3,0,Pastagem e campo,40
+80158,-48.234,-24.205,Floresta,3,0,Floresta,51
+80175,-48.463,-24.345,Floresta,3,0,Silvicultura,116
+80183,-48.894,-24.346,Floresta,3,0,Floresta,13
+80201,-48.185,-24.26,Floresta,3,0,Floresta,118
+80219,-48.395,-24.089,Silvicultura,3,0,Pastagem e campo,60
+80229,-48.509,-24.307,Floresta,3,0,Floresta,117
+80244,-48.666,-21.221,Cana,2,0,Cana,61
+80267,-48.37,-24.342,Floresta,3,0,Floresta,116
+80298,-48.812,-24.369,Floresta,3,0,Floresta,13
+80304,-48.048,-24.091,Floresta,3,0,Floresta,51
+80319,-48.208,-24.048,Outras lavouras,2,1,Cana,51
+80326,-48.606,-21.028,Cana,3,0,Cana,61
+80328,-48.249,-24.213,Floresta,3,0,Floresta,51
+80339,-48.475,-24.05,Pastagem e campo,3,0,Pastagem e campo,60
+80350,-48.812,-21.03,Cana,3,0,Cana,18
+80362,-48.171,-24.16,Floresta,3,0,Floresta,51
+80366,-48.957,-24.227,Floresta,3,0,Floresta,41
+80372,-48.658,-24.467,Floresta,3,0,Floresta,117
+80376,-48.954,-24.462,Pastagem e campo,3,0,Pastagem e campo,13
+80387,-48.789,-24.267,Floresta,2,1,Floresta,13
+80396,-48.756,-24.246,Floresta,3,0,Floresta,41
+80398,-48.494,-24.329,Floresta,3,0,Floresta,116
+80414,-48.252,-24.328,Floresta,3,0,Floresta,116
+80432,-48.303,-24.339,Floresta,3,0,Floresta,116
+80433,-48.221,-24.235,Floresta,3,0,Floresta,51
+80435,-48.121,-24.375,Floresta,3,0,Floresta,118
+80468,-48.563,-24.226,Silvicultura,3,0,Silvicultura,40
+80474,-48.751,-24.395,Floresta,3,0,Floresta,13
+80518,-48.718,-24.362,Pastagem e campo,3,0,Pastagem e campo,117
+80525,-48.768,-24.139,Silvicultura,3,0,Floresta,41
+80563,-48.632,-23.171,Floresta,3,0,Silvicultura,21
+80572,-48.713,-24.125,Pastagem e campo,3,0,Silvicultura,40
+80578,-48.324,-24.146,Floresta,3,0,Floresta,60
+80823,-48.793,-22.431,Floresta,3,0,Floresta,30
+81134,-48.839,-21.949,Cana,3,0,Cana,22
+81209,-48.68,-23.968,Outras lavouras,3,0,Cana,16

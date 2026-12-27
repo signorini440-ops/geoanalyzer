@@ -1,0 +1,8 @@
+classe,pontos,encontrou_%,acertou_quando_disse_%,f1,iou
+Floresta,123,84.553,69.799,0.765,0.619
+Silvicultura,86,62.791,85.714,0.725,0.568
+Pastagem e campo,152,71.053,63.158,0.669,0.502
+Cana,248,82.258,75.000,0.785,0.646
+Outras lavouras,119,33.613,53.333,0.412,0.260
+Área urbana ou solo exposto,41,70.732,76.316,0.734,0.580
+Água,17,94.118,88.889,0.914,0.842

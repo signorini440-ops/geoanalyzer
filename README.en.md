@@ -7,8 +7,15 @@ many are farmland, and how much of the area has no information? GeoAnalyzer answ
 GeoJSON files, on your own computer.
 
 This is a study project in Python and GIS. It checks both files, computes the areas, shows a map, a
-table and a chart, and saves the result to files that open in Excel and QGIS. The next step is a
-satellite image study. The interface and the other documents are in Portuguese.
+table and a chart, and saves the result to files that open in Excel and QGIS. The
+interface and the other documents are in Portuguese.
+
+The repository also has a [satellite image study](estudo_satelite/README.md). It maps 2022 land use in
+Rio Claro, Brazil, from free Sentinel-2 images. The model got 71% of 786 reference points right (95%
+range: 68% to 74%), tested on areas it had not seen. The report has the confusion matrix, the errors by
+class and the limits.
+
+![Satellite image and land use map of Rio Claro](estudo_satelite/resultados/mapa_rio_claro.png)
 
 ![Map, table and chart for the made-up example](docs/img/resultado.png)
 
@@ -26,7 +33,8 @@ python3 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-The last line should end with `202 passed`. On Windows, use `py` to create the environment and
+The last line should end with `202 passed, 1 skipped`: the
+skipped test belongs to the satellite study, which needs more libraries. On Windows, use `py` to create the environment and
 `.venv\Scripts\python` in place of `.venv/bin/python`.
 
 ## Use

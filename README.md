@@ -8,7 +8,10 @@ partir de dois arquivos GeoJSON, no seu computador.
 
 É um projeto de estudo em Python e GIS. Ele confere os dois arquivos, calcula as áreas, mostra o
 resultado em uma tela com mapa, tabela e gráfico, e grava tudo em arquivos que abrem no Excel e no
-QGIS. O próximo passo é um estudo com imagens de satélite, descrito no [plano](docs/PLANO.md).
+QGIS.
+
+O repositório também traz um [estudo com imagens de satélite](estudo_satelite/README.md), que mapeia o
+uso do solo de Rio Claro (SP) e mede o acerto.
 
 ![Mapa, tabela e gráfico do exemplo inventado](docs/img/resultado.png)
 
@@ -37,7 +40,8 @@ python3 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-No fim deve aparecer `202 passed`.
+No fim deve aparecer `202 passed, 1 skipped`. O teste pulado é o do estudo com satélite, que precisa de
+mais bibliotecas.
 
 ## Como usar
 
@@ -102,6 +106,7 @@ As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 - `examples/`: os dois comandos de terminal e o exemplo inventado.
 - `tests/fixtures/gerar.py`: desenha as áreas de teste, que ficam em `tests/fixtures/sinteticas/`.
 - `tests/fixtures/esperado.json`: as respostas calculadas à mão.
+- `estudo_satelite/`: o estudo com o Sentinel-2, com relatório e resultados.
 - `docs/`: o plano, as decisões, as regras de validação, as anotações de estudo e a especificação.
 
 ## Cuidados

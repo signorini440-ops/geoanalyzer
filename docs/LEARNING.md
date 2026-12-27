@@ -122,3 +122,26 @@ grava sem erro ainda pode estar errado.
 3. Na função `_properties`, acrescente a área em km² ao mapa.
 
 Resposta do item 3: `"area_km2": area_m2 / 1_000_000,`.
+
+## Estudo com satélite
+
+**Banda e refletância.** O satélite mede várias cores, e algumas o olho não vê. Cada cor é uma banda.
+Refletância é a parte da luz que o chão devolveu, de 0 a 1.
+
+**NDVI.** É a conta `(infravermelho - vermelho) / (infravermelho + vermelho)`. Planta viva devolve muito
+infravermelho e pouco vermelho, então o valor chega perto de 1.
+
+**Treino e teste.** O modelo aprende com uns pontos e é medido em outros. Se os dois grupos forem
+vizinhos, a prova fica fácil demais. Por isso eles são separados por blocos.
+
+**Matriz de confusão.** A tabela cruza a resposta certa com a do modelo. Ela mostra com quem cada classe
+é confundida, o que um percentual só não conta.
+
+### Exercício (uns 30 minutos)
+
+1. Na matriz do relatório, some a linha de "Silvicultura" e calcule quanto o modelo encontrou.
+2. Em `estudo_satelite/passo2_treinar.py`, mude `BLOCO_GRAUS` para 1.0 e rode o passo 2. Veja se o
+   acerto muda e desfaça. Rode de novo para voltar aos arquivos originais.
+3. Calcule o NDVI de um pixel com infravermelho 0,40 e vermelho 0,05.
+
+Respostas: item 1, 54 / 86 = 63%; item 3, 0,35 / 0,45 = 0,78.

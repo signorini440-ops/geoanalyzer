@@ -1,0 +1,103 @@
+{
+  "analise": {
+    "id": "12744f1b-e6f2-4ea8-9de4-d3385144e1c3",
+    "calculado_em_utc": "2026-12-27T02:00:47+00:00",
+    "duracao_segundos": 9.536460819000013,
+    "versoes": {
+      "geoanalyzer": "0.1.0",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0"
+    }
+  },
+  "entradas": {
+    "area": {
+      "arquivo": "rio_claro.geojson",
+      "sha256": "55f7deafcf1ea1347d0ae7e0e4257bfcc6e859fd827da8ebc5de3c1f8a0b3645",
+      "crs": "EPSG:4326"
+    },
+    "camada": {
+      "arquivo": "rio_claro_uso_2022.geojson",
+      "sha256": "7b5647fa50d0fe14088dcf29a9cee52eeed3744d1293aea70def1bd932eb2a76",
+      "crs": "EPSG:4326",
+      "campo_de_classe": "classe"
+    },
+    "fontes": {}
+  },
+  "metodo": {
+    "descricao": "União da área, recorte da camada e união por classe.",
+    "crs_do_calculo": "EPSG:32722",
+    "motivo_do_crs": "Escolhido pelo usuário.",
+    "tolerancia_m2": 0.4995154983828434,
+    "crs_do_mapa_exportado": "EPSG:4326",
+    "casas_decimais_do_mapa": 9
+  },
+  "resultado": {
+    "unidade": "m2",
+    "area_total_m2": 499515498.3828434,
+    "area_no_terreno_m2": 498384694.85242856,
+    "coberto_m2": 499515280.48904294,
+    "sem_dados_m2": 217.8938004374504,
+    "classes_sobrepostas_m2": 221.3905570815568,
+    "classes_formam_um_todo": false,
+    "classes": [
+      {
+        "classe": "Pastagem e campo",
+        "rotulo": "Pastagem e campo",
+        "area_m2": 166154758.91877672,
+        "percentual_da_area": 33.26318391655404,
+        "feicoes": 924
+      },
+      {
+        "classe": "Cana",
+        "rotulo": "Cana",
+        "area_m2": 162865739.1366385,
+        "percentual_da_area": 32.6047419277096,
+        "feicoes": 821
+      },
+      {
+        "classe": "Floresta",
+        "rotulo": "Floresta",
+        "area_m2": 90506709.05260345,
+        "percentual_da_area": 18.118899082333666,
+        "feicoes": 1003
+      },
+      {
+        "classe": "Área urbana ou solo exposto",
+        "rotulo": "Área urbana ou solo exposto",
+        "area_m2": 59937445.337329954,
+        "percentual_da_area": 11.999116249921064,
+        "feicoes": 390
+      },
+      {
+        "classe": "Silvicultura",
+        "rotulo": "Silvicultura",
+        "area_m2": 11303696.115264315,
+        "percentual_da_area": 2.2629320114910287,
+        "feicoes": 194
+      },
+      {
+        "classe": "Outras lavouras",
+        "rotulo": "Outras lavouras",
+        "area_m2": 7573593.095957969,
+        "percentual_da_area": 1.516187810083391,
+        "feicoes": 294
+      },
+      {
+        "classe": "Água",
+        "rotulo": "Água",
+        "area_m2": 1173560.2230282808,
+        "percentual_da_area": 0.2349397019367014,
+        "feicoes": 53
+      }
+    ]
+  },
+  "avisos": [
+    "Há classes sobrepostas em 221,4 m² (0,00% da área). A soma dos percentuais passa da parte coberta."
+  ],
+  "limitacoes": [
+    "Os percentuais são sobre a área toda, e não só sobre a parte coberta.",
+    "A área calculada não é mais precisa do que os dados usados.",
+    "O resultado não substitui vistoria nem parecer ambiental ou jurídico."
+  ]
+}

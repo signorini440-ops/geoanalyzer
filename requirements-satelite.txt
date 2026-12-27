@@ -1,0 +1,6 @@
+# Só para o estudo com satélite. Instale depois do requirements-lock.txt.
+joblib==1.6.0
+matplotlib==3.11.2
+rasterio==1.5.2
+scikit-learn==1.10.0
+scipy==1.18.1

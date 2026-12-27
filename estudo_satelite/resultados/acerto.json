@@ -1,0 +1,30 @@
+{
+ "blocos": 119,
+ "medidas_por_ponto": 44,
+ "principal": {
+  "pontos": 786,
+  "acuracia": 0.7061068702290076,
+  "f1_medio": 0.7148168850549188,
+  "faixa_95": [
+   0.676123039653194,
+   0.7369842432396908
+  ]
+ },
+ "com_peso_da_amostra": 0.7045947168709509,
+ "so_pontos_sem_duvida": {
+  "pontos": 361,
+  "acuracia": 0.8282548476454293,
+  "f1_medio": 0.8216930897318866
+ },
+ "comparacao_sorteio_simples": {
+  "pontos": 786,
+  "acuracia": 0.6806615776081425,
+  "f1_medio": 0.692179586917159
+ },
+ "comparacao_dizer_sempre": {
+  "classe": "Cana",
+  "pontos": 786,
+  "acuracia": 0.3155216284987277,
+  "f1_medio": 0.06852721746338768
+ }
+}
