@@ -2,6 +2,8 @@
 
 [English version](README.en.md)
 
+[![Testes](https://github.com/signorini440-ops/geoanalyzer/actions/workflows/testes.yml/badge.svg)](https://github.com/signorini440-ops/geoanalyzer/actions/workflows/testes.yml)
+
 Você tem o contorno de uma área e um mapa de uso do solo. Quantos hectares são de vegetação,
 quantos de agropecuária e quanto da área ficou sem informação? O GeoAnalyzer responde isso a
 partir de dois arquivos GeoJSON, no seu computador.
@@ -10,8 +12,21 @@ partir de dois arquivos GeoJSON, no seu computador.
 resultado em uma tela com mapa, tabela e gráfico, e grava tudo em arquivos que abrem no Excel e no
 QGIS.
 
-O repositório também traz um [estudo com imagens de satélite](estudo_satelite/README.md), que mapeia o
-uso do solo de Rio Claro (SP) e mede o acerto.
+## O estudo com satélite
+
+![Imagem de satélite e mapa de uso do solo de Rio Claro](estudo_satelite/resultados/mapa_rio_claro.png)
+
+O mapa acima saiu de imagens gratuitas do Sentinel-2 de 2022. Um modelo aprendeu com pontos conferidos
+por analistas do MapBiomas, e os hectares foram calculados pelo GeoAnalyzer.
+
+- Acertou 71% de 786 pontos, em lugares que não viu no treino. Dizer sempre a classe mais comum daria 32%.
+- Vai bem em água, cana e floresta. Vai mal em "outras lavouras", em que achou 34% dos pontos.
+- As áreas de Rio Claro batem com o QGIS: a maior diferença em uma classe foi de 0,1 hectare em 16.615.
+
+O [relatório](estudo_satelite/README.md) tem a matriz de confusão, o método, os limites e os comandos
+para refazer.
+
+## A tela
 
 ![Mapa, tabela e gráfico do exemplo inventado](docs/img/resultado.png)
 
@@ -19,8 +34,9 @@ uso do solo de Rio Claro (SP) e mede o acerto.
 
 ## Como instalar
 
-Você precisa do Python 3.12 ou mais novo. Foi testado em Linux, com 3.12 e 3.13; no Windows ainda não.
-A internet só é usada para baixar as bibliotecas.
+Você precisa do Python 3.12 ou mais novo. Os testes rodam em Linux e Windows, com 3.12 e 3.13. O
+programa só precisa da internet para baixar as bibliotecas; o estudo com satélite usa também para ler
+as imagens.
 
 No Windows (PowerShell):
 
@@ -112,5 +128,13 @@ As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 ## Cuidados
 
 As áreas de teste são inventadas e os números delas não descrevem nenhum lugar. O GeoAnalyzer não
-substitui vistoria nem parecer ambiental ou jurídico. Ainda falta comparar um caso real no QGIS e
-testar no Windows.
+substitui vistoria nem parecer ambiental ou jurídico.
+
+## Licença
+
+O código usa a [licença MIT](LICENSE). Os dados do estudo têm as regras de quem os produziu: MapBiomas
+(CC BY 4.0), Copernicus Sentinel-2 e IBGE. Os detalhes estão no
+[relatório](estudo_satelite/README.md#de-onde-vêm-os-dados).
+
+O projeto foi feito com apoio do Claude Code, um assistente de programação com IA. As decisões estão em
+[docs/DECISIONS.md](docs/DECISIONS.md).

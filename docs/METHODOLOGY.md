@@ -78,7 +78,10 @@ isso for maior. Se os números não fecharem entre si, o programa para e não mo
 
 Além das respostas à mão, os testes sorteiam retângulos em uma grade de 10 m e contam as células.
 São 30 casos, com até três polígonos na AOI, doze na camada e classes sobrepostas. A contagem não
-usa nada do código do cálculo. Ainda falta comparar um caso real no QGIS.
+usa nada do código do cálculo. O mapa de Rio Claro também foi
+medido no QGIS 3.34, com `estudo_satelite/conferir_qgis.py`. A maior diferença em uma classe foi de 0,1
+hectare em 16.615. No município inteiro foi de 0,18 hectare, porque o GeoAnalyzer põe pontos no meio das
+linhas longas antes de trocar de projeção e o QGIS troca só os cantos.
 
 ## Arquivos exportados
 

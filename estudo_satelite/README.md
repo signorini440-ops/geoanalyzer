@@ -74,7 +74,8 @@ diferença ficou dentro da margem. Os pontos estão longe uns dos outros, cerca 
 6. **Mapa.** O modelo final usou todos os pontos e classificou o município inteiro. Manchas menores que
    meio hectare passaram para a vizinha.
 7. **Áreas.** O mapa virou 3.679 polígonos e entrou no GeoAnalyzer com o limite do IBGE. Contando os
-   pixels direto, a maior diferença em uma classe foi menor que 1 hectare.
+   pixels direto, a maior diferença em uma classe foi menor que 1 hectare. O QGIS também mediu
+   o mapa, com [conferir_qgis.py](conferir_qgis.py), e a maior diferença foi de 0,1 hectare.
 
 ### Um erro no catálogo de imagens
 

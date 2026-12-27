@@ -52,7 +52,8 @@ o projeto passou para a versão 0.1.0.
 Além dos testes, 150 mapas sorteados foram exportados e lidos de volta. Todos ficaram com polígonos
 válidos e com a mesma área da tabela.
 
-Aprovada em 27/12/2026. Antes de divulgar, falta comparar um caso real no QGIS e testar no Windows.
+Aprovada em 27/12/2026. A comparação com o QGIS e o teste no
+Windows ficaram para a etapa de publicação.
 
 ## Bibliotecas
 
@@ -77,8 +78,7 @@ Medidos no quadrado de teste, que tem 100 ha:
 
 ## O que falta decidir
 
-1. **Licença e publicação.** Sugestão: abrir o repositório quando a primeira versão estiver pronta,
-   com licença MIT.
+1. **Publicação.** A licença MIT está proposta. Abrir o repositório depende do responsável.
 
 ## Imagens de satélite
 
@@ -91,4 +91,9 @@ Sentinel-2 e medir o acerto. R2, R4, R5 e o restante da R3 ficam para depois.
 O estudo está em [estudo_satelite](../estudo_satelite/README.md). O modelo acertou 71% de 786 pontos
 do interior de São Paulo que não tinha visto, e depois mapeou Rio Claro. Os hectares saíram do
 GeoAnalyzer. O estudo usa a internet e bibliotecas próprias; o programa principal continua sem as duas
-coisas. O que falta: a revisão do responsável.
+coisas. Aprovado em 27/12/2026.
+
+## Preparar a publicação
+
+Entram a licença, a comparação com o QGIS, os testes em Windows e o README para quem chega de fora. O
+repositório continua privado até o responsável liberar.

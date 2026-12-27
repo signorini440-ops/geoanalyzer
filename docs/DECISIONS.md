@@ -38,3 +38,5 @@ As técnicas podem ser revistas a qualquer momento. As demais são do responsáv
 | 27/12/2026 | Teste em blocos de 0,25 grau | Pontos vizinhos se parecem; separar por bloco evita um acerto inflado | Técnica |
 | 27/12/2026 | Modelo fixado antes de ver o acerto, sem ajuste depois | Ajustar olhando o teste melhora o número sem melhorar o mapa | Técnica |
 | 27/12/2026 | O desconto de 1000 é decidido pela imagem, e não pelo aviso do catálogo | O aviso está errado em uma das 77 cenas | Técnica |
+| 27/12/2026 | Estudo com satélite aprovado e publicação em preparo | O portfólio já tem mapa e medida de acerto | Responsável |
+| 27/12/2026 | Testes automáticos no GitHub, em Linux e Windows | Não havia computador com Windows para testar. Rodam só quando o código muda | Técnica |
