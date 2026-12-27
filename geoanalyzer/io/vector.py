@@ -5,6 +5,7 @@ avisar quando o CRS falta, e aqui é preciso saber o que o arquivo diz de fato.
 """
 
 import json
+import re
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ from geoanalyzer.exceptions import ReadError
 from geoanalyzer.geo.crs import crs_from_geojson
 
 EXTENSIONS = (".geojson", ".json")
+HALF_LETTER = re.compile(r"\\u[dD][89a-fA-F]")  # começo de emoji escrito em código
 
 
 def load_vector(
@@ -62,7 +64,8 @@ def _read_json(path: Path, limits: Limits) -> dict[str, Any]:
         )
     try:
         # utf-8-sig também aceita o marcador (BOM) que alguns programas do Windows gravam
-        content = json.loads(path.read_text(encoding="utf-8-sig"), parse_constant=_refuse_constant)
+        text = path.read_text(encoding="utf-8-sig")
+        content = json.loads(text, parse_constant=_refuse_constant)
     except UnicodeDecodeError as error:
         raise ReadError(f"{path.name}: o texto não está em UTF-8.") from error
     except (ValueError, RecursionError) as error:
@@ -71,7 +74,18 @@ def _read_json(path: Path, limits: Limits) -> dict[str, Any]:
         raise ReadError(f"{path.name}: não foi possível abrir ({error.strerror}).") from error
     if not isinstance(content, dict):
         raise ReadError(f"{path.name}: é um JSON, mas não um GeoJSON.")
+    if HALF_LETTER.search(text) and _has_half_letter(content):
+        raise ReadError(f"{path.name}: tem uma letra corrompida em algum texto. Exporte de novo.")
     return content
+
+
+def _has_half_letter(content: dict[str, Any]) -> bool:
+    """Metade de um emoji abre no JSON, mas não dá para mostrar nem gravar de volta."""
+    try:
+        json.dumps(content, ensure_ascii=False).encode()
+    except UnicodeEncodeError:
+        return True
+    return False
 
 
 def _refuse_constant(value: str) -> None:
@@ -115,11 +129,20 @@ def _geometry(feature: dict[str, Any], number: int) -> shapely.Geometry | None:
         _check_rings(raw)
         geometry = shape(raw)
         finite = bool(np.isfinite(shapely.get_coordinates(geometry)).all())
+    except _RingError as error:
+        raise ReadError(f"Não deu para ler a geometria da feição {number}: {error}.") from error
     except Exception as error:  # o shapely usa vários tipos de erro para dado malformado
-        raise ReadError(f"Não deu para ler a geometria da feição {number} ({error}).") from error
+        raise ReadError(
+            f"Não deu para ler a geometria da feição {number}. "
+            "As coordenadas ou o tipo não seguem o formato GeoJSON."
+        ) from error
     if not finite:
         raise ReadError(f"A feição {number} tem coordenada infinita ou que não é número.")
     return geometry
+
+
+class _RingError(ValueError):
+    """Contorno com defeito que dá para explicar ao usuário."""
 
 
 def _check_rings(raw: dict[str, Any]) -> None:
@@ -128,6 +151,6 @@ def _check_rings(raw: dict[str, Any]) -> None:
     for polygon in polygons.get(raw["type"], []):
         for ring in polygon:
             if any(type(value) not in (int, float) for point in ring for value in point):
-                raise ValueError("há coordenada que não é número")
-            if ring[0] != ring[-1]:
-                raise ValueError("o contorno não fecha: o primeiro ponto é diferente do último")
+                raise _RingError("há coordenada que não é número")
+            if ring[0][:2] != ring[-1][:2]:  # a altitude não conta, porque é descartada
+                raise _RingError("o contorno não fecha: o primeiro ponto é diferente do último")

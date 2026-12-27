@@ -6,9 +6,10 @@ from pathlib import Path
 
 import geopandas as gpd
 import pytest
+import shapely
 from shapely.geometry import box
 
-from geoanalyzer.exceptions import CrsError, GeoAnalyzerError
+from geoanalyzer.exceptions import CalculationError, CrsError, GeoAnalyzerError
 from geoanalyzer.geo.validate import validate_aoi, validate_theme
 from geoanalyzer.models import AnalysisRequest, AnalysisResult
 from geoanalyzer.services.analysis import analyze, run_analysis
@@ -74,10 +75,9 @@ def test_entrada_ruim_nao_gera_resultado(aoi):
         rodar(aoi=aoi)
 
 
-@pytest.mark.parametrize("crs", [3857, 3395])
-def test_projecao_que_infla_a_area_e_recusada(crs):
+def test_projecao_que_infla_a_area_e_recusada():
     with pytest.raises(CrsError, match="muda o tamanho"):
-        rodar(target_crs=crs)
+        rodar(target_crs=3395)
 
 
 def test_outra_projecao_da_o_mesmo_percentual():
@@ -116,3 +116,34 @@ def test_poligonos_repetidos_da_mesma_classe_contam_uma_vez():
     assert r.rows[0].feature_count == 2
     assert r.classes_are_exclusive
     assert "mesma classe" in r.warnings[0]
+
+
+def em_metros(*formas, crs) -> gpd.GeoDataFrame:
+    return gpd.GeoDataFrame({"classe": list("abcdef")[: len(formas)]}, geometry=[*formas], crs=crs)
+
+
+@pytest.mark.parametrize(
+    ("crs", "x", "y", "lado", "calculo"),
+    [(4326, -47.6, -22.5, 0.1, None), (31983, 300_000, 7_400_000, 100_000, 10857)],
+)
+def test_lado_comprido_nao_cria_vao_com_os_vizinhos(crs, x, y, lado, calculo):
+    # À esquerda um polígono só; à direita dois, com um canto no meio do lado comum.
+    aoi = em_metros(box(x, y, x + lado, y + lado), crs=crs)
+    tema = em_metros(
+        box(x, y, x + lado * 0.45, y + lado),
+        box(x + lado * 0.45, y, x + lado, y + lado * 0.52),
+        box(x + lado * 0.45, y + lado * 0.52, x + lado, y + lado),
+        crs=crs,
+    )
+    r = analyze(validate_aoi(aoi), validate_theme(tema, "classe"), calculo)
+    assert r.uncovered_area_m2 <= r.tolerance_m2
+    assert r.overlap_area_m2 <= r.tolerance_m2
+
+
+def test_falha_na_conta_de_poligonos_vira_erro_explicado(monkeypatch):
+    def falha(*_):
+        raise shapely.errors.GEOSException("TopologyException")
+
+    monkeypatch.setattr("geoanalyzer.services.analysis.clip_theme", falha)
+    with pytest.raises(CalculationError, match="entre os polígonos"):
+        rodar()

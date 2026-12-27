@@ -4,7 +4,7 @@ import geopandas as gpd
 import shapely
 from pyproj import CRS
 
-from geoanalyzer.geo.crs import reproject
+from geoanalyzer.geo.crs import add_points, longest_side, reproject
 
 BOUNDS_MARGIN = 0.01
 
@@ -19,7 +19,7 @@ def select_nearby(theme: gpd.GeoDataFrame, aoi: gpd.GeoDataFrame) -> gpd.GeoData
 
     Assim uma camada do país inteiro não precisa ser projetada em uma zona UTM só.
     """
-    west, south, east, north = aoi.to_crs(theme.crs).total_bounds
+    west, south, east, north = add_points(aoi, longest_side(aoi)).to_crs(theme.crs).total_bounds
     margin = BOUNDS_MARGIN * max(east - west, north - south)
     box = shapely.box(west - margin, south - margin, east + margin, north + margin)
     return theme[shapely.intersects(theme.geometry.envelope.values, box)]
@@ -29,7 +29,7 @@ def clip_theme(
     theme: gpd.GeoDataFrame, aoi: gpd.GeoDataFrame, aoi_union: shapely.Geometry, crs: CRS
 ) -> gpd.GeoDataFrame:
     """Recorta a camada pela área. Fica só o que tem área: toque de borda não conta."""
-    nearby = reproject(select_nearby(theme, aoi), crs)
+    nearby = reproject(select_nearby(theme, aoi), crs, longest_side(aoi))
     shapely.prepare(aoi_union)
     touching = nearby[shapely.intersects(aoi_union, nearby.geometry.values)]
     clipped = touching.set_geometry(touching.geometry.intersection(aoi_union).map(only_polygons))

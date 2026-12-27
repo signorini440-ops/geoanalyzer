@@ -130,3 +130,22 @@ def test_outro_crs_declarado_e_usado_com_aviso(gravar):
 def test_crs_que_nao_se_reconhece_bloqueia(gravar, crs):
     with pytest.raises(CrsError, match="não dá para reconhecer"):
         load_vector(gravar(colecao(feicao(), crs=crs)))
+
+
+def test_altitude_diferente_no_fecho_nao_impede_a_leitura(gravar):
+    anel = [[-46, -23, 1], [-45.9, -23, 1], [-45.9, -22.9, 1], [-46, -23, 2]]
+    dados, avisos = load_vector(gravar(colecao(feicao([anel]))))
+    assert dados.is_valid.all()
+    assert "altitude" in avisos[0]
+
+
+def test_letra_corrompida_e_recusada_e_emoji_inteiro_passa(gravar):
+    with pytest.raises(ReadError, match="letra corrompida"):
+        load_vector(gravar(colecao(feicao(classe="\ud83c"))))
+    dados, _ = load_vector(gravar(colecao(feicao(classe="\U0001f333"))))
+    assert dados["classe"][0] == "\U0001f333"
+
+
+def test_geometria_malformada_explica_em_portugues(gravar):
+    with pytest.raises(ReadError, match="feição 1. As coordenadas ou o tipo"):
+        load_vector(gravar(colecao(feicao([[]]))))

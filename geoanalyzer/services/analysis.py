@@ -8,11 +8,19 @@ from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 
+import shapely
+
 from geoanalyzer.config import DEFAULT_LIMITS, Limits
-from geoanalyzer.exceptions import CrsError
+from geoanalyzer.exceptions import CalculationError, CrsError
 from geoanalyzer.formatting import numero
 from geoanalyzer.geo import metrics
-from geoanalyzer.geo.crs import choose_analysis_crs, datum_warning, parse_target_crs, reproject
+from geoanalyzer.geo.crs import (
+    choose_analysis_crs,
+    datum_warning,
+    longest_side,
+    parse_target_crs,
+    reproject,
+)
 from geoanalyzer.geo.validate import validate_aoi, validate_theme
 from geoanalyzer.geo.vector import clip_theme, dissolve_aoi
 from geoanalyzer.io.vector import load_vector
@@ -28,7 +36,10 @@ def run_analysis(request: AnalysisRequest, limits: Limits = DEFAULT_LIMITS) -> A
     aoi = validate_aoi(*load_vector(request.aoi_path, limits))
     data, warnings = load_vector(request.theme_path, limits)
     theme = validate_theme(data, request.class_field, warnings)
-    result = analyze(aoi, theme, request.target_crs)
+    try:
+        result = analyze(aoi, theme, request.target_crs)
+    except shapely.errors.GEOSException as error:
+        raise CalculationError(f"A conta entre os polígonos falhou ({error}).") from error
     return replace(result, provenance=_provenance(request, aoi, theme))
 
 
@@ -42,7 +53,7 @@ def analyze(
     else:
         crs, reason = parse_target_crs(target_crs), "Escolhido pelo usuário."
 
-    aoi_union = dissolve_aoi(reproject(aoi.data, crs))
+    aoi_union = dissolve_aoi(reproject(aoi.data, crs, longest_side(aoi.data)))
     geodesic_m2 = metrics.geodesic_area(aoi_union, crs)
     distortion = aoi_union.area / geodesic_m2 - 1
     if abs(distortion) > MAX_DISTORTION:

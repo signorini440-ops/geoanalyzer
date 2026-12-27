@@ -1,8 +1,8 @@
 {
   "analise": {
-    "id": "12744f1b-e6f2-4ea8-9de4-d3385144e1c3",
-    "calculado_em_utc": "2026-12-27T02:00:47+00:00",
-    "duracao_segundos": 9.536460819000013,
+    "id": "2000f250-f5ce-4d00-83e1-ed1cdb912f8d",
+    "calculado_em_utc": "2026-12-27T14:04:34+00:00",
+    "duracao_segundos": 8.830418494000014,
     "versoes": {
       "geoanalyzer": "0.1.0",
       "geopandas": "1.2.1",
@@ -18,7 +18,7 @@
     },
     "camada": {
       "arquivo": "rio_claro_uso_2022.geojson",
-      "sha256": "7b5647fa50d0fe14088dcf29a9cee52eeed3744d1293aea70def1bd932eb2a76",
+      "sha256": "b440f690d133a9c5f383aaff7d902dac1301c723427f63d487f15aa9a3fff386",
       "crs": "EPSG:4326",
       "campo_de_classe": "classe"
     },
@@ -26,75 +26,73 @@
   },
   "metodo": {
     "descricao": "União da área, recorte da camada e união por classe.",
-    "crs_do_calculo": "EPSG:32722",
-    "motivo_do_crs": "Escolhido pelo usuário.",
-    "tolerancia_m2": 0.4995154983828434,
+    "crs_do_calculo": "EPSG:31983",
+    "motivo_do_crs": "A área cabe em uma zona UTM.",
+    "tolerancia_m2": 0.4988559056604689,
     "crs_do_mapa_exportado": "EPSG:4326",
     "casas_decimais_do_mapa": 9
   },
   "resultado": {
     "unidade": "m2",
-    "area_total_m2": 499515498.3828434,
-    "area_no_terreno_m2": 498384694.85242856,
-    "coberto_m2": 499515280.48904294,
-    "sem_dados_m2": 217.8938004374504,
-    "classes_sobrepostas_m2": 221.3905570815568,
-    "classes_formam_um_todo": false,
+    "area_total_m2": 498855905.6604689,
+    "area_no_terreno_m2": 498384761.7940376,
+    "coberto_m2": 498855905.1592401,
+    "sem_dados_m2": 0.5012287497520447,
+    "classes_sobrepostas_m2": 0.0,
+    "classes_formam_um_todo": true,
     "classes": [
       {
         "classe": "Pastagem e campo",
         "rotulo": "Pastagem e campo",
-        "area_m2": 166154758.91877672,
-        "percentual_da_area": 33.26318391655404,
+        "area_m2": 165944470.83503324,
+        "percentual_da_area": 33.26501078810087,
         "feicoes": 924
       },
       {
         "classe": "Cana",
         "rotulo": "Cana",
-        "area_m2": 162865739.1366385,
-        "percentual_da_area": 32.6047419277096,
+        "area_m2": 162645015.37916487,
+        "percentual_da_area": 32.603606278616304,
         "feicoes": 821
       },
       {
         "classe": "Floresta",
         "rotulo": "Floresta",
-        "area_m2": 90506709.05260345,
-        "percentual_da_area": 18.118899082333666,
+        "area_m2": 90386051.24329022,
+        "percentual_da_area": 18.118669182360794,
         "feicoes": 1003
       },
       {
         "classe": "Área urbana ou solo exposto",
         "rotulo": "Área urbana ou solo exposto",
-        "area_m2": 59937445.337329954,
-        "percentual_da_area": 11.999116249921064,
+        "area_m2": 59857394.36057719,
+        "percentual_da_area": 11.998934698653706,
         "feicoes": 390
       },
       {
         "classe": "Silvicultura",
         "rotulo": "Silvicultura",
-        "area_m2": 11303696.115264315,
-        "percentual_da_area": 2.2629320114910287,
+        "area_m2": 11287760.492038643,
+        "percentual_da_area": 2.2627296507784185,
         "feicoes": 194
       },
       {
         "classe": "Outras lavouras",
         "rotulo": "Outras lavouras",
-        "area_m2": 7573593.095957969,
-        "percentual_da_area": 1.516187810083391,
+        "area_m2": 7563291.047991475,
+        "percentual_da_area": 1.5161273951398702,
         "feicoes": 294
       },
       {
         "classe": "Água",
         "rotulo": "Água",
-        "area_m2": 1173560.2230282808,
-        "percentual_da_area": 0.2349397019367014,
+        "area_m2": 1171921.8011425252,
+        "percentual_da_area": 0.23492190587398964,
         "feicoes": 53
       }
     ]
   },
-  "avisos": [
-    "Há classes sobrepostas em 221,4 m² (0,00% da área). A soma dos percentuais passa da parte coberta."
-  ],
+  "avisos": [],
   "limitacoes": [
     "Os percentuais são sobre a área toda, e não só sobre a parte coberta.",
     "A área calculada não é mais precisa do que os dados usados.",

@@ -29,7 +29,7 @@ from passo2_treinar import carregar, novo_modelo
 from rasterio.features import geometry_mask, shapes, sieve
 from rasterio.transform import Affine
 from rasterio.windows import Window
-from scipy.ndimage import uniform_filter
+from scipy.ndimage import maximum_filter, uniform_filter
 from shapely.geometry import shape
 
 from geoanalyzer.io.export import export_results
@@ -69,11 +69,18 @@ def janela_do_municipio(area: gpd.GeoDataFrame, transform: Affine) -> Window:
 
 
 def media_e_desvio(imagem: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Média e desvio em janelas de 5 x 5 pixels, como no passo 1."""
-    imagem = imagem.astype("float64")
+    """Média e desvio em janelas de 5 x 5 pixels, como no passo 1.
+
+    Uma janela com pixel vazio fica vazia. Sem separar os vazios antes, o filtro espalharia cada um
+    deles pelo resto da linha.
+    """
+    vazio = np.isnan(imagem)
+    imagem = np.where(vazio, 0, imagem).astype("float64")
     media = uniform_filter(imagem, 5)
     quadrado = uniform_filter(imagem**2, 5)
-    return media, np.sqrt(np.maximum(quadrado - media**2, 0))
+    desvio = np.sqrt(np.maximum(quadrado - media**2, 0))
+    perto = maximum_filter(vazio, 5)
+    return np.where(perto, np.nan, media), np.where(perto, np.nan, desvio)
 
 
 def medidas_do_mapa(cenas: dict, janela: Window) -> dict[str, np.ndarray]:
@@ -147,13 +154,18 @@ def main() -> None:
 
     poligonos = em_poligonos(np.where(fora, 0, limpo).astype("uint8"), transform, crs)
     tema = RESULTADOS / "rio_claro_uso_2022.geojson"
-    poligonos.to_crs(4326).to_file(tema, driver="GeoJSON", COORDINATE_PRECISION=7)
+    # Um ponto em cada canto de pixel. Sem isso, vizinhos se sobrepõem um pouco ao virar graus.
+    poligonos.geometry = poligonos.geometry.segmentize(PIXEL_M)
+    poligonos.to_crs(4326).to_file(tema, driver="GeoJSON", COORDINATE_PRECISION=8)
     print(len(poligonos), "polígonos,", round(tema.stat().st_size / 1e6, 1), "MB")
 
-    pedido = AnalysisRequest(DADOS / "rio_claro.geojson", tema, "classe", target_crs=f"EPSG:{crs}")
+    # O programa escolhe a projeção. A da imagem é a zona vizinha e aumentaria a área em 0,2%.
+    pedido = AnalysisRequest(DADOS / "rio_claro.geojson", tema, "classe")
     resultado = run_analysis(pedido)
     pasta = RESULTADOS / "geoanalyzer"
     pasta.mkdir(exist_ok=True)
+    for antigo in pasta.glob("geoanalyzer_*"):  # só os que este passo gravou antes
+        antigo.unlink()
     print(export_results(resultado, pasta))
 
     # Conferência: a mesma conta feita direto nos pixels, antes e depois da limpeza.

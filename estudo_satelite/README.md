@@ -10,12 +10,12 @@ Nos 361 pontos em que os três analistas concordaram, longe da divisa entre dois
 
 | Classe | Hectares | % do município |
 |---|---:|---:|
-| Pastagem e campo | 16.615 | 33,3 |
-| Cana | 16.287 | 32,6 |
-| Floresta | 9.051 | 18,1 |
-| Área urbana ou solo exposto | 5.994 | 12,0 |
-| Silvicultura (eucalipto e pinus) | 1.130 | 2,3 |
-| Outras lavouras | 757 | 1,5 |
+| Pastagem e campo | 16.594 | 33,3 |
+| Cana | 16.265 | 32,6 |
+| Floresta | 9.039 | 18,1 |
+| Área urbana ou solo exposto | 5.986 | 12,0 |
+| Silvicultura (eucalipto e pinus) | 1.129 | 2,3 |
+| Outras lavouras | 756 | 1,5 |
 | Água | 117 | 0,2 |
 
 São áreas do mapa, e o mapa tem erros. A próxima seção mostra quais. Há também
@@ -41,7 +41,7 @@ Cada linha é o que os analistas viram, e cada coluna é o que o modelo disse. A
 vezes em que ele deu o nome da classe e estava certo. O F1 junta os dois, de 0 a 1.
 
 "Outras lavouras" é a classe fraca: de cada três pontos, o modelo achou um. Ela mistura soja, milho,
-café e laranja, que são bem diferentes entre si. Os 757 hectares dela em Rio Claro devem ser lidos com
+café e laranja, que são bem diferentes entre si. Os 756 hectares dela em Rio Claro devem ser lidos com
 desconfiança.
 
 Para comparar:
@@ -74,8 +74,10 @@ diferença ficou dentro da margem. Os pontos estão longe uns dos outros, cerca 
 6. **Mapa.** O modelo final usou todos os pontos e classificou o município inteiro. Manchas menores que
    meio hectare passaram para a vizinha.
 7. **Áreas.** O mapa virou 3.679 polígonos e entrou no GeoAnalyzer com o limite do IBGE. Contando os
-   pixels direto, a maior diferença em uma classe foi menor que 1 hectare. O QGIS também mediu
+   pixels direto, os percentuais são os mesmos até a segunda casa. O QGIS também mediu
    o mapa, com [conferir_qgis.py](conferir_qgis.py), e a maior diferença foi de 0,1 hectare.
+   A conta usa a zona UTM 23S, que é a do município. As imagens vêm na zona vizinha, a 22S, que
+   aumentaria as áreas em 0,2%. O total ficou em 49.886 hectares, 0,09% acima do medido no terreno.
 
 ### Um erro no catálogo de imagens
 
@@ -113,7 +115,7 @@ estudo:
 
 O passo 1 leva uns cinco minutos e os outros, cerca de um minuto cada. Os passos 1 e 3 usam a internet.
 O resultado do passo 1 já está em `dados/`, então dá para começar pelo passo 2. O mapa em GeoJSON tem
-8,7 MB e não vai para o Git: o passo 3 cria de novo.
+14,8 MB e não vai para o Git: o passo 3 cria de novo.
 
 ## De onde vêm os dados
 

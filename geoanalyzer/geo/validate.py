@@ -4,6 +4,7 @@ Problema na geometria bloqueia, sem conserto automático. O que não atrapalha a
 usuário precisa saber, vira aviso.
 """
 
+import math
 from collections.abc import Hashable, Iterable
 
 import geopandas as gpd
@@ -27,8 +28,12 @@ def validate_theme(
 ) -> ValidatedLayer:
     """Valida a camada temática e o campo que guarda a classe de cada polígono."""
     fields = class_fields(data)
+    if not data.empty and not fields:
+        raise ValidationError(
+            "A camada temática só tem os desenhos, sem campos. Falta o campo que diz a classe."
+        )
     if not data.empty and class_field not in fields:
-        available = ", ".join(fields) or "nenhum"
+        available = ", ".join(fields)
         raise ValidationError(
             f'A camada temática não tem o campo "{class_field}". Campos disponíveis: {available}.'
         )
@@ -53,12 +58,22 @@ def _check_classes(values: pd.Series, field: str) -> list[str]:
     if not values.map(lambda v: isinstance(v, Hashable)).all():
         raise ValidationError(f'O campo "{field}" guarda listas ou objetos e não serve de classe.')
 
+    if any(isinstance(v, float) and math.isinf(v) for v in values):
+        raise ValidationError(f'O campo "{field}" tem um número grande demais para ser classe.')
+    booleans = {int(v) for v in values if isinstance(v, bool)}
+    if any(v in booleans for v in values if type(v) in (int, float)):
+        raise ValidationError(
+            f'O campo "{field}" mistura verdadeiro/falso com número, e "true" e 1 virariam '
+            "a mesma classe. Use um tipo só."
+        )
+
     warnings = []
     missing = without_class(values)
     if missing.any():
+        count = int(missing.sum())
+        rest = "está sem classe" if count == 1 else "estão sem classe"
         warnings.append(
-            f'{int(missing.sum())} de {len(values)} feições estão sem classe em "{field}". '
-            "Elas serão contadas à parte."
+            f'{count} de {len(values)} feições {rest} em "{field}". Essa parte é contada separada.'
         )
     present = values[~missing]
     if present.map(lambda v: isinstance(v, str)).nunique() > 1:

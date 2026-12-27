@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import geopandas as gpd
+import pandas as pd
 import pytest
 from shapely.geometry import LineString, Polygon, box
 
@@ -121,3 +122,17 @@ def test_validar_nao_mexe_nos_dados_de_entrada():
     camada = validate_theme(dados, "classe")
     camada.data["nova"] = 1
     assert dados.equals(copia)
+
+
+@pytest.mark.parametrize(
+    ("valores", "mensagem"), [([True, 1], "mesma classe"), ([1e999], "grande")]
+)
+def test_classe_que_confundiria_o_calculo_e_bloqueada(valores, mensagem):
+    with pytest.raises(ValidationError, match=mensagem):
+        validate_theme(tema(pd.Series(valores, dtype=object)), "classe")
+
+
+def test_camada_so_com_desenhos_explica_o_que_falta():
+    camada = gpd.GeoDataFrame(geometry=[box(0, 0, 1, 1)], crs="EPSG:4326")
+    with pytest.raises(ValidationError, match="Falta o campo que diz a classe"):
+        validate_theme(camada, "")

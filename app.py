@@ -8,6 +8,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
+import plotly.graph_objects as go
 import streamlit as st
 
 from geoanalyzer.config import DEFAULT_LIMITS
@@ -74,16 +75,20 @@ def main() -> None:
     if st.button("Calcular", type="primary"):
         st.session_state.pop("resultado", None)
         try:
-            with st.spinner("Calculando..."):
+            with st.spinner("Calculando. Um mapa com milhares de polígonos leva até um minuto."):
                 resultado = calcular(area, camada, pedido)
-                st.session_state["resultado"] = (chave, resultado, preparar_arquivos(resultado))
+                arquivos = preparar_arquivos(resultado)
+                # O desenho também demora, então fica guardado com o resultado.
+                mapa = result_map(resultado, pedido.campo)
+                st.session_state["resultado"] = (chave, resultado, arquivos, mapa)
         except GeoAnalyzerError as erro:
             st.error(texto_markdown(str(erro)))
             return
     guardado = st.session_state.get("resultado")
     if guardado and guardado[0] == chave:
-        mostrar_resultado(guardado[1])
-        oferecer_arquivos(guardado[2])
+        _, resultado, arquivos, mapa = guardado
+        mostrar_resultado(resultado, mapa)
+        oferecer_arquivos(arquivos)
     else:
         st.write("Confira os dados acima e clique em Calcular.")
 
@@ -91,18 +96,20 @@ def main() -> None:
 def escolher_arquivos() -> tuple[Arquivo | None, Arquivo | None]:
     st.subheader("1. Arquivos")
     exemplo = st.toggle("Usar o exemplo inventado", help="Uma área e um mapa que não existem.")
-    if exemplo:
-        st.info("Exemplo inventado. Os números não descrevem nenhum lugar real.")
-        return _ler_exemplo("area_exemplo.geojson"), _ler_exemplo("uso_exemplo.geojson")
-
     ajuda = f"GeoJSON com polígonos, até {LIMITE_MB} MB."
     colunas = st.columns(2)
     enviados = [
-        coluna.file_uploader(rotulo, type=["geojson", "json"], help=ajuda, key=chave)
+        coluna.file_uploader(
+            rotulo, type=["geojson", "json"], help=ajuda, key=chave, disabled=exemplo
+        )
         for coluna, rotulo, chave in zip(
             colunas, ("Área de interesse", "Camada com as classes"), ("area", "camada"), strict=True
         )
     ]
+    # O envio continua na tela durante o exemplo; se saísse, os arquivos da pessoa se perderiam.
+    if exemplo:
+        st.info("Exemplo inventado. Os números não descrevem nenhum lugar real.")
+        return _ler_exemplo("area_exemplo.geojson"), _ler_exemplo("uso_exemplo.geojson")
     area, camada = (Arquivo(e.name, e.getvalue()) if e else None for e in enviados)
     if area is None:
         st.write("Envie a área para começar, ou use o exemplo.")
@@ -208,7 +215,7 @@ def oferecer_arquivos(arquivos: list[Baixavel]) -> None:
             st.caption(arquivo.explicacao)
 
 
-def mostrar_resultado(r: AnalysisResult) -> None:
+def mostrar_resultado(r: AnalysisResult, mapa: go.Figure) -> None:
     for coluna, rotulo, m2 in zip(
         st.columns(3),
         ("Área total", "Coberta pela camada", "Sem dados"),
@@ -225,8 +232,7 @@ def mostrar_resultado(r: AnalysisResult) -> None:
 
     esquerda, direita = st.columns([3, 2])
     with esquerda:
-        campo = r.provenance.class_field
-        st.plotly_chart(result_map(r, campo), config=OPCOES_MAPA, theme=None)
+        st.plotly_chart(mapa, config=OPCOES_MAPA, theme=None)
         st.caption("Clique em um nome da legenda para esconder. Dois cliques deixam só ele.")
     with direita:
         st.table(_tabela(r), hide_index=True)

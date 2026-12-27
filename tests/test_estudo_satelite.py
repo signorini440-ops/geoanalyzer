@@ -107,3 +107,16 @@ def test_poligonos_guardam_a_area_dos_pixels():
     areas = poligonos.set_index("classe").area
     assert areas["Floresta"] == 2 * 400
     assert areas["Cana"] == 3 * 400  # o pixel zero, sem dado, ficou de fora
+
+
+def test_pixel_vazio_so_apaga_as_janelas_que_tocam_nele():
+    imagem = np.random.default_rng(1).random((20, 20))
+    com_vazio = imagem.copy()
+    com_vazio[10, 10] = np.nan
+    for certo, novo in zip(
+        passo3.media_e_desvio(imagem), passo3.media_e_desvio(com_vazio), strict=True
+    ):
+        vazios = np.zeros((20, 20), bool)
+        vazios[8:13, 8:13] = True
+        assert np.isnan(novo[vazios]).all()
+        assert novo[~vazios] == pytest.approx(certo[~vazios])

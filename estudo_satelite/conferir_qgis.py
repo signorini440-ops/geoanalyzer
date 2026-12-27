@@ -20,7 +20,7 @@ import processing  # noqa: E402
 from processing.core.Processing import Processing  # noqa: E402
 
 Processing.initialize()
-UTM = QgsCoordinateReferenceSystem("EPSG:32722")
+UTM = QgsCoordinateReferenceSystem("EPSG:31983")
 
 
 def rodar(ferramenta: str, **opcoes):

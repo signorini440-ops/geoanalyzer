@@ -93,6 +93,30 @@ do interior de São Paulo que não tinha visto, e depois mapeou Rio Claro. Os he
 GeoAnalyzer. O estudo usa a internet e bibliotecas próprias; o programa principal continua sem as duas
 coisas. Aprovado em 27/12/2026.
 
+## Revisão antes de publicar
+
+Em 27/12/2026 o programa e o estudo foram revistos à procura de erros. Entraram arquivos estragados, 530
+mapas sorteados e a tela em um navegador de verdade, sem internet. O que foi corrigido:
+
+- Lados compridos deixavam um vão falso de "sem dados" ao trocar de projeção. Foram 27 m² em um quadrado
+  de 11 mil hectares, e 218 hectares em um arquivo UTM com lados de 100 km.
+- Em áreas maiores que o Brasil, polígonos perto da borda podiam ficar de fora.
+- Web Mercator passava na conferência perto do equador. Agora é sempre recusado.
+- `true` e 1 viravam a mesma classe. Agora o programa recusa a mistura.
+- Número grande demais ou letra estragada derrubava o programa. Agora há uma mensagem.
+- Um polígono com altitude diferente no último ponto era recusado sem motivo.
+- Classes com o mesmo nome trocavam de lugar nos rótulos do mapa, e o código -1 ganhava um apóstrofo no CSV.
+- Na tela, ver o exemplo apagava os arquivos enviados.
+- No estudo, os hectares usavam a zona da imagem e estavam 0,13% acima dos que a tela mostra.
+
+O que continua em aberto:
+
+- Um mapa gravado com seis ou sete casas decimais costuma ter sobreposições de poucos metros quadrados. O
+  programa trata como classes sobrepostas e não mostra o gráfico.
+- Uma área que cruza o meridiano de 180 graus, no Pacífico, não pode ser exportada.
+- "Cana" e "Cana " com espaço no fim contam como duas classes, sem aviso.
+- A tela não foi aberta em um computador com Windows, nem o CSV no Excel. Os testes automáticos rodam lá.
+
 ## Preparar a publicação
 
 Entram a licença, a comparação com o QGIS, os testes em Windows e o README para quem chega de fora. O

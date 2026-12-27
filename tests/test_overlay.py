@@ -60,3 +60,12 @@ def test_camada_longe_nem_e_projetada():
     aoi = quadro(ret(0, 1000))
     tema = quadro(box(-46.7, -23.6, -46.6, -23.5), box(100, 60, 101, 61), crs=4326)
     assert list(select_nearby(tema, aoi)["n"]) == [0]
+
+
+def test_borda_curva_de_area_grande_nao_perde_vizinhos():
+    # Em Albers, o paralelo do sul sai da caixa formada só pelos quatro cantos.
+    aoi = quadro(box(-73, -33, -35, -32.9), crs=4326)
+    albers = aoi.set_geometry(aoi.segmentize(0.01)).to_crs(10857)
+    x0, y0, x1, y1 = albers.total_bounds
+    pontas = quadro(box(x0, y0, x1, y0 + 100), box(x0, y1 - 100, x1, y1), crs=10857)
+    assert list(select_nearby(pontas, aoi)["n"]) == [0, 1]

@@ -41,7 +41,7 @@ def test_bate_com_a_contagem_de_celulas(semente, em_graus):
     aoi = gpd.GeoDataFrame(geometry=formas_aoi, crs=31983)
     tema = gpd.GeoDataFrame({"classe": classes}, geometry=formas, crs=31983)
     if em_graus:
-        aoi, tema = aoi.to_crs(4326), tema.to_crs(4326)
+        aoi, tema = (g.set_geometry(g.segmentize(50)).to_crs(4326) for g in (aoi, tema))
     r = analyze(validate_aoi(aoi), validate_theme(tema, "classe"), 31983)
 
     dentro = np.any(mascaras_aoi, axis=0)

@@ -19,6 +19,7 @@ CRS_DESENHO = 31983
 ORIGEM_X, ORIGEM_Y = 333_000, 7_394_000
 # 10 casas em graus equivalem a cerca de 0,01 mm. Com 6 casas, a área de 100 ha já muda ~25 m².
 CASAS_DECIMAIS = 10
+MAIOR_LADO = 50  # metros
 
 Feicao = tuple[dict, BaseGeometry]
 
@@ -81,6 +82,10 @@ def para_geojson(feicoes: list[Feicao], em_graus: bool = True) -> dict:
     saida = []
     for propriedades, geometria in feicoes:
         if em_graus:
+            # Sem pontos no meio, um lado reto em metros deixaria de ser reto em graus.
+            # O segmentize conserta polígono inválido sem avisar, e o laço precisa do defeito.
+            if geometria.is_valid:
+                geometria = geometria.segmentize(MAIOR_LADO)
             geometria = transform(geometria, para_wgs84, interleaved=False)
         geo = mapping(geometria)
         saida.append(

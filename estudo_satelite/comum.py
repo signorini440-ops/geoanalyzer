@@ -59,7 +59,8 @@ def buscar_cenas(quadro: str) -> dict[str, dict]:
     with urllib.request.urlopen(requisicao, timeout=60) as resposta:
         itens = json.load(resposta)["features"]
     cenas: dict[str, dict] = {}
-    for item in itens:
+    # Se uma data tiver duas versões, vale sempre a de maior número.
+    for item in sorted(itens, key=lambda item: item["id"]):
         p = item["properties"]
         data = p["datetime"][:10]
         if data not in datas or p["s2:nodata_pixel_percentage"] > 5:

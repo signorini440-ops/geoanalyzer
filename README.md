@@ -21,7 +21,7 @@ por analistas do MapBiomas, e os hectares foram calculados pelo GeoAnalyzer.
 
 - Acertou 71% de 786 pontos, em lugares que não viu no treino. Dizer sempre a classe mais comum daria 32%.
 - Vai bem em água, cana e floresta. Vai mal em "outras lavouras", em que achou 34% dos pontos.
-- As áreas de Rio Claro batem com o QGIS: a maior diferença em uma classe foi de 0,1 hectare em 16.615.
+- As áreas de Rio Claro batem com o QGIS: a maior diferença em uma classe foi de 0,1 hectare em 16.594.
 
 O [relatório](estudo_satelite/README.md) tem a matriz de confusão, o método, os limites e os comandos
 para refazer.

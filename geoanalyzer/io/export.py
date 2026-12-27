@@ -69,7 +69,9 @@ def to_csv(result: AnalysisResult) -> bytes:
     writer.writerow(CSV_COLUMNS)
     for row in result.rows:
         kind = "sem_classe" if row.class_id is None else "classe"
-        writer.writerow(_csv_line(result, kind, row.label, row.area_m2, row.feature_count))
+        # Só texto vira fórmula. O código -1 fica como está.
+        label = _safe_text(row.label) if isinstance(row.class_id, str) else row.label
+        writer.writerow(_csv_line(result, kind, label, row.area_m2, row.feature_count))
     for kind, label, area_m2 in (
         ("coberto", "Coberto", result.covered_area_m2),
         ("sem_dados", "Sem dados", result.uncovered_area_m2),
@@ -180,7 +182,7 @@ def _csv_line(result: AnalysisResult, kind: str, label: str, area_m2: float, cou
         f"{area_m2 / 1_000_000:.8f}",
         f"{100 * area_m2 / result.aoi_area_m2:.6f}",
     )
-    return [kind, _safe_text(label), *(n.replace(".", ",") for n in numbers), count]
+    return [kind, label, *(n.replace(".", ",") for n in numbers), count]
 
 
 def _safe_text(text: str) -> str:
@@ -222,7 +224,8 @@ def _check_areas(records: list[dict], shapes: gpd.GeoSeries, result: AnalysisRes
     for record, area_m2, limit in zip(records, in_meters.area, limits, strict=True):
         if abs(area_m2 - record["area_m2"]) > limit:
             raise ExportError(
-                f'No mapa exportado, "{record["rotulo"]}" ficou com área diferente da tabela.'
+                f'No mapa exportado, "{record["rotulo"]}" ficou com área diferente da tabela. '
+                "Isso acontece quando a área cruza o meridiano de 180 graus, no Pacífico."
             )
 
 

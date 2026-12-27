@@ -6,7 +6,13 @@ from pyproj import CRS
 from shapely.geometry import box
 
 from geoanalyzer.exceptions import CrsError
-from geoanalyzer.geo.crs import choose_analysis_crs, datum_warning, parse_target_crs, reproject
+from geoanalyzer.geo.crs import (
+    choose_analysis_crs,
+    datum_warning,
+    longest_side,
+    parse_target_crs,
+    reproject,
+)
 from geoanalyzer.geo.metrics import geodesic_area
 
 
@@ -51,7 +57,7 @@ def test_crs_pedido_desconhecido():
 def test_retangulo_grande_em_graus_mantem_a_area():
     """Sem pontos no meio das arestas, 5° x 5° perderia o arco dos paralelos."""
     dados = area(-55, -20, -50, -15)
-    projetada = reproject(dados, CRS(10857)).geometry.iloc[0]
+    projetada = reproject(dados, CRS(10857), longest_side(dados)).geometry.iloc[0]
     sem_pontos = dados.to_crs(10857).geometry.iloc[0]
     # Faixa entre dois paralelos: integral da fórmula do elipsoide, sem usar projeção.
     referencia = area_da_faixa(-20, -15, 5)
@@ -77,3 +83,10 @@ def test_datum_antigo_gera_aviso():
     assert datum_warning(CRS(4326), "A área") == []
     assert datum_warning(CRS(31983), "A área") == []
     assert "alguns metros" in datum_warning(CRS(29193), "A área")[0]  # SAD69 / UTM 23S
+
+
+@pytest.mark.parametrize("valor", ["EPSG:3857", "ESRI:102100"])
+def test_web_mercator_e_recusado_sempre(valor):
+    # No equador ele muda a área em menos de 1% e passaria na conferência de tamanho.
+    with pytest.raises(CrsError, match="Web Mercator"):
+        parse_target_crs(valor)

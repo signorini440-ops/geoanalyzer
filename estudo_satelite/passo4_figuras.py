@@ -23,7 +23,7 @@ CORES = {
     "Água": "#123a8c",
 }
 TINTA, APAGADO, FUNDO = "#222222", "#6b6b6b", "#e6e6e6"
-FONTES = "Imagens: Copernicus Sentinel-2 (2022). Limite: IBGE. Projeção: UTM 22S (EPSG:32722)."
+FONTES = "Imagens: Copernicus Sentinel-2 (2022). Limite: IBGE. Desenho em UTM 22S (EPSG:32722)."
 plt.rcParams.update({"font.size": 10, "text.color": TINTA, "axes.labelcolor": TINTA})
 
 

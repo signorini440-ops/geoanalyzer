@@ -43,13 +43,17 @@ O programa escolhe o CRS pelo lugar da área:
 
 Dá para pedir outro CRS, desde que seja projetado e em metros. A área calculada é comparada com a
 área geodésica, medida sobre o elipsoide, sem projeção. Diferença acima de 0,25% gera aviso; acima
-de 1%, o cálculo para. É isso que barra o Web Mercator.
+de 1%, o cálculo para. O Web Mercator é recusado sempre, porque perto do equador ele deforma menos de
+1% e passaria nessa conta.
 
 Dentro de uma zona UTM a diferença chega a 0,2%. No quadrado de teste, os 100 ha da projeção são
 100,01 ha no terreno. Os percentuais quase não mudam.
 
 O GeoJSON liga dois pontos com uma reta em graus, que vira curva em metros. Por isso arestas com
-mais de 0,01° (cerca de 1 km) ganham pontos no meio antes da projeção.
+mais de 50 m ganham pontos no meio antes da projeção. Em áreas grandes esse limite sobe, até 1 km, para
+a conta não ficar lenta. O mesmo vale quando o arquivo
+já está em metros e o cálculo usa outra projeção. Sem isso, um lado comprido não encosta nos vizinhos
+que têm cantos em outros pontos, e a conta acusa um vão que não existe.
 
 ### As contas
 
@@ -80,7 +84,7 @@ Além das respostas à mão, os testes sorteiam retângulos em uma grade de 10 m
 São 30 casos, com até três polígonos na AOI, doze na camada e classes sobrepostas. A contagem não
 usa nada do código do cálculo. O mapa de Rio Claro também foi
 medido no QGIS 3.34, com `estudo_satelite/conferir_qgis.py`. A maior diferença em uma classe foi de 0,1
-hectare em 16.615. No município inteiro foi de 0,18 hectare, porque o GeoAnalyzer põe pontos no meio das
+hectare em 16.594. No município inteiro foi de 0,18 hectare, porque o GeoAnalyzer põe pontos no meio das
 linhas longas antes de trocar de projeção e o QGIS troca só os cantos.
 
 ## Arquivos exportados

@@ -120,3 +120,11 @@ def test_tela_nao_faz_parte_do_nucleo():
         if "ui" not in arquivo.parts:
             codigo = arquivo.read_text(encoding="utf-8")
             assert not any(nome in codigo for nome in ("streamlit", "plotly", "geoanalyzer.ui"))
+
+
+def test_classe_chamada_sem_dados_nao_some_com_o_vazio():
+    # O nome igual fazia o mapa escrever "Sem dados" no lugar errado.
+    mapa = result_map(resultado(("Sem dados", 0, 300), ("mata", 300, 500)), "c")
+    posicoes = sorted(a.x - X for a in mapa.layout.annotations if a.text == "Sem dados")
+    assert len(posicoes) == 2
+    assert posicoes[0] < 300 and posicoes[1] > 500

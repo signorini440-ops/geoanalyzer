@@ -16,9 +16,8 @@ WGS84 = CRS.from_epsg(4326)
 BRAZIL_ALBERS = CRS.from_epsg(10857)
 WORLD_EQUAL_AREA = CRS.from_epsg(6933)
 SAME_POSITION_DATUMS = ("World Geodetic System 1984", "Sistema de Referencia Geocentrico")
-# Uma reta em graus vira curva em metros. Arestas maiores que isto (cerca de 1 km) ganham pontos
-# no meio, para o contorno continuar no mesmo lugar depois da projeção.
-MAX_SEGMENT_DEGREES = 0.01
+WEB_MERCATOR_METHOD = "Popular Visualisation Pseudo Mercator"
+METERS_PER_DEGREE = 111_320
 
 
 def crs_from_geojson(content: dict[str, Any]) -> tuple[CRS, list[str]]:
@@ -124,16 +123,39 @@ def parse_target_crs(value: str | int) -> CRS:
         raise CrsError(f"Não reconheço o CRS de cálculo {value!r}.") from error
     if not crs.is_projected or {axis.unit_name for axis in crs.axis_info} != {"metre"}:
         raise CrsError(f"O CRS de cálculo precisa ser projetado e em metros. {crs.name} não é.")
+    # Perto do equador ela deforma pouco e passaria na conferência de tamanho.
+    if crs.coordinate_operation and crs.coordinate_operation.method_name == WEB_MERCATOR_METHOD:
+        raise CrsError("Web Mercator é para mostrar mapas, não para medir área. Escolha outro CRS.")
     return crs
 
 
-def reproject(data: gpd.GeoDataFrame, crs: CRS) -> gpd.GeoDataFrame:
+def longest_side(aoi: gpd.GeoDataFrame) -> float:
+    """Maior lado, em metros, que pode ser projetado sem ganhar pontos no meio.
+
+    Uma reta em um CRS vira curva em outro. Sem pontos no meio, sobra um vão falso entre um lado
+    comprido e os vizinhos dele, que têm cantos em outros lugares. O vão cresce com o quadrado do
+    lado, e a tolerância cresce com a área; a raiz da largura mantém o vão abaixo da tolerância.
+    """
+    west, south, east, north = aoi.to_crs(WGS84).total_bounds
+    width_km = max(east - west, north - south) * METERS_PER_DEGREE / 1000
+    return min(max(50.0, 16 * math.sqrt(width_km)), 1000.0)
+
+
+def add_points(data: gpd.GeoDataFrame, longest_m: float) -> gpd.GeoDataFrame:
+    """Põe pontos no meio dos lados compridos. A forma não muda no CRS em que os dados estão."""
+    crs = CRS(data.crs)
+    if crs.is_geographic:
+        longest = longest_m / METERS_PER_DEGREE
+    else:  # nem todo CRS projetado está em metros
+        longest = longest_m / crs.axis_info[0].unit_conversion_factor
+    return data.set_geometry(data.geometry.segmentize(longest))
+
+
+def reproject(data: gpd.GeoDataFrame, crs: CRS, longest_m: float) -> gpd.GeoDataFrame:
     """Leva os dados para o CRS do cálculo, mantendo o contorno no lugar."""
     if CRS(data.crs).equals(crs):
         return data
-    if CRS(data.crs).is_geographic:
-        data = data.set_geometry(data.geometry.segmentize(MAX_SEGMENT_DEGREES))
-    projected = data.to_crs(crs)
+    projected = add_points(data, longest_m).to_crs(crs)
     if not shapely.is_valid(projected.geometry.values).all():
         raise CrsError(
             f"Um polígono ficou inválido ao passar para {crs.name}. "

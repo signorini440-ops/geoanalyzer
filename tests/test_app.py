@@ -56,6 +56,13 @@ def test_arquivos_enviados(tela):
     assert metricas(tela) == ["100,00 ha", "90,00 ha", "10,00 ha"]
 
 
+def test_ver_o_exemplo_nao_perde_os_arquivos_enviados(tela):
+    enviar(tela, "area", "aoi_quadrada")
+    tela.toggle[0].set_value(True).run()
+    tela.toggle[0].set_value(False).run()
+    assert "aoi_quadrada.geojson" in tela.success[0].value.replace("\\", "")
+
+
 def test_sobreposicao_mostra_aviso_e_nao_o_grafico(tela):
     enviar(tela, "area", "aoi_quadrada")
     enviar(tela, "camada", "tema_sobreposto")
@@ -87,7 +94,7 @@ def test_crs_errado_explica(tela):
     tela.toggle[0].set_value(True).run()
     tela.text_input[0].set_value("EPSG:3857").run()
     calcular(tela)
-    assert "muda o tamanho" in tela.error[0].value
+    assert "Web Mercator" in tela.error[0].value
     assert metricas(tela) == []
 
 

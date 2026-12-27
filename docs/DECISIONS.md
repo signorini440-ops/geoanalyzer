@@ -40,3 +40,7 @@ As técnicas podem ser revistas a qualquer momento. As demais são do responsáv
 | 27/12/2026 | O desconto de 1000 é decidido pela imagem, e não pelo aviso do catálogo | O aviso está errado em uma das 77 cenas | Técnica |
 | 27/12/2026 | Estudo com satélite aprovado e publicação em preparo | O portfólio já tem mapa e medida de acerto | Responsável |
 | 27/12/2026 | Testes automáticos no GitHub, em Linux e Windows | Não havia computador com Windows para testar. Rodam só quando o código muda | Técnica |
+| 27/12/2026 | Revisão completa antes de publicar | Achar e corrigir erros antes de mostrar o projeto | Responsável |
+| 27/12/2026 | Lados compridos ganham pontos antes da troca de projeção | Sem eles aparecia um vão falso entre vizinhos | Técnica |
+| 27/12/2026 | Web Mercator é recusado pelo nome, e não só pela deformação | Perto do equador ele deforma menos de 1% e passava | Técnica |
+| 27/12/2026 | Rio Claro medido na zona 23S, que é a do município | A zona da imagem aumentava as áreas em 0,2% | Técnica |

@@ -214,3 +214,8 @@ def test_grava_os_tres_arquivos_e_nao_sobrescreve(tmp_path):
 def test_sem_origem_nao_exporta():
     with pytest.raises(ExportError, match="run_analysis"):
         export.to_metadata(replace(rodar(), provenance=None))
+
+
+def test_codigo_negativo_nao_ganha_apostrofo():
+    rotulos = {x["classe"] for x in ler_csv(com_classes(-1, "-1"))}
+    assert {"-1", "'-1"} <= rotulos

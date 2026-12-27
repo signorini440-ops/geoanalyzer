@@ -21,6 +21,7 @@ FONT = "Source Sans, Source Sans Pro, sans-serif"
 HEIGHT = 560
 DETAIL = 1500  # o desenho ignora detalhes menores que 1/1500 da largura do mapa
 MAX_PREVIEW_FEATURES = 2_000
+MAX_OUTLINED = 500  # com mais polígonos que isso, os contornos brancos cobrem as cores
 CHARACTER_WIDTH = 0.015  # largura aproximada de uma letra, em relação à largura do mapa
 
 
@@ -41,17 +42,18 @@ def result_map(result: AnalysisResult, class_field: str) -> go.Figure:
     )
 
     ids = class_ids(result.clipped[class_field])
-    shapes = {}
+    outline = 1 if len(result.clipped) <= MAX_OUTLINED else 0
+    shapes = []  # nome e forma; o nome pode se repetir, como na classe 1 e na classe "1"
     for group in color_groups(result):
         chosen = [class_id in group.class_ids for class_id in ids]
         shape = result.clipped.geometry[chosen].union_all()
-        shapes[group.label] = shape
+        shapes.append((group.label, shape))
         hover = f"{group.label}: {numero(group.area_m2 / 10_000)} ha"
-        _add_shape(figure, shape.simplify(detail), group.label, group.color, hover)
+        _add_shape(figure, shape.simplify(detail), group.label, group.color, hover, outline=outline)
 
     if no_data:
-        covered = shapely.union_all(list(shapes.values()))
-        shapes[NO_DATA_LABEL] = aoi.difference(covered)
+        covered = shapely.union_all([shape for _, shape in shapes])
+        shapes.append((NO_DATA_LABEL, aoi.difference(covered)))
 
     if not result.classes_are_exclusive:
         by_class: dict = {}
@@ -127,6 +129,7 @@ def _add_shape(
     hover: str,
     show_legend: bool = True,
     hatch: bool = False,
+    outline: int = 1,
 ) -> None:
     x, y = _lines(shape)
     fill = {"fillcolor": color}
@@ -138,7 +141,7 @@ def _add_shape(
         y=y,
         mode="lines",
         fill="toself",
-        line={"color": color if hatch else "white", "width": 1},
+        line={"color": color if hatch else "white", "width": outline},
         name=texto_plotly(name),
         text=texto_plotly(hover),
         hoverinfo="text",
@@ -171,9 +174,9 @@ def _width(shape: shapely.Geometry) -> float:
     return max(east - west, north - south)
 
 
-def _add_names(figure: go.Figure, shapes: dict[str, shapely.Geometry], width: float) -> None:
+def _add_names(figure: go.Figure, shapes: list[tuple[str, shapely.Geometry]], width: float) -> None:
     """Escreve o nome no maior pedaço de cada classe, se couber. Assim a cor não fica sozinha."""
-    for name, shape in shapes.items():
+    for name, shape in shapes:
         largest = max(shapely.get_parts(shape), key=lambda part: part.area)
         circle = shapely.maximum_inscribed_circle(largest)
         # `circle` é um raio. O nome entra se couber no diâmetro, para não cobrir o vizinho.
