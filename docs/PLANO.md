@@ -76,10 +76,6 @@ Medidos no quadrado de teste, que tem 100 ha:
 | A projeção UTM deforma um pouco a área | 0,01% a menos aqui; na zona, de 0,08% a menos até 0,2% a mais | Resolvido na Fase 2: a diferença é medida em cada análise |
 | Web Mercator aumenta a área | 19,6% a mais | A especificação já proíbe, e há um teste para isso |
 
-## O que falta decidir
-
-1. **Publicação.** A licença MIT está proposta. Abrir o repositório depende do responsável.
-
 ## Imagens de satélite
 
 O portfólio precisa mostrar sensoriamento remoto, com mapas, matriz de confusão e acurácia. A
@@ -120,4 +116,4 @@ O que continua em aberto:
 ## Preparar a publicação
 
 Entram a licença, a comparação com o QGIS, os testes em Windows e o README para quem chega de fora. O
-repositório continua privado até o responsável liberar.
+repositório foi aberto ao público em 27/12/2026, com licença MIT.
