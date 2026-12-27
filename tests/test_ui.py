@@ -71,6 +71,15 @@ def test_grafico_soma_cem_por_cento():
     assert list(figura.data[0].text) == ["50,0%", "40,0%", "10,0%"]
 
 
+def test_sobra_de_arredondamento_nao_esconde_o_grafico():
+    pequena = resultado(("a", 0, 500.05), ("b", 500, 1000))  # 50 m², ou 0,005% da área
+    assert composition_chart(pequena) is not None
+    assert not pequena.classes_are_exclusive  # a ficha continua dizendo que há sobreposição
+    assert any("menos de 0,01% da área" in aviso for aviso in pequena.warnings)
+    maior = resultado(("a", 0, 500.2), ("b", 500, 1000))  # 200 m², ou 0,02%
+    assert composition_chart(maior) is None
+
+
 def test_com_sobreposicao_nao_ha_grafico_e_o_mapa_mostra_onde():
     r = resultado(("a", 0, 500), ("b", 400, 900))
     assert composition_chart(r) is None

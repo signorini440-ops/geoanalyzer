@@ -4,7 +4,9 @@ import json
 import tempfile
 from pathlib import Path
 
+import geopandas as gpd
 import pytest
+from shapely.geometry import box
 from streamlit.testing.v1 import AppTest
 
 RAIZ = Path(__file__).parents[1]
@@ -70,6 +72,18 @@ def test_sobreposicao_mostra_aviso_e_nao_o_grafico(tela):
     calcular(tela)
     assert any("sobrepostas" in w.value for w in tela.warning)
     assert any("Sem gráfico" in m.value for m in tela.markdown)
+
+
+def test_sobreposicao_pequena_mostra_o_grafico_e_diz_quanto(tela):
+    x, y = 333_000, 7_394_000
+    metades = [box(x, y, x + 500.05, y + 1000), box(x + 500, y, x + 1000, y + 1000)]
+    camada = gpd.GeoDataFrame({"c": ["a", "b"]}, geometry=metades, crs=31983).to_crs(4326)
+    enviar(tela, "area", "aoi_quadrada")
+    enviar(tela, "camada", "metades", camada.to_json().encode())
+    calcular(tela)
+    assert not tela.exception
+    assert not any("Sem gráfico" in m.value for m in tela.markdown)
+    assert any("se repetem em" in c.value for c in tela.caption)
 
 
 @pytest.mark.parametrize("nome", ["aoi_vazia", "aoi_invalida", "aoi_pontos", "aoi_metros_sem_crs"])

@@ -68,7 +68,8 @@ que têm cantos em outros pontos, e a conta acusa um vão que não existe.
 
 - Todo percentual é sobre a área inteira, e não sobre a parte coberta.
 - Se há sobreposição, a soma das classes passa da parte coberta. O programa avisa e não escolhe qual
-  classe vale.
+  classe vale. O gráfico só aparece se a sobreposição for de até 0,01% da área, com um aviso. Mapas
+  gravados com poucas casas decimais quase sempre têm sobras assim.
 - "Sem classe" quer dizer que há polígono, mas o campo está vazio. "Sem dados" quer dizer que não há
   polígono.
 - Uma classe do arquivo que não cai na área aparece com zero.

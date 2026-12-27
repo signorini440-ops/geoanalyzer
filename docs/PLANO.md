@@ -108,11 +108,11 @@ mapas sorteados e a tela em um navegador de verdade, sem internet. O que foi cor
 - Classes com o mesmo nome trocavam de lugar nos rótulos do mapa, e o código -1 ganhava um apóstrofo no CSV.
 - Na tela, ver o exemplo apagava os arquivos enviados.
 - No estudo, os hectares usavam a zona da imagem e estavam 0,13% acima dos que a tela mostra.
+- Sobras de poucos metros quadrados entre classes escondiam o gráfico. Até 0,01% da área, ele aparece com
+  um aviso.
 
 O que continua em aberto:
 
-- Um mapa gravado com seis ou sete casas decimais costuma ter sobreposições de poucos metros quadrados. O
-  programa trata como classes sobrepostas e não mostra o gráfico.
 - Uma área que cruza o meridiano de 180 graus, no Pacífico, não pode ser exportada.
 - "Cana" e "Cana " com espaço no fim contam como duas classes, sem aviso.
 - A tela não foi aberta em um computador com Windows, nem o CSV no Excel. Os testes automáticos rodam lá.

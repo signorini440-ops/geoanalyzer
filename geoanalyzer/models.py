@@ -7,6 +7,8 @@ from typing import Any
 
 import geopandas as gpd
 
+SMALL_OVERLAP = 0.0001  # 0,01% da área; o gráfico escreve os percentuais com uma casa
+
 
 @dataclass(frozen=True)
 class ValidatedLayer:
@@ -88,5 +90,11 @@ class AnalysisResult:
 
     @property
     def classes_are_exclusive(self) -> bool:
-        """Só neste caso os percentuais são partes de um todo e cabem em gráfico de composição."""
+        """Só neste caso os percentuais são partes exatas de um todo."""
         return self.overlap_area_m2 <= self.tolerance_m2
+
+    @property
+    def overlap_is_small(self) -> bool:
+        """Sobreposição que não muda o que o gráfico mostra, como a sobra de um arredondamento."""
+        limit = max(self.tolerance_m2, SMALL_OVERLAP * self.aoi_area_m2)
+        return self.overlap_area_m2 <= limit

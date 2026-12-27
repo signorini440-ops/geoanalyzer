@@ -10,12 +10,12 @@ from geoanalyzer.ui.text import texto_plotly
 
 
 def composition_chart(result: AnalysisResult) -> go.Figure | None:
-    """Percentual de cada classe. Devolve None se houver sobreposição.
+    """Percentual de cada classe. Devolve None se a sobreposição for grande.
 
-    Com classes sobrepostas a soma passa da parte coberta, e o gráfico daria a
+    Com muita sobreposição a soma passa da parte coberta, e o gráfico daria a
     entender que são partes de um todo.
     """
-    if not result.classes_are_exclusive:
+    if not result.overlap_is_small:
         return None
     bars = [(group.label, group.color, group.area_m2) for group in color_groups(result)]
     if result.uncovered_area_m2 > result.tolerance_m2:

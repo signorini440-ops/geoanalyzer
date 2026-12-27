@@ -44,3 +44,4 @@ As técnicas podem ser revistas a qualquer momento. As demais são do responsáv
 | 27/12/2026 | Lados compridos ganham pontos antes da troca de projeção | Sem eles aparecia um vão falso entre vizinhos | Técnica |
 | 27/12/2026 | Web Mercator é recusado pelo nome, e não só pela deformação | Perto do equador ele deforma menos de 1% e passava | Técnica |
 | 27/12/2026 | Rio Claro medido na zona 23S, que é a do município | A zona da imagem aumentava as áreas em 0,2% | Técnica |
+| 27/12/2026 | Com sobreposição de até 0,01% da área, o gráfico aparece com aviso | Mapas arredondados quase sempre têm sobras de poucos m², que não mudam as barras | Técnica |

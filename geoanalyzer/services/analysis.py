@@ -95,9 +95,11 @@ def _result_warnings(m: metrics.AreaMetrics) -> list[str]:
     if m.covered_m2 == 0:
         warnings.append("A camada não cobre nenhuma parte da área.")
     if m.overlap_m2 > m.tolerance_m2:
+        percent = 100 * m.overlap_m2 / m.aoi_m2
+        share = "menos de 0,01%" if percent < 0.01 else f"{numero(percent)}%"
         warnings.append(
             f"Há classes sobrepostas em {numero(m.overlap_m2, 1)} m² "
-            f"({numero(100 * m.overlap_m2 / m.aoi_m2)}% da área). "
+            f"({share} da área). "
             "A soma dos percentuais passa da parte coberta."
         )
     if m.repeated_m2 > m.tolerance_m2:

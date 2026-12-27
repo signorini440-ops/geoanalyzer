@@ -241,6 +241,11 @@ def mostrar_resultado(r: AnalysisResult, mapa: go.Figure) -> None:
             st.write("Sem gráfico: há classes sobrepostas, e a soma delas passa da parte coberta.")
         else:
             st.plotly_chart(grafico, config={"displayModeBar": False}, theme=None)
+            if not r.classes_are_exclusive:
+                st.caption(
+                    f"As classes se repetem em {numero(r.overlap_area_m2, 1)} m². "
+                    "As barras somam um pouco mais que a parte coberta."
+                )
 
     with st.expander("Como foi calculado"):
         origem = r.provenance
