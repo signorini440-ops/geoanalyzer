@@ -110,3 +110,42 @@ def test_classe_com_markdown_aparece_como_texto(tela):
     calcular(tela)
     nomes = list(tela.table[0].value["Classe"])
     assert r"\!\[x\]\(http\://exemplo\.invalid/a\.png\)" in nomes
+
+
+def baixaveis(tela: AppTest) -> list[tuple[str, bytes]]:
+    guardado = tela.session_state["resultado"]
+    return [(arquivo.nome, arquivo.conteudo) for arquivo in guardado[2]]
+
+
+def test_oferece_os_tres_arquivos_so_depois_de_calcular(tela):
+    tela.toggle[0].set_value(True).run()
+    assert not tela.get("download_button")
+    calcular(tela)
+    rotulos = [b.label for b in tela.get("download_button")]
+    assert rotulos == ["Tabela (CSV)", "Mapa (GeoJSON)", "Ficha do cálculo (JSON)"]
+    ficha = json.loads(baixaveis(tela)[2][1])
+    assert "inventado" in ficha["entradas"]["fontes"]["area"]
+
+
+def test_numeros_baixados_sao_os_da_tela(tela):
+    tela.toggle[0].set_value(True).run()
+    calcular(tela)
+    linhas = baixaveis(tela)[0][1].decode("utf-8-sig").splitlines()
+    total, coberto, sem_dados = (
+        next(x for x in linhas if x.startswith(f"{tipo};")).split(";")[3]
+        for tipo in ("total", "coberto", "sem_dados")
+    )
+    na_tela = [m.removesuffix(" ha").replace(".", "").replace(",", ".") for m in metricas(tela)]
+    baixados = [f"{float(v.replace(',', '.')):.2f}" for v in (total, coberto, sem_dados)]
+    assert baixados == na_tela
+
+
+def test_fonte_escrita_vai_para_a_ficha(tela):
+    enviar(tela, "area", "aoi_quadrada")
+    enviar(tela, "camada", "tema_disjunto")
+    tela.text_input(key="fonte_camada").set_value("Mapa do órgão X, 2024").run()
+    calcular(tela)
+    ficha = json.loads(baixaveis(tela)[2][1])
+    assert ficha["entradas"]["fontes"] == {"camada": "Mapa do órgão X, 2024"}
+    tela.text_input(key="fonte_camada").set_value("Outra").run()
+    assert metricas(tela) == []  # mudou o que vai na ficha, então é preciso calcular de novo

@@ -99,3 +99,26 @@ arquivos e das opções. Se a chave muda, ele não aparece mais.
 3. Em `app.py`, na função `_tabela`, acrescente uma coluna "km²". Um hectare é 0,01 km².
 
 Resposta do item 3: `"km²": numero(m2 / 1_000_000, 4)`.
+
+## Fase 4
+
+**Formato de arquivo.** CSV é texto com um separador entre as colunas. O computador não sabe qual é o
+separador nem se o decimal é ponto ou vírgula, então quem grava escolhe e avisa.
+
+**Codificação.** Um arquivo guarda bytes, e não letras. UTF-8 é a regra que liga os dois. Três bytes no
+começo do CSV avisam o Excel de que ele é UTF-8. Sem isso, "Água" pode aparecer como "Ãgua".
+
+**Ida e volta.** Os testes gravam o arquivo, leem de novo e comparam com o resultado. Um arquivo que
+grava sem erro ainda pode estar errado.
+
+**SHA-256.** É um código calculado do conteúdo do arquivo. Se uma letra muda, o código muda.
+
+### Exercício (uns 30 minutos)
+
+1. Rode `examples/analisar.py` com o exemplo e `outputs` no fim. Abra a tabela no Excel e o mapa no
+   QGIS. No QGIS, pinte as feições pelo campo `rotulo`.
+2. Em `geoanalyzer/io/export.py`, mude `COORDINATE_DECIMALS` para 6. Rode os testes, leia a mensagem
+   do erro e desfaça.
+3. Na função `_properties`, acrescente a área em km² ao mapa.
+
+Resposta do item 3: `"area_km2": area_m2 / 1_000_000,`.

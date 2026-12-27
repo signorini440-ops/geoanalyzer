@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "geoanalyzer"
-version = "0.0.1"
+version = "0.1.0"
 description = "Calcula quanto cada classe de um mapa ocupa dentro de uma área"
 readme = "README.md"
 requires-python = ">=3.12"
-# Só o que a Fase 0 usa. GeoPandas já traz shapely, pyproj, pandas, numpy e pyogrio,
+# GeoPandas já traz shapely, pyproj, pandas, numpy e pyogrio,
 # mas shapely e pyproj são importados diretamente, então aparecem aqui.
 dependencies = [
     "geopandas>=1.2",

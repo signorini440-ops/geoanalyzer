@@ -25,3 +25,9 @@ As técnicas podem ser revistas a qualquer momento. As demais são do responsáv
 | 25/12/2026 | Até cinco cores; as classes menores vão juntas em "Outras classes" | Com seis ou mais, algumas cores se confundem para quem tem daltonismo. A tabela mostra todas | Técnica |
 | 25/12/2026 | Com classes sobrepostas não há gráfico | A soma passa da parte coberta e o gráfico enganaria | Técnica |
 | 25/12/2026 | Mudar um arquivo ou uma opção apaga o resultado da tela | Evita ler um número que já não vale | Técnica |
+| 27/12/2026 | Fase 3 aprovada | Tela testada sem internet | Responsável |
+| 27/12/2026 | CSV com ponto e vírgula e vírgula decimal | Abre direto no Excel em português. Quem usa pandas informa `sep=";", decimal=","` | Técnica |
+| 27/12/2026 | Mapa exportado com uma feição por classe, em WGS84 e nove casas | Repete a tabela, segue a norma e muda menos de 0,1 mm | Técnica |
+| 27/12/2026 | O mapa pronto é medido de novo antes de sair | Trocar de projeção e arredondar poderia mudar a área sem ninguém ver | Técnica |
+| 27/12/2026 | Gravar nunca substitui um arquivo existente | Evita perder um resultado antigo | Técnica |
+| 27/12/2026 | Cada fase vem com uma aula detalhada | Aprender com o projeto | Responsável |

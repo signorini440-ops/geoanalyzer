@@ -80,6 +80,37 @@ Além das respostas à mão, os testes sorteiam retângulos em uma grade de 10 m
 São 30 casos, com até três polígonos na AOI, doze na camada e classes sobrepostas. A contagem não
 usa nada do código do cálculo. Ainda falta comparar um caso real no QGIS.
 
+## Arquivos exportados
+
+Os três arquivos de uma análise têm o mesmo código no nome.
+
+**Tabela (CSV).** Usa ponto e vírgula entre as colunas e vírgula nos decimais, como o Excel em
+português espera. A coluna `tipo` separa as classes das linhas que o programa acrescenta: `coberto`,
+`sem_dados`, `sobreposicao` e `total`. Não some a coluna inteira. Para o total, use a linha `total`.
+Um nome de classe que começa com `=`, `+`, `-` ou `@` ganha um apóstrofo na frente, para a planilha
+não tratar o nome como fórmula. A tabela arredonda m² em duas casas.
+
+**Mapa (GeoJSON).** Está em WGS84, como manda a norma, com nove casas decimais, cerca de 0,1 mm. Lados
+retos ganham um ponto a cada 100 m para continuar no lugar em graus. Antes de entregar o arquivo, o
+programa mede o mapa pronto e compara com a tabela. A diferença aceita é de 0,1 m² mais 1 mm para
+cada metro de contorno. Classe com área zero aparece só na tabela.
+
+**Ficha (JSON).** Traz os números sem arredondar, o CRS, a tolerância, os avisos, as versões das
+bibliotecas e o SHA-256 dos dois arquivos de entrada. O SHA-256 é um código calculado do conteúdo: se
+o arquivo mudar, o código muda. A fonte dos dados só aparece se for preenchida.
+
+## Desempenho
+
+Medido em 27/12/2026 no Linux, com 4 núcleos, 16 GB de memória e Python 3.13. A camada tinha 19.800
+polígonos sintéticos e sete classes.
+
+| Etapa | Tempo |
+|---|---|
+| Ler, conferir e calcular | 1,9 s |
+| Gerar os três arquivos | 1,6 s |
+
+O programa usou no máximo 318 MB de memória, contando a criação da camada de teste.
+
 ## Mapa
 
 O mapa é desenhado no mesmo CRS do cálculo. O desenho ignora detalhes menores que 1/1500 da largura

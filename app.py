@@ -14,6 +14,7 @@ from geoanalyzer.config import DEFAULT_LIMITS
 from geoanalyzer.exceptions import GeoAnalyzerError
 from geoanalyzer.formatting import numero
 from geoanalyzer.geo.validate import class_fields, validate_aoi, validate_theme
+from geoanalyzer.io import export
 from geoanalyzer.io.vector import load_vector
 from geoanalyzer.models import AnalysisRequest, AnalysisResult, ValidatedLayer
 from geoanalyzer.services.analysis import run_analysis
@@ -34,6 +35,25 @@ OPCOES_MAPA = {
 class Arquivo:
     nome: str
     conteudo: bytes
+    fonte: str = ""  # só o exemplo já vem com a fonte escrita
+
+
+@dataclass(frozen=True)
+class Pedido:
+    """O que a pessoa escolheu na conferência."""
+
+    campo: str
+    crs: str | None
+    fontes: dict[str, str]
+
+
+@dataclass(frozen=True)
+class Baixavel:
+    rotulo: str
+    explicacao: str
+    nome: str
+    conteudo: bytes
+    tipo: str
 
 
 def main() -> None:
@@ -47,22 +67,23 @@ def main() -> None:
     pedido = conferir(area, camada)
     if pedido is None:
         return
-    campo, crs = pedido
 
     # O resultado só aparece enquanto valer para os arquivos e as opções que estão na tela.
-    chave = (_resumo(area), _resumo(camada), campo, crs)
+    chave = (_resumo(area), _resumo(camada), pedido)
     st.subheader("3. Resultado")
     if st.button("Calcular", type="primary"):
         st.session_state.pop("resultado", None)
         try:
             with st.spinner("Calculando..."):
-                st.session_state["resultado"] = (chave, calcular(area, camada, campo, crs))
+                resultado = calcular(area, camada, pedido)
+                st.session_state["resultado"] = (chave, resultado, preparar_arquivos(resultado))
         except GeoAnalyzerError as erro:
             st.error(texto_markdown(str(erro)))
             return
     guardado = st.session_state.get("resultado")
     if guardado and guardado[0] == chave:
         mostrar_resultado(guardado[1])
+        oferecer_arquivos(guardado[2])
     else:
         st.write("Confira os dados acima e clique em Calcular.")
 
@@ -88,8 +109,8 @@ def escolher_arquivos() -> tuple[Arquivo | None, Arquivo | None]:
     return area, camada
 
 
-def conferir(area: Arquivo, camada: Arquivo | None) -> tuple[str, str | None] | None:
-    """Mostra o que há nos arquivos. Devolve o campo de classe e o CRS, ou None se faltar algo."""
+def conferir(area: Arquivo, camada: Arquivo | None) -> Pedido | None:
+    """Mostra o que há nos arquivos. Devolve as escolhas da pessoa, ou None se faltar algo."""
     st.subheader("2. Conferência")
     esquerda, direita = st.columns([3, 2])
     with direita:
@@ -118,16 +139,73 @@ def conferir(area: Arquivo, camada: Arquivo | None) -> tuple[str, str | None] | 
                 placeholder="automático",
                 help="Deixe em branco para o programa escolher. Exemplo: EPSG:31983.",
             ).strip()
+        fontes = _perguntar_fontes(area, camada)
     esquerda.plotly_chart(preview_map(aoi.data, tema.data), config=OPCOES_MAPA, theme=None)
-    return campo, crs or None
+    return Pedido(campo, crs or None, fontes)
 
 
-def calcular(area: Arquivo, camada: Arquivo, campo: str, crs: str | None) -> AnalysisResult:
+def _perguntar_fontes(area: Arquivo, camada: Arquivo) -> dict[str, str]:
+    """Fonte de cada arquivo, para a ficha do cálculo. Só entra o que foi preenchido."""
+    if area.fonte and camada.fonte:
+        return {"area": area.fonte, "camada": camada.fonte}
+    with st.expander("De onde vieram os dados (opcional)"):
+        st.write("Vai para a ficha do cálculo. Exemplo: órgão, ano e endereço da página.")
+        fontes = {
+            "area": st.text_input("Fonte da área", key="fonte_area", max_chars=300),
+            "camada": st.text_input("Fonte da camada", key="fonte_camada", max_chars=300),
+        }
+    return {nome: texto.strip() for nome, texto in fontes.items() if texto.strip()}
+
+
+def calcular(area: Arquivo, camada: Arquivo, pedido: Pedido) -> AnalysisResult:
     """Grava os arquivos em uma pasta temporária, calcula e apaga a pasta."""
     with tempfile.TemporaryDirectory(prefix="geoanalyzer-") as pasta:
         caminho_area = _gravar(area, Path(pasta) / "area")
         caminho_camada = _gravar(camada, Path(pasta) / "camada")
-        return run_analysis(AnalysisRequest(caminho_area, caminho_camada, campo, crs))
+        return run_analysis(
+            AnalysisRequest(caminho_area, caminho_camada, pedido.campo, pedido.crs, pedido.fontes)
+        )
+
+
+def preparar_arquivos(r: AnalysisResult) -> list[Baixavel]:
+    return [
+        Baixavel(
+            "Tabela (CSV)",
+            "Abre no Excel ou no LibreOffice.",
+            export.file_name(r, "tabela"),
+            export.to_csv(r),
+            "text/csv",
+        ),
+        Baixavel(
+            "Mapa (GeoJSON)",
+            "Abre no QGIS, com uma feição por classe.",
+            export.file_name(r, "mapa"),
+            export.to_geojson(r),
+            "application/geo+json",
+        ),
+        Baixavel(
+            "Ficha do cálculo (JSON)",
+            "Diz o que entrou, o método e os avisos.",
+            export.file_name(r, "ficha"),
+            export.to_metadata(r),
+            "application/json",
+        ),
+    ]
+
+
+def oferecer_arquivos(arquivos: list[Baixavel]) -> None:
+    st.subheader("4. Baixar")
+    for coluna, arquivo in zip(st.columns(len(arquivos)), arquivos, strict=True):
+        with coluna:
+            st.download_button(
+                arquivo.rotulo,
+                arquivo.conteudo,
+                arquivo.nome,
+                arquivo.tipo,
+                on_click="ignore",  # baixar não precisa recarregar a página
+                width="stretch",
+            )
+            st.caption(arquivo.explicacao)
 
 
 def mostrar_resultado(r: AnalysisResult) -> None:
@@ -213,7 +291,8 @@ def _campo_provavel(dados) -> int:
 
 
 def _ler_exemplo(nome: str) -> Arquivo:
-    return Arquivo(nome, (EXEMPLO / nome).read_bytes())
+    fonte = "Exemplo inventado. Não descreve nenhum lugar real."
+    return Arquivo(nome, (EXEMPLO / nome).read_bytes(), fonte)
 
 
 @st.cache_data(max_entries=4, show_spinner="Lendo o arquivo...")

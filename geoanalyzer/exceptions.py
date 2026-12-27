@@ -19,3 +19,7 @@ class ValidationError(GeoAnalyzerError):
 
 class CalculationError(GeoAnalyzerError):
     """As áreas calculadas não fecham entre si. O resultado não pode ser usado."""
+
+
+class ExportError(GeoAnalyzerError):
+    """O resultado não pôde ser gravado."""

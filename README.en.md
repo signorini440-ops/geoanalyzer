@@ -1,0 +1,75 @@
+# GeoAnalyzer
+
+[Versão em português](README.md)
+
+You have the outline of an area and a land use map. How many hectares are native vegetation, how
+many are farmland, and how much of the area has no information? GeoAnalyzer answers that from two
+GeoJSON files, on your own computer.
+
+This is a study project in Python and GIS. It checks both files, computes the areas, shows a map, a
+table and a chart, and saves the result to files that open in Excel and QGIS. The next step is a
+satellite image study. The interface and the other documents are in Portuguese.
+
+![Map, table and chart for the made-up example](docs/img/resultado.png)
+
+*Made-up area and map. The numbers do not describe any real place.*
+
+## Install
+
+You need Python 3.12 or newer. It was tested on Linux with 3.12 and 3.13, and not yet on Windows. The
+internet is only used to download the libraries.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m pip install --no-deps -e .
+.venv/bin/python -m pytest
+```
+
+The last line should end with `202 passed`. On Windows, use `py` to create the environment and
+`.venv\Scripts\python` in place of `.venv/bin/python`.
+
+## Use
+
+```bash
+.venv/bin/python -m streamlit run app.py
+```
+
+Turn on "Usar o exemplo inventado" to load the made-up example, then click "Calcular". The app runs
+locally and makes no external requests, so the map has no background image.
+
+You can also run it in the terminal. The last argument is optional: it is the folder where the files
+are saved.
+
+```bash
+.venv/bin/python examples/analisar.py examples/dados/area_exemplo.geojson \
+    examples/dados/uso_exemplo.geojson uso outputs
+```
+
+You get three files:
+
+- a CSV table with m², hectares, km² and percentages. It uses semicolons and decimal commas, so it
+  opens correctly in Excel set to Portuguese;
+- a GeoJSON map in WGS84 with one feature per class, plus the part with no data;
+- a JSON record with file hashes, method, library versions, warnings and unrounded numbers.
+
+## How it works
+
+1. **Check.** Files with impossible coordinates, unknown CRS or invalid polygons are refused, with a
+   message that says what to fix. The program never guesses a CRS.
+2. **Project.** Areas are measured in the UTM zone of the area, or in an equal-area projection when it
+   does not fit in one zone. The result is compared with the geodesic area, and a difference above
+   1% stops the calculation. Web Mercator is refused this way.
+3. **Clip and add up.** The area is dissolved, the layer is clipped, and the polygons of each class are
+   merged before measuring, so repeated ground counts once.
+4. **Report.** Percentages are relative to the whole area. Polygons without a class, ground without
+   polygons, and classes with zero area are reported separately. If classes overlap, the program
+   warns and hides the chart, because the parts no longer add up to a whole.
+
+## How it was tested
+
+The expected answers for the test areas were worked out by hand. A second method counts 10 m grid
+cells and is compared with the main calculation in 30 random cases. The exported map is read back and
+its areas are compared with the table. A real case has not been compared with QGIS yet.
+
+GeoAnalyzer does not replace a field survey or an environmental or legal opinion.

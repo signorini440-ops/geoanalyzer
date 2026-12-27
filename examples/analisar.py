@@ -1,6 +1,9 @@
 """Calcula quanto cada classe da camada ocupa dentro da área.
 
 python examples/analisar.py area.geojson camada.geojson classe
+python examples/analisar.py area.geojson camada.geojson classe pasta
+
+Com uma pasta no fim, grava também a tabela, o mapa e a ficha do cálculo.
 """
 
 import sys
@@ -8,6 +11,7 @@ from pathlib import Path
 
 from geoanalyzer.exceptions import GeoAnalyzerError
 from geoanalyzer.formatting import numero
+from geoanalyzer.io.export import export_results
 from geoanalyzer.models import AnalysisRequest, AnalysisResult
 from geoanalyzer.services.analysis import run_analysis
 
@@ -30,12 +34,16 @@ def mostrar(r: AnalysisResult) -> None:
 
 
 def main(argumentos: list[str]) -> int:
-    if len(argumentos) != 3:
+    if len(argumentos) not in (3, 4):
         print(__doc__)
         return 2
-    area, camada, campo = argumentos
+    area, camada, campo, *pasta = argumentos
     try:
-        mostrar(run_analysis(AnalysisRequest(Path(area), Path(camada), campo)))
+        resultado = run_analysis(AnalysisRequest(Path(area), Path(camada), campo))
+        mostrar(resultado)
+        if pasta:
+            for caminho in export_results(resultado, pasta[0]):
+                print(f"Gravado: {caminho}")
     except GeoAnalyzerError as erro:
         print(f"Não deu para calcular: {erro}")
         return 1

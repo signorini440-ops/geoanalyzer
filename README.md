@@ -1,12 +1,14 @@
 # GeoAnalyzer
 
+[English version](README.en.md)
+
 Você tem o contorno de uma área e um mapa de uso do solo. Quantos hectares são de vegetação,
 quantos de agropecuária e quanto da área ficou sem informação? O GeoAnalyzer responde isso a
 partir de dois arquivos GeoJSON, no seu computador.
 
-É um projeto de estudo em Python e GIS e ainda está no começo. Hoje ele confere os dois
-arquivos, calcula as áreas e mostra o resultado em uma tela com mapa, tabela e gráfico. Salvar o
-resultado em arquivo é o próximo passo. O resto está no [plano](docs/PLANO.md).
+É um projeto de estudo em Python e GIS. Ele confere os dois arquivos, calcula as áreas, mostra o
+resultado em uma tela com mapa, tabela e gráfico, e grava tudo em arquivos que abrem no Excel e no
+QGIS. O próximo passo é um estudo com imagens de satélite, descrito no [plano](docs/PLANO.md).
 
 ![Mapa, tabela e gráfico do exemplo inventado](docs/img/resultado.png)
 
@@ -35,7 +37,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-No fim deve aparecer `176 passed`.
+No fim deve aparecer `202 passed`.
 
 ## Como usar
 
@@ -49,6 +51,13 @@ Os comandos abaixo são para Linux e macOS. No Windows, troque `.venv/bin/python
 A tela abre no navegador, e só o seu computador tem acesso a ela. Ligue "Usar o exemplo inventado"
 para conhecer, ou envie os seus arquivos. Nada sai do computador e o mapa funciona sem internet,
 por isso não há imagem de fundo.
+
+Depois do cálculo aparecem três botões para baixar:
+
+- **Tabela (CSV)**: hectares, m², km² e percentual de cada classe. Abre no Excel em português.
+- **Mapa (GeoJSON)**: uma feição por classe, mais a parte sem dados. Abre no QGIS.
+- **Ficha do cálculo (JSON)**: arquivos usados, método, versões, avisos e números sem arredondar.
+  Com ela, outra pessoa consegue refazer a conta.
 
 ### No terminal
 
@@ -71,6 +80,9 @@ Sem dados                        10,00     10,00
 CRS do cálculo: EPSG:31983. A área cabe em uma zona UTM.
 ```
 
+Para gravar os três arquivos, escreva uma pasta no fim do comando, por exemplo `outputs`. O programa
+cria a pasta se precisar e não sobrescreve nada.
+
 Para só conferir se os arquivos servem, use `examples/conferir.py` com os mesmos argumentos. Se
 houver problema, os dois explicam o que corrigir. Experimente com `aoi_metros_sem_crs.geojson`.
 As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
@@ -82,6 +94,7 @@ As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 - `geoanalyzer/geo/validate.py`: decide se a camada serve.
 - `geoanalyzer/geo/vector.py`: une a área e recorta a camada.
 - `geoanalyzer/geo/metrics.py`: faz as contas.
+- `geoanalyzer/io/export.py`: grava a tabela, o mapa e a ficha.
 - `geoanalyzer/services/analysis.py`: junta tudo em uma análise.
 - `geoanalyzer/config.py`: limites de tamanho.
 - `app.py`: a tela. Ela chama o pacote e não faz conta de área.
@@ -93,5 +106,6 @@ As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 ## Cuidados
 
-As áreas de teste são inventadas e os números delas não descrevem nenhum lugar. Mesmo quando
-estiver pronto, o GeoAnalyzer não substitui vistoria nem parecer ambiental ou jurídico.
+As áreas de teste são inventadas e os números delas não descrevem nenhum lugar. O GeoAnalyzer não
+substitui vistoria nem parecer ambiental ou jurídico. Ainda falta comparar um caso real no QGIS e
+testar no Windows.

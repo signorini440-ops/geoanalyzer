@@ -41,7 +41,19 @@ Foi testada no Chromium com o acesso à internet bloqueado, e nenhum pedido exte
 Limitações: o botão de envio aparece em inglês ("Upload"), porque o texto é do Streamlit, e a tela
 foi feita para computador, não para celular.
 
-O que falta: a revisão do responsável.
+Aprovada em 27/12/2026.
+
+## Fase 4: exportar e documentar
+
+O resultado sai em tabela (CSV), mapa (GeoJSON) e ficha do cálculo (JSON), pela tela ou pelo terminal.
+O formato de cada um está em [METHODOLOGY.md](METHODOLOGY.md). O README ganhou uma versão em inglês, e
+o projeto passou para a versão 0.1.0.
+
+Além dos testes, 150 mapas sorteados foram exportados e lidos de volta. Todos ficaram com polígonos
+válidos e com a mesma área da tabela.
+
+O que falta: a revisão do responsável. Antes de divulgar, falta comparar um caso real no QGIS e
+testar no Windows.
 
 ## Bibliotecas
 
@@ -60,7 +72,7 @@ Medidos no quadrado de teste, que tem 100 ha:
 | Problema | Quanto pesa | Quando resolver |
 |---|---|---|
 | Um GeoJSON sem CRS é lido como WGS84, sem aviso | Um arquivo em metros entrou com longitude 333000 | Resolvido na Fase 1 |
-| Gravar com poucas casas decimais muda a área | 25 m² a mais com 6 casas; 0,02 m² com 9 | Fase 4: escolher a precisão da exportação |
+| Gravar com poucas casas decimais muda a área | 25 m² a mais com 6 casas; 0,02 m² com 9 | Resolvido na Fase 4: nove casas, e a área é conferida |
 | A projeção UTM deforma um pouco a área | 0,01% a menos aqui; na zona, de 0,08% a menos até 0,2% a mais | Resolvido na Fase 2: a diferença é medida em cada análise |
 | Web Mercator aumenta a área | 19,6% a mais | A especificação já proíbe, e há um teste para isso |
 

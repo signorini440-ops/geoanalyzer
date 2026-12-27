@@ -32,11 +32,11 @@ def clip_theme(
     nearby = reproject(select_nearby(theme, aoi), crs)
     shapely.prepare(aoi_union)
     touching = nearby[shapely.intersects(aoi_union, nearby.geometry.values)]
-    clipped = touching.set_geometry(touching.geometry.intersection(aoi_union).map(_only_polygons))
+    clipped = touching.set_geometry(touching.geometry.intersection(aoi_union).map(only_polygons))
     return clipped[clipped.area > 0]
 
 
-def _only_polygons(geometry: shapely.Geometry) -> shapely.Geometry:
+def only_polygons(geometry: shapely.Geometry) -> shapely.Geometry:
     """O recorte pode deixar linhas e pontos soltos na borda. Eles não têm área e saem."""
     if geometry.geom_type in ("Polygon", "MultiPolygon"):
         return geometry
