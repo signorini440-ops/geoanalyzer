@@ -2,32 +2,33 @@
 
 [Versão em português](README.md)
 
-You have the outline of an area and a land use map. How many hectares are native vegetation, how
-many are farmland, and how much of the area has no information? GeoAnalyzer answers that from two
-GeoJSON files, on your own computer.
+Python program that calculates how many hectares each class of a land use map covers inside an area. It
+takes two GeoJSON files, the area boundary and the map, and returns a map, a table and a chart, plus
+files that open in Excel and QGIS.
 
-This is a study project in Python and GIS. It checks both files, computes the areas, shows a map, a
-table and a chart, and saves the result to files that open in Excel and QGIS. The
-interface and the other documents are in Portuguese.
+I made it as a study project in GIS and remote sensing. The interface and the other documents are in
+Portuguese.
 
-The repository also has a [satellite image study](estudo_satelite/README.md). It maps 2022 land use in
-Rio Claro, Brazil, from free Sentinel-2 images. The model got 71% of 786 reference points right (95%
-range: 68% to 74%), tested on areas it had not seen. The report has the confusion matrix, the errors by
-class and the limits.
+## Land use in Rio Claro, Brazil
+
+Classification of 2022 Sentinel-2 images with Random Forest, using MapBiomas validation points as
+reference. Overall accuracy was 71% on 786 points (95% interval: 68% to 74%), with cross-validation in
+separate blocks. The [report](estudo_satelite/README.md) has the confusion matrix, the method and the
+limitations.
 
 ![Satellite image and land use map of Rio Claro](estudo_satelite/resultados/mapa_rio_claro.png)
 
 ![Map, table and chart for the made-up example](docs/img/resultado.png)
 
-*Made-up area and map. The numbers do not describe any real place.*
+*Example with made-up data.*
 
 ## How it was made
 
-I set the goal and the order of the stages, and only moved on after approving the previous one. I also
-chose to include the satellite study, because it is the field I want to work in.
+I set the goal and the stages, and approved each stage before moving on. I included the satellite study
+because I want to work in this field.
 
-The code was written with Claude Code, an AI assistant, following the rules in [CLAUDE.md](CLAUDE.md).
-The main decisions, and who made each one, are in [docs/DECISIONS.md](docs/DECISIONS.md) (in Portuguese).
+The code was written with Claude Code (AI assistant), following the rules in [CLAUDE.md](CLAUDE.md). The
+decisions, mine and the AI's, are in [docs/DECISIONS.md](docs/DECISIONS.md) (in Portuguese).
 
 ## Install
 
@@ -41,8 +42,8 @@ python3 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-The last line should end with `202 passed, 1 skipped`: the
-skipped test belongs to the satellite study, which needs more libraries. On Windows, use `py` to create the environment and
+The last command runs the tests and should end with `202 passed, 1 skipped`. The skipped test belongs to
+the satellite study, which needs other libraries. On Windows, use `py` to create the environment and
 `.venv\Scripts\python` in place of `.venv/bin/python`.
 
 ## Use

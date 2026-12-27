@@ -60,7 +60,7 @@ class Baixavel:
 def main() -> None:
     st.set_page_config(page_title="GeoAnalyzer", layout="wide")
     st.title("GeoAnalyzer")
-    st.write("Descubra quanto cada classe de um mapa ocupa dentro de uma área.")
+    st.write("Calcula a área de cada classe de um mapa dentro de um limite.")
 
     area, camada = escolher_arquivos()
     if area is None:

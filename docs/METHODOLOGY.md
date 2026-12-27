@@ -7,13 +7,13 @@
 | Situação | Motivo |
 |---|---|
 | Arquivo que não é `.geojson` ou `.json`, passa de 20 MB ou tem mais de 20 mil feições | Protege a memória do computador |
-| JSON quebrado, texto fora de UTF-8, coordenada que não é número | Não dá para saber o que o arquivo queria dizer |
+| JSON quebrado, texto fora de UTF-8, coordenada que não é número | Não dá para ler o arquivo |
 | Contorno que não fecha | A biblioteca fecharia sozinha, sem avisar |
 | CRS declarado que não se reconhece | O programa não adivinha CRS |
 | Longitude além de 180 ou latitude além de 90 | Quase sempre é arquivo em metros sem CRS |
 | Dados longe da região do CRS declarado | O CRS deve estar errado |
 | Camada vazia, feição sem geometria, ponto ou linha | A conta é de área |
-| Polígono inválido, como um contorno que cruza a si mesmo | A área sairia errada. O conserto fica com o usuário |
+| Polígono inválido, como um contorno que cruza a si mesmo | A área sairia errada. O usuário precisa corrigir |
 | Campo de classe que não existe, ou que guarda listas | Não há como agrupar |
 
 ### O que só gera aviso
@@ -25,15 +25,15 @@
 - Há feições sem classe. Campo nulo e texto em branco contam como sem classe.
 - O campo de classe mistura texto e número.
 
-### O que ele não percebe
+### Erros que a conferência não detecta
 
-- Latitude e longitude trocadas, quando os dois números cabem nos limites. No Brasil isso joga a área
-  para o meio do oceano, então vale olhar o mapa.
+- Latitude e longitude trocadas, quando os dois números cabem nos limites. No Brasil a área cai
+  no oceano e dá para notar no mapa.
 - Um arquivo em metros com valores muito pequenos, que passam por graus.
 
 ## Cálculo
 
-### Em que projeção
+### Projeção
 
 O programa escolhe o CRS pelo lugar da área:
 
@@ -52,10 +52,10 @@ Dentro de uma zona UTM a diferença chega a 0,2%. No quadrado de teste, os 100 h
 O GeoJSON liga dois pontos com uma reta em graus, que vira curva em metros. Por isso arestas com
 mais de 50 m ganham pontos no meio antes da projeção. Em áreas grandes esse limite sobe, até 1 km, para
 a conta não ficar lenta. O mesmo vale quando o arquivo
-já está em metros e o cálculo usa outra projeção. Sem isso, um lado comprido não encosta nos vizinhos
-que têm cantos em outros pontos, e a conta acusa um vão que não existe.
+já está em metros e o cálculo usa outra projeção. Sem isso, aparecem vãos falsos entre polígonos
+vizinhos.
 
-### As contas
+### Fórmulas
 
 - **A** é a área da união da AOI.
 - **Cᵢ** é a união do que a classe *i* ocupa dentro da AOI.
@@ -64,26 +64,26 @@ que têm cantos em outros pontos, e a conta acusa um vão que não existe.
 - Sem dados: A menos o coberto.
 - Sobreposição: área ocupada por duas ou mais classes. Onde há três, o pedaço conta uma vez.
 
-### Decisões que mudam a leitura do resultado
+### Interpretação do resultado
 
-- Todo percentual é sobre a área inteira, e não sobre a parte coberta.
+- Os percentuais são sobre a área inteira, incluindo a parte sem dados.
 - Se há sobreposição, a soma das classes passa da parte coberta. O programa avisa e não escolhe qual
-  classe vale. O gráfico só aparece se a sobreposição for de até 0,01% da área, com um aviso. Mapas
-  gravados com poucas casas decimais quase sempre têm sobras assim.
+  classe vale. O gráfico só aparece se a sobreposição for de até 0,01% da área, com um aviso. Isso é
+  comum em mapas gravados com poucas casas decimais.
 - "Sem classe" quer dizer que há polígono, mas o campo está vazio. "Sem dados" quer dizer que não há
   polígono.
 - Uma classe do arquivo que não cai na área aparece com zero.
 - Camada que não toca a área é um resultado válido, com 100% sem dados.
 - Encostar na borda não conta.
 
-### Tolerância e conferência
+### Tolerância e testes
 
-Duas contas que deveriam dar igual podem diferir em até 0,1 m², ou um bilionésimo da área quando
+Dois cálculos equivalentes podem diferir em até 0,1 m², ou um bilionésimo da área quando
 isso for maior. Se os números não fecharem entre si, o programa para e não mostra resultado.
 
 Além das respostas à mão, os testes sorteiam retângulos em uma grade de 10 m e contam as células.
-São 30 casos, com até três polígonos na AOI, doze na camada e classes sobrepostas. A contagem não
-usa nada do código do cálculo. O mapa de Rio Claro também foi
+São 30 casos, com até três polígonos na AOI, doze na camada e classes sobrepostas. A contagem é
+independente do código do cálculo. O mapa de Rio Claro também foi
 medido no QGIS 3.34, com `estudo_satelite/conferir_qgis.py`. A maior diferença em uma classe foi de 0,1
 hectare em 16.594. No município inteiro foi de 0,18 hectare, porque o GeoAnalyzer põe pontos no meio das
 linhas longas antes de trocar de projeção e o QGIS troca só os cantos.
@@ -104,8 +104,8 @@ programa mede o mapa pronto e compara com a tabela. A diferença aceita é de 0,
 cada metro de contorno. Classe com área zero aparece só na tabela.
 
 **Ficha (JSON).** Traz os números sem arredondar, o CRS, a tolerância, os avisos, as versões das
-bibliotecas e o SHA-256 dos dois arquivos de entrada. O SHA-256 é um código calculado do conteúdo: se
-o arquivo mudar, o código muda. A fonte dos dados só aparece se for preenchida.
+bibliotecas e o SHA-256 dos dois arquivos de entrada. O SHA-256 identifica o
+conteúdo do arquivo e muda se ele for alterado. A fonte dos dados só aparece se for preenchida.
 
 ## Desempenho
 

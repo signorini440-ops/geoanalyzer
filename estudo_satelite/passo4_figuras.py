@@ -57,10 +57,10 @@ def mapas(tabela: pd.Series) -> None:
     figura, eixos = plt.subplots(1, 2, figsize=(12, 6.6))
     foto = np.where(dentro[..., None], realce(dados["cor"]), 1)
     eixos[0].imshow(foto)
-    eixos[0].set_title("O que o satélite viu (maio a julho de 2022)", loc="left")
+    eixos[0].set_title("Imagem Sentinel-2 (maio a julho de 2022)", loc="left")
     classes = np.ma.masked_where(~dentro | (mapa == 0), mapa)
     eixos[1].imshow(classes, cmap=paleta, vmin=0.5, vmax=7.5, interpolation="nearest")
-    eixos[1].set_title("O que o modelo entendeu", loc="left")
+    eixos[1].set_title("Classificação", loc="left")
     for eixo in eixos:
         eixo.set_axis_off()
     escala(eixos[0])
@@ -81,7 +81,7 @@ def mapas(tabela: pd.Series) -> None:
         camada = np.ma.masked_where(~dentro, (mapa == i).astype(int))
         eixo.imshow(camada, cmap=ListedColormap([FUNDO, CORES[nome]]), interpolation="nearest")
         eixo.set_title(f"{nome}\n{numero(tabela[nome])} ha", fontsize=10, loc="left")
-    figura.suptitle("Onde está cada classe em Rio Claro", x=0.13, ha="left", fontsize=15)
+    figura.suptitle("Distribuição de cada classe em Rio Claro", x=0.13, ha="left", fontsize=15)
     figura.text(0.13, 0.05, FONTES, color=APAGADO, fontsize=8)
     salvar(figura, "classes_separadas.png")
 
@@ -99,10 +99,10 @@ def matriz_de_confusao() -> None:
     eixo.set_xticks(range(len(matriz)), curtos, rotation=35, ha="right")
     totais = matriz.sum(axis=1)
     eixo.set_yticks(range(len(matriz)), [f"{n} ({totais[n]})" for n in matriz])
-    eixo.set_xlabel("O que o modelo disse")
-    eixo.set_ylabel("O que os analistas viram (total de pontos)")
+    eixo.set_xlabel("Classificação")
+    eixo.set_ylabel("Referência (total de pontos)")
     eixo.set_title(
-        "Lavoura se confunde com cana e pasto\nCor: parte dos pontos da linha", loc="left"
+        "Matriz de confusão\nCor: proporção dos pontos da linha", loc="left"
     )
     eixo.spines[:].set_visible(False)
     eixo.tick_params(length=0)
@@ -128,7 +128,7 @@ def onde_errou() -> None:
     eixo.text(oeste + 56_000, sul - 12_000, "50 km", va="center")
     eixo.set_axis_off()
     eixo.legend(loc="upper center", bbox_to_anchor=(0.5, 0), ncols=3, frameon=False)
-    titulo = f"O modelo acertou {numero(100 * acerto['acuracia'])}% dos pontos que não tinha visto"
+    titulo = f"Acertos e erros na validação (acurácia de {numero(100 * acerto['acuracia'])}%)"
     figura.suptitle(titulo, y=0.94)
     figura.text(0.13, 0.02, "Pontos: MapBiomas (CC BY 4.0). " + FONTES, color=APAGADO, fontsize=7)
     salvar(figura, "onde_errou.png")
