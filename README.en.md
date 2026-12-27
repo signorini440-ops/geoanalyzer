@@ -6,7 +6,7 @@ Python program that calculates how many hectares each class of a land use map co
 takes two GeoJSON files, the area boundary and the map, and returns a map, a table and a chart, plus
 files that open in Excel and QGIS.
 
-I made it as a study project in GIS and remote sensing. The interface and the other documents are in
+Study project in GIS and remote sensing. The interface and the other documents are in
 Portuguese.
 
 ## Land use in Rio Claro, Brazil
@@ -24,8 +24,8 @@ limitations.
 
 ## How it was made
 
-I set the goal and the stages, and approved each stage before moving on. I included the satellite study
-because I want to work in this field.
+I set the goal and the stages and approved each one before the next. The satellite study was included
+because it is my field of professional interest.
 
 The code was written with Claude Code (AI assistant), following the rules in [CLAUDE.md](CLAUDE.md). The
 decisions, mine and the AI's, are in [docs/DECISIONS.md](docs/DECISIONS.md) (in Portuguese).

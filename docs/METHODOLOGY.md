@@ -7,7 +7,7 @@
 | Situação | Motivo |
 |---|---|
 | Arquivo que não é `.geojson` ou `.json`, passa de 20 MB ou tem mais de 20 mil feições | Protege a memória do computador |
-| JSON quebrado, texto fora de UTF-8, coordenada que não é número | Não dá para ler o arquivo |
+| JSON quebrado, texto fora de UTF-8, coordenada que não é número | O arquivo não pode ser lido |
 | Contorno que não fecha | A biblioteca fecharia sozinha, sem avisar |
 | CRS declarado que não se reconhece | O programa não adivinha CRS |
 | Longitude além de 180 ou latitude além de 90 | Quase sempre é arquivo em metros sem CRS |
@@ -28,7 +28,7 @@
 ### Erros que a conferência não detecta
 
 - Latitude e longitude trocadas, quando os dois números cabem nos limites. No Brasil a área cai
-  no oceano e dá para notar no mapa.
+  no oceano e é possível notar no mapa.
 - Um arquivo em metros com valores muito pequenos, que passam por graus.
 
 ## Cálculo

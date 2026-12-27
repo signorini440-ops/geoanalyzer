@@ -2,12 +2,12 @@
 
 ## Rumo do projeto
 
-Decisões minhas.
+Decisões do autor.
 
 | Data | Decisão | Por quê |
 |---|---|---|
 | 25/12/2026 | Fazer uma etapa por vez e só seguir depois de aprovar a anterior | Ter tempo de revisar e aprender |
-| 25/12/2026 | Incluir um estudo com satélite logo depois da primeira versão | Quero trabalhar nessa área |
+| 25/12/2026 | Incluir um estudo com satélite logo depois da primeira versão | Área de interesse profissional |
 | 27/12/2026 | Revisar tudo antes de publicar | Achar e corrigir erros antes de mostrar o projeto |
 | 27/12/2026 | Abrir o repositório, com licença MIT | Usar como portfólio |
 

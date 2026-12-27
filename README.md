@@ -8,7 +8,7 @@ Programa em Python que calcula quantos hectares cada classe de um mapa de uso do
 uma área. A entrada são dois arquivos GeoJSON, o limite da área e o mapa. O resultado sai em mapa,
 tabela e gráfico, com arquivos que abrem no Excel e no QGIS.
 
-Fiz como projeto de estudo em geoprocessamento e sensoriamento remoto.
+Projeto de estudo em geoprocessamento e sensoriamento remoto.
 
 ## Uso do solo em Rio Claro (SP)
 
@@ -26,8 +26,8 @@ A matriz de confusão, o método e as limitações estão no [relatório](estudo
 
 ## Como foi feito
 
-Defini o objetivo e as etapas do projeto, e aprovei cada etapa antes de seguir para a próxima. Decidi
-incluir o estudo com satélite porque quero trabalhar nessa área.
+Defini o objetivo e as etapas do projeto e aprovei cada uma antes da seguinte. O estudo com satélite foi
+incluído por ser minha área de interesse profissional.
 
 O código foi escrito com o Claude Code (assistente de IA), seguindo as regras do
 [CLAUDE.md](CLAUDE.md). As decisões, minhas e da IA, estão em [docs/DECISIONS.md](docs/DECISIONS.md).
@@ -40,7 +40,7 @@ O código foi escrito com o Claude Code (assistente de IA), seguindo as regras d
 
 ## Instalação
 
-Precisa do Python 3.12 ou mais novo. A internet só é usada para baixar as bibliotecas e, no estudo com
+Requer Python 3.12 ou mais novo. A internet só é usada para baixar as bibliotecas e, no estudo com
 satélite, para ler as imagens.
 
 No Windows (PowerShell):
@@ -73,15 +73,15 @@ Os comandos abaixo são para Linux e macOS. No Windows, troque `.venv/bin/python
 .venv/bin/python -m streamlit run app.py
 ```
 
-A tela abre no navegador e roda só no seu computador, sem enviar os arquivos para a internet. Para
+A tela abre no navegador e funciona localmente, sem enviar os arquivos para a internet. Para
 testar, ligue "Usar o exemplo inventado".
 
-Depois do cálculo dá para baixar três arquivos:
+Depois do cálculo é possível baixar três arquivos:
 
 - **Tabela (CSV)**: hectares, m², km² e percentual de cada classe. Abre no Excel em português.
 - **Mapa (GeoJSON)**: uma feição por classe, mais a parte sem dados. Abre no QGIS.
 - **Ficha do cálculo (JSON)**: arquivos usados, método, versões, avisos e números sem arredondar,
-  para quem quiser repetir o cálculo.
+  para permitir a repetição do cálculo.
 
 ### No terminal
 
@@ -104,8 +104,8 @@ Sem dados                        10,00     10,00
 CRS do cálculo: EPSG:31983. A área cabe em uma zona UTM.
 ```
 
-Para salvar os três arquivos, coloque o nome de uma pasta no fim do comando, por exemplo `outputs`.
-Para só verificar se os arquivos servem, use `examples/conferir.py` com os mesmos argumentos.
+Para salvar os três arquivos, informe uma pasta no fim do comando, por exemplo `outputs`.
+Para apenas validar os arquivos, use `examples/conferir.py` com os mesmos argumentos.
 
 As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 

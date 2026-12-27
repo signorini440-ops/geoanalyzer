@@ -114,8 +114,8 @@ estudo:
 .venv/bin/python estudo_satelite/passo4_figuras.py
 ```
 
-O passo 1 leva uns cinco minutos e os outros cerca de um minuto cada. Os passos 1 e 3 usam a internet. O
-resultado do passo 1 já está em `dados/`, então dá para começar pelo passo 2. O mapa em GeoJSON (14,8 MB)
+O passo 1 leva cerca de cinco minutos e os outros cerca de um minuto cada. Os passos 1 e 3 usam a internet. O
+resultado do passo 1 já está em `dados/`, então é possível começar pelo passo 2. O mapa em GeoJSON (14,8 MB)
 não está no repositório e é gerado no passo 3.
 
 ## Dados
