@@ -6,7 +6,7 @@
 
 | Situação | Motivo |
 |---|---|
-| Arquivo que não é `.geojson` ou `.json`, passa de 20 MB ou tem mais de 20 mil feições | Limites iniciais da especificação |
+| Arquivo que não é `.geojson` ou `.json`, passa de 20 MB ou tem mais de 20 mil feições | Protege a memória do computador |
 | JSON quebrado, texto fora de UTF-8, coordenada que não é número | Não dá para saber o que o arquivo queria dizer |
 | Contorno que não fecha | A biblioteca fecharia sozinha, sem avisar |
 | CRS declarado que não se reconhece | O programa não adivinha CRS |

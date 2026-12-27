@@ -3,7 +3,7 @@
 ## O projeto
 O GeoAnalyzer recebe uma área e uma camada temática e calcula quanto cada classe ocupa. Quem mantém o projeto está aprendendo Python, GIS e dados, então o código precisa ser fácil de ler e vir com explicação.
 
-A referência é `docs/ESPECIFICACAO.md`. Leia o arquivo inteiro antes de propor mudanças. Se ele tiver um conflito ou deixar algo de fora, avise e peça uma decisão. Não invente dados, critérios ambientais, fontes ou resultados.
+A referência é `docs/METHODOLOGY.md`, com as decisões em `docs/DECISIONS.md`. Leia os dois antes de propor mudanças. Se houver conflito ou faltar algo, avise e peça uma decisão. Não invente dados, critérios ambientais, fontes ou resultados.
 
 ## O que entra na primeira versão
 Tudo roda no computador do usuário, sem internet. Entram uma AOI e uma camada temática, as duas em GeoJSON e com polígonos. O programa valida os arquivos, cuida do CRS, une a AOI, recorta a camada e calcula área e percentual por classe, além da parte sem dados. O resultado sai em mapa, tabela e arquivos exportados. A interface só começa depois que o núcleo estiver validado.
@@ -35,6 +35,3 @@ Ficam fora: login, servidor de banco de dados, APIs externas, rasters, automaç�
 
 ## Como escrever
 Escreva os textos do projeto em português simples, como quem explica para um colega. Prefira o fato ao adjetivo e evite frase de propaganda e lista de qualidades.
-
-## Fase 0
-Só a base: estrutura mínima, ambiente, dependências justificadas, README, dados de teste sintéticos e testes básicos. Mostre o plano antes. A fase termina quando a instalação do zero funciona e os testes passam. A Fase 1 espera aprovação.

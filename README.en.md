@@ -21,6 +21,14 @@ class and the limits.
 
 *Made-up area and map. The numbers do not describe any real place.*
 
+## How it was made
+
+I set the goal and the order of the stages, and only moved on after approving the previous one. I also
+chose to include the satellite study, because it is the field I want to work in.
+
+The code was written with Claude Code, an AI assistant, following the rules in [CLAUDE.md](CLAUDE.md).
+The main decisions, and who made each one, are in [docs/DECISIONS.md](docs/DECISIONS.md) (in Portuguese).
+
 ## Install
 
 You need Python 3.12 or newer. The tests run on Linux and Windows, with 3.12 and 3.13. The
@@ -86,5 +94,4 @@ GeoAnalyzer does not replace a field survey or an environmental or legal opinion
 ## License
 
 The code is under the [MIT license](LICENSE). The study data keep the terms of their producers: MapBiomas
-(CC BY 4.0), Copernicus Sentinel-2 and IBGE. The project was built with the help of Claude Code, an AI
-coding assistant.
+(CC BY 4.0), Copernicus Sentinel-2 and IBGE.

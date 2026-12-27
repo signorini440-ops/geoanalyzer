@@ -1,6 +1,6 @@
 """Compara as áreas de teste com as respostas calculadas à mão.
 
-Aqui a conta é feita direto no GeoPandas. Quando o pacote souber calcular, na Fase 2, vai ter de
+Aqui a conta é feita direto no GeoPandas, sem o pacote. Os testes do pacote precisam
 chegar aos mesmos números.
 """
 
@@ -41,19 +41,19 @@ def test_arquivo_salvo_corresponde_ao_gerador(nome):
         assert shape(a["geometry"]).equals_exact(shape(b["geometry"]), tolerance=1e-9)
 
 
-def test_aoi_quadrada_mede_100_hectares():  # T01
+def test_aoi_quadrada_mede_100_hectares():
     area = ler("aoi_quadrada").to_crs(CRS_CALCULO).union_all().area
     assert area == pytest.approx(1_000_000, abs=0.1)
 
 
-def test_aoi_sobreposta_usa_uniao_e_nao_soma():  # T04
+def test_aoi_sobreposta_usa_uniao_e_nao_soma():
     aoi = ler("aoi_sobreposta").to_crs(CRS_CALCULO)
     assert aoi.area.sum() / 10_000 == pytest.approx(200, abs=TOLERANCIA_HA)
     assert hectares(aoi.union_all()) == pytest.approx(150, abs=TOLERANCIA_HA)
 
 
 @pytest.mark.parametrize("nome", TEMAS)
-def test_tema_bate_com_conta_manual(nome):  # T02, T03, T05, T08, T09
+def test_tema_bate_com_conta_manual(nome):
     esperado = TEMAS[nome]
     aoi = ler("aoi_quadrada").to_crs(CRS_CALCULO).union_all()
     tema = ler(nome).to_crs(CRS_CALCULO)
@@ -72,20 +72,20 @@ def test_tema_bate_com_conta_manual(nome):  # T02, T03, T05, T08, T09
     )
 
 
-def test_entradas_ruins_sao_mesmo_ruins():  # T06: material para a Fase 1 rejeitar
+def test_entradas_ruins_sao_mesmo_ruins():
     assert ler("aoi_vazia").empty
     assert not ler("aoi_invalida").is_valid.all()
     assert set(ler("aoi_pontos").geom_type) == {"MultiPoint"}
 
 
-def test_leitor_assume_wgs84_quando_o_arquivo_nao_declara_crs():  # T07
-    """A biblioteca não avisa. A Fase 1 terá de detectar coordenadas impossíveis sozinha."""
+def test_leitor_assume_wgs84_quando_o_arquivo_nao_declara_crs():
+    """A biblioteca não avisa, então o programa precisa achar coordenadas impossíveis sozinho."""
     aoi = ler("aoi_metros_sem_crs")
     assert aoi.crs.to_epsg() == 4326
     assert aoi.total_bounds[0] > 180  # longitude impossível
 
 
 def test_web_mercator_erra_a_area():
-    """Por que a especificação proíbe EPSG:3857: aqui o erro passa de 15%."""
+    """Por que o programa recusa EPSG:3857: aqui o erro passa de 15%."""
     area = ler("aoi_quadrada").to_crs(3857).union_all().area
     assert area > 1_150_000

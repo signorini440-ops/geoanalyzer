@@ -1,4 +1,4 @@
-"""Limites de entrada. São valores iniciais da especificação (seção 13), para proteger a memória."""
+"""Limites de entrada. Servem para proteger a memória."""
 
 from dataclasses import dataclass
 

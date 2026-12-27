@@ -26,6 +26,15 @@ por analistas do MapBiomas, e os hectares foram calculados pelo GeoAnalyzer.
 O [relatório](estudo_satelite/README.md) tem a matriz de confusão, o método, os limites e os comandos
 para refazer.
 
+## Como foi feito
+
+Eu defini o objetivo e a ordem das etapas, e só segui para a próxima depois de aprovar a anterior.
+Também decidi incluir o estudo com satélite, porque é a área em que quero trabalhar.
+
+O código foi escrito com o Claude Code, um assistente de IA, seguindo as regras de
+[CLAUDE.md](CLAUDE.md). As principais decisões, e de quem foi cada uma, estão em
+[docs/DECISIONS.md](docs/DECISIONS.md).
+
 ## A tela
 
 ![Mapa, tabela e gráfico do exemplo inventado](docs/img/resultado.png)
@@ -123,18 +132,21 @@ As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 - `tests/fixtures/gerar.py`: desenha as áreas de teste, que ficam em `tests/fixtures/sinteticas/`.
 - `tests/fixtures/esperado.json`: as respostas calculadas à mão.
 - `estudo_satelite/`: o estudo com o Sentinel-2, com relatório e resultados.
-- `docs/`: o plano, as decisões, as regras de validação, as anotações de estudo e a especificação.
+- `docs/`: o método e as decisões.
 
 ## Cuidados
 
 As áreas de teste são inventadas e os números delas não descrevem nenhum lugar. O GeoAnalyzer não
 substitui vistoria nem parecer ambiental ou jurídico.
 
+O que ainda falta resolver:
+
+- "Cana" e "Cana " com espaço no fim contam como duas classes, sem aviso.
+- Uma área que cruza o meridiano de 180 graus, no Pacífico, não pode ser exportada.
+- A tela não foi aberta em um computador com Windows, nem o CSV no Excel. Os testes automáticos rodam lá.
+
 ## Licença
 
 O código usa a [licença MIT](LICENSE). Os dados do estudo têm as regras de quem os produziu: MapBiomas
 (CC BY 4.0), Copernicus Sentinel-2 e IBGE. Os detalhes estão no
 [relatório](estudo_satelite/README.md#de-onde-vêm-os-dados).
-
-O projeto foi feito com apoio do Claude Code, um assistente de programação com IA. As decisões estão em
-[docs/DECISIONS.md](docs/DECISIONS.md).

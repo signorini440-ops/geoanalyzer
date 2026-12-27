@@ -64,7 +64,7 @@ def compute_metrics(
     class_field: str,
     all_classes: Iterable[Hashable | None],
 ) -> AreaMetrics:
-    """Calcula as áreas da seção 5.2 da especificação.
+    """Calcula as áreas descritas em docs/METHODOLOGY.md.
 
     `all_classes` traz as classes do arquivo inteiro. As que não caem na área aparecem com zero.
     """

@@ -1,4 +1,4 @@
-"""Validação: entrada ruim não pode chegar ao cálculo (T06, T07 e T08 da especificação)."""
+"""Validação: entrada ruim não pode chegar ao cálculo."""
 
 from pathlib import Path
 
