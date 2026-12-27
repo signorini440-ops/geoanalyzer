@@ -28,17 +28,30 @@ dados e a sobreposição. As regras estão em [METHODOLOGY.md](METHODOLOGY.md).
 
 Um teste com 20 mil polígonos levou menos de 2 segundos, da leitura ao resultado.
 
+Aprovada em 25/12/2026.
+
+## Fase 3: a tela
+
+A tela tem três partes: arquivos, conferência e resultado. O resultado traz os totais, o mapa, a
+tabela e o gráfico. Exportar fica para a Fase 4, e por isso ainda não há botão para salvar.
+
+Foi testada no Chromium com o acesso à internet bloqueado, e nenhum pedido externo apareceu. Com
+20 mil polígonos, o cálculo e o mapa levaram menos de 3 segundos.
+
+Limitações: o botão de envio aparece em inglês ("Upload"), porque o texto é do Streamlit, e a tela
+foi feita para computador, não para celular.
+
 O que falta: a revisão do responsável.
 
 ## Bibliotecas
 
 - `geopandas` lê GeoJSON, troca o CRS, recorta e une.
 - `shapely` e `pyproj` já vêm com ele, mas o código usa os dois diretamente.
+- `streamlit` faz a tela e `plotly` faz o mapa e o gráfico. O cálculo funciona sem os dois.
 - `pytest` roda os testes e `ruff` cuida do estilo. Só servem para desenvolver.
 
 O `requirements-lock.txt` guarda as versões testadas. O Python mínimo é 3.12 por causa do pyproj
-3.8 e do numpy 2.5. Streamlit 1.69 e Folium 1.0, que a Fase 3 deve usar, instalam junto sem
-conflito.
+3.8 e do numpy 2.5.
 
 ## Problemas que já apareceram
 

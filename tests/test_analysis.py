@@ -53,7 +53,7 @@ def test_sobreposicao_avisa_e_deixa_de_ser_composicao():
     assert rodar().classes_are_exclusive
     r = rodar(tema="tema_sobreposto")
     assert not r.classes_are_exclusive
-    assert "10.00% da área" in r.warnings[0]
+    assert "100.000,0 m² (10,00% da área)" in r.warnings[0]
 
 
 def test_camada_fora_da_area_e_resultado_e_nao_erro():

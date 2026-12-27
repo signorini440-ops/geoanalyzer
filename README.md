@@ -5,8 +5,12 @@ quantos de agropecuária e quanto da área ficou sem informação? O GeoAnalyzer
 partir de dois arquivos GeoJSON, no seu computador.
 
 É um projeto de estudo em Python e GIS e ainda está no começo. Hoje ele confere os dois
-arquivos, calcula as áreas e mostra uma tabela no terminal. O mapa e a tela são o próximo passo. O
-resto está no [plano](docs/PLANO.md).
+arquivos, calcula as áreas e mostra o resultado em uma tela com mapa, tabela e gráfico. Salvar o
+resultado em arquivo é o próximo passo. O resto está no [plano](docs/PLANO.md).
+
+![Mapa, tabela e gráfico do exemplo inventado](docs/img/resultado.png)
+
+*Área e mapa inventados. Os números não descrevem nenhum lugar.*
 
 ## Como instalar
 
@@ -31,12 +35,22 @@ python3 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-No fim deve aparecer `148 passed`.
+No fim deve aparecer `176 passed`.
 
 ## Como usar
 
 Os comandos abaixo são para Linux e macOS. No Windows, troque `.venv/bin/python` por
 `.venv\Scripts\python`.
+
+```bash
+.venv/bin/python -m streamlit run app.py
+```
+
+A tela abre no navegador, e só o seu computador tem acesso a ela. Ligue "Usar o exemplo inventado"
+para conhecer, ou envie os seus arquivos. Nada sai do computador e o mapa funciona sem internet,
+por isso não há imagem de fundo.
+
+### No terminal
 
 ```bash
 .venv/bin/python examples/analisar.py tests/fixtures/sinteticas/aoi_quadrada.geojson \
@@ -70,7 +84,9 @@ As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 - `geoanalyzer/geo/metrics.py`: faz as contas.
 - `geoanalyzer/services/analysis.py`: junta tudo em uma análise.
 - `geoanalyzer/config.py`: limites de tamanho.
-- `examples/`: os dois comandos de terminal.
+- `app.py`: a tela. Ela chama o pacote e não faz conta de área.
+- `geoanalyzer/ui/`: o mapa, o gráfico e as cores.
+- `examples/`: os dois comandos de terminal e o exemplo inventado.
 - `tests/fixtures/gerar.py`: desenha as áreas de teste, que ficam em `tests/fixtures/sinteticas/`.
 - `tests/fixtures/esperado.json`: as respostas calculadas à mão.
 - `docs/`: o plano, as decisões, as regras de validação, as anotações de estudo e a especificação.

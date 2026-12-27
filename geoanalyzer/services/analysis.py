@@ -10,6 +10,7 @@ from pathlib import Path
 
 from geoanalyzer.config import DEFAULT_LIMITS, Limits
 from geoanalyzer.exceptions import CrsError
+from geoanalyzer.formatting import numero
 from geoanalyzer.geo import metrics
 from geoanalyzer.geo.crs import choose_analysis_crs, datum_warning, parse_target_crs, reproject
 from geoanalyzer.geo.validate import validate_aoi, validate_theme
@@ -46,7 +47,8 @@ def analyze(
     distortion = aoi_union.area / geodesic_m2 - 1
     if abs(distortion) > MAX_DISTORTION:
         raise CrsError(
-            f"{crs.name} muda o tamanho desta área em {distortion:+.1%}. Escolha outro CRS."
+            f"{crs.name} muda o tamanho desta área em "
+            f"{numero(100 * distortion, 1)}%. Escolha outro CRS."
         )
 
     clipped = clip_theme(theme.data, aoi.data, aoi_union, crs)
@@ -56,7 +58,7 @@ def analyze(
     warnings = [f"Área: {w}" for w in aoi.warnings] + [f"Camada: {w}" for w in theme.warnings]
     warnings += datum_warning(aoi.data.crs, "A área") + datum_warning(theme.data.crs, "A camada")
     if abs(distortion) > WARN_DISTORTION:
-        warnings.append(f"A projeção muda o tamanho da área em {distortion:+.2%}.")
+        warnings.append(f"A projeção muda o tamanho da área em {numero(100 * distortion)}%.")
     warnings += _result_warnings(numbers)
 
     return AnalysisResult(
@@ -83,13 +85,13 @@ def _result_warnings(m: metrics.AreaMetrics) -> list[str]:
         warnings.append("A camada não cobre nenhuma parte da área.")
     if m.overlap_m2 > m.tolerance_m2:
         warnings.append(
-            f"Há classes sobrepostas em {m.overlap_m2:.1f} m² "
-            f"({100 * m.overlap_m2 / m.aoi_m2:.2f}% da área). "
+            f"Há classes sobrepostas em {numero(m.overlap_m2, 1)} m² "
+            f"({numero(100 * m.overlap_m2 / m.aoi_m2)}% da área). "
             "A soma dos percentuais passa da parte coberta."
         )
     if m.repeated_m2 > m.tolerance_m2:
         warnings.append(
-            f"Há polígonos da mesma classe sobrepostos ({m.repeated_m2:.1f} m² repetidos). "
+            f"Há polígonos da mesma classe sobrepostos ({numero(m.repeated_m2, 1)} m² repetidos). "
             "O trecho repetido foi contado uma vez."
         )
     return warnings

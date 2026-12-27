@@ -17,6 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+app = ["plotly>=7.3", "streamlit>=1.69"]
 dev = ["pytest>=9.2", "ruff>=0.17"]
 
 [tool.hatch.build.targets.wheel]

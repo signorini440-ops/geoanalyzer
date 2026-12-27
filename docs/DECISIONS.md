@@ -20,3 +20,8 @@ As técnicas podem ser revistas a qualquer momento. As demais são do responsáv
 | 25/12/2026 | Tolerância de 0,1 m² | Fica bem abaixo do que os dados conseguem medir | Técnica |
 | 25/12/2026 | Projeção que muda a área em mais de 1% é recusada | Evita Web Mercator e escolhas erradas | Técnica |
 | 25/12/2026 | Classe sem área na AOI aparece com zero | Mostra que ela foi procurada e não estava lá | Técnica |
+| 25/12/2026 | Fase 2 aprovada | Contas conferidas por dois caminhos | Responsável |
+| 25/12/2026 | Mapa em Plotly, e não em Folium | O Folium busca partes dele na internet, e a tela precisa abrir sem rede | Técnica |
+| 25/12/2026 | Até cinco cores; as classes menores vão juntas em "Outras classes" | Com seis ou mais, algumas cores se confundem para quem tem daltonismo. A tabela mostra todas | Técnica |
+| 25/12/2026 | Com classes sobrepostas não há gráfico | A soma passa da parte coberta e o gráfico enganaria | Técnica |
+| 25/12/2026 | Mudar um arquivo ou uma opção apaga o resultado da tela | Evita ler um número que já não vale | Técnica |

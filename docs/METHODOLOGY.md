@@ -79,3 +79,8 @@ isso for maior. Se os números não fecharem entre si, o programa para e não mo
 Além das respostas à mão, os testes sorteiam retângulos em uma grade de 10 m e contam as células.
 São 30 casos, com até três polígonos na AOI, doze na camada e classes sobrepostas. A contagem não
 usa nada do código do cálculo. Ainda falta comparar um caso real no QGIS.
+
+## Mapa
+
+O mapa é desenhado no mesmo CRS do cálculo. O desenho ignora detalhes menores que 1/1500 da largura
+do mapa, para abrir rápido. Os números vêm do cálculo e não do desenho.

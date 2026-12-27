@@ -1,0 +1,15 @@
+[server]
+address = "localhost"   # só este computador acessa
+maxUploadSize = 20      # em MB, igual ao limite do programa
+headless = false
+
+[browser]
+gatherUsageStats = false  # não envia estatística de uso
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#257de0"

@@ -77,3 +77,25 @@ dois caminhos bem diferentes chegam ao mesmo número, fica difícil os dois esta
 
 Resposta do item 1: 10 ha têm as duas classes ao mesmo tempo e entram na conta de cada uma. As
 classes somam 100 ha, mas ocupam 90.
+
+## Fase 3
+
+**Separar tela e cálculo.** `app.py` pede os arquivos, chama `run_analysis` e mostra o que voltou.
+Dá para trocar a tela inteira sem mexer em nenhuma conta. Um teste garante que o núcleo não importa
+Streamlit nem Plotly.
+
+**Estado.** O Streamlit roda `app.py` do começo ao fim a cada clique. O que precisa sobreviver de um
+clique para o outro fica em `st.session_state`. O resultado é guardado com uma chave feita dos
+arquivos e das opções. Se a chave muda, ele não aparece mais.
+
+**Texto que vem de fora.** Um nome de classe pode conter Markdown ou HTML. `texto_markdown` e
+`texto_plotly` fazem esse texto aparecer como foi escrito, sem virar link ou imagem.
+
+### Exercício (uns 30 minutos)
+
+1. Abra a tela com o exemplo e dê dois cliques em "Água" na legenda. Depois passe o mouse sobre o rio.
+2. Em `geoanalyzer/ui/colors.py`, troque a ordem de duas cores em `CLASS_COLORS`. Veja o mapa e o
+   gráfico mudarem juntos e desfaça.
+3. Em `app.py`, na função `_tabela`, acrescente uma coluna "km²". Um hectare é 0,01 km².
+
+Resposta do item 3: `"km²": numero(m2 / 1_000_000, 4)`.

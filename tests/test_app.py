@@ -1,0 +1,112 @@
+"""Abre a tela sem navegador e percorre o caminho do usuário."""
+
+import json
+import tempfile
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+RAIZ = Path(__file__).parents[1]
+SINTETICAS = RAIZ / "tests" / "fixtures" / "sinteticas"
+
+
+@pytest.fixture
+def tela() -> AppTest:
+    return AppTest.from_file(str(RAIZ / "app.py"), default_timeout=30).run()
+
+
+def enviar(tela: AppTest, chave: str, nome: str, conteudo: bytes | None = None) -> AppTest:
+    conteudo = conteudo or (SINTETICAS / f"{nome}.geojson").read_bytes()
+    enviado = (f"{nome}.geojson", conteudo, "application/geo+json")
+    return tela.file_uploader(key=chave).set_value(enviado).run()
+
+
+def calcular(tela: AppTest) -> AppTest:
+    return next(b for b in tela.button if b.label == "Calcular").click().run()
+
+
+def metricas(tela: AppTest) -> list[str]:
+    return [m.value for m in tela.metric]
+
+
+def test_comeca_pedindo_arquivos(tela):
+    assert not tela.exception
+    assert not tela.button
+    assert "Envie a área" in tela.markdown[-1].value
+
+
+def test_exemplo_do_inicio_ao_fim(tela):
+    tela.toggle[0].set_value(True).run()
+    assert "inventado" in tela.info[0].value
+    assert tela.selectbox[0].value == "uso"
+    assert metricas(tela) == []  # nada de número antes de calcular
+    calcular(tela)
+    assert not tela.exception
+    assert metricas(tela) == ["1.674,25 ha", "1.580,65 ha", "93,60 ha"]
+
+
+def test_arquivos_enviados(tela):
+    enviar(tela, "area", "aoi_quadrada")
+    assert "Agora envie a camada" in tela.markdown[-1].value
+    enviar(tela, "camada", "tema_disjunto")
+    assert tela.selectbox[0].options == ["origem", "classe"]
+    tela.selectbox[0].set_value("classe").run()
+    calcular(tela)
+    assert metricas(tela) == ["100,00 ha", "90,00 ha", "10,00 ha"]
+
+
+def test_sobreposicao_mostra_aviso_e_nao_o_grafico(tela):
+    enviar(tela, "area", "aoi_quadrada")
+    enviar(tela, "camada", "tema_sobreposto")
+    tela.selectbox[0].set_value("classe").run()
+    calcular(tela)
+    assert any("sobrepostas" in w.value for w in tela.warning)
+    assert any("Sem gráfico" in m.value for m in tela.markdown)
+
+
+@pytest.mark.parametrize("nome", ["aoi_vazia", "aoi_invalida", "aoi_pontos", "aoi_metros_sem_crs"])
+def test_area_ruim_mostra_erro_e_nao_deixa_calcular(tela, nome):
+    enviar(tela, "area", nome)
+    enviar(tela, "camada", "tema_disjunto")
+    assert not tela.exception
+    assert len(tela.error) == 1
+    assert not tela.button
+
+
+def test_mudar_a_entrada_apaga_o_resultado_antigo(tela):
+    enviar(tela, "area", "aoi_quadrada")
+    enviar(tela, "camada", "tema_disjunto")
+    calcular(tela)
+    assert metricas(tela)
+    enviar(tela, "camada", "tema_externo")
+    assert metricas(tela) == []
+
+
+def test_crs_errado_explica(tela):
+    tela.toggle[0].set_value(True).run()
+    tela.text_input[0].set_value("EPSG:3857").run()
+    calcular(tela)
+    assert "muda o tamanho" in tela.error[0].value
+    assert metricas(tela) == []
+
+
+def test_nome_de_arquivo_nao_sai_da_pasta_temporaria_e_ela_some(tela, tmp_path, monkeypatch):
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path / "temp"))
+    (tmp_path / "temp").mkdir()
+    enviar(tela, "area", "../../fuga", (SINTETICAS / "aoi_quadrada.geojson").read_bytes())
+    enviar(tela, "camada", "tema_disjunto")
+    calcular(tela)
+    assert metricas(tela)
+    assert [p.name for p in tmp_path.rglob("*")] == ["temp"]
+
+
+def test_classe_com_markdown_aparece_como_texto(tela):
+    tema = json.loads((SINTETICAS / "tema_disjunto.geojson").read_text(encoding="utf-8"))
+    tema["features"][0]["properties"]["classe"] = "![x](http://exemplo.invalid/a.png)"
+    enviar(tela, "area", "aoi_quadrada")
+    enviar(tela, "camada", "tema_disjunto", json.dumps(tema).encode())
+    tela.selectbox[0].set_value("classe").run()
+    calcular(tela)
+    nomes = list(tela.table[0].value["Classe"])
+    assert r"\!\[x\]\(http\://exemplo\.invalid/a\.png\)" in nomes

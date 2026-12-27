@@ -7,13 +7,9 @@ import sys
 from pathlib import Path
 
 from geoanalyzer.exceptions import GeoAnalyzerError
+from geoanalyzer.formatting import numero
 from geoanalyzer.models import AnalysisRequest, AnalysisResult
 from geoanalyzer.services.analysis import run_analysis
-
-
-def numero(valor: float, casas: int = 2) -> str:
-    """1234.5 vira 1.234,50."""
-    return f"{valor:,.{casas}f}".translate(str.maketrans(",.", ".,"))
 
 
 def mostrar(r: AnalysisResult) -> None:

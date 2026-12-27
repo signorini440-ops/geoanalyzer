@@ -74,7 +74,7 @@ def compute_metrics(
     unions = [geometry for geometry, _ in by_class.values()]
     covered_m2 = shapely.union_all(unions).area if unions else 0.0
     sum_m2 = sum(geometry.area for geometry in unions)
-    overlap_m2 = _overlap_area(unions) if sum_m2 - covered_m2 > limit else 0.0
+    overlap_m2 = overlap(unions).area if sum_m2 - covered_m2 > limit else 0.0
 
     rows = []
     for class_id in all_classes:
@@ -98,14 +98,14 @@ def compute_metrics(
     return metrics
 
 
-def _overlap_area(unions: list[shapely.Geometry]) -> float:
-    """Área ocupada por duas ou mais classes. Onde há três, o pedaço conta uma vez só."""
+def overlap(unions: list[shapely.Geometry]) -> shapely.Geometry:
+    """Onde há duas ou mais classes ao mesmo tempo. Com três, o pedaço aparece uma vez só."""
     first, second = shapely.STRtree(unions).query(unions, predicate="intersects")
     pairs = first < second
     shared = shapely.intersection(
         [unions[i] for i in first[pairs]], [unions[i] for i in second[pairs]]
     )
-    return shapely.union_all(shared).area
+    return shapely.union_all(shared)
 
 
 def _check(m: AreaMetrics) -> None:
