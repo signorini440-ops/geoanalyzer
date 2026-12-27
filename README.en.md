@@ -79,7 +79,7 @@ You get three files:
 The expected answers for the test areas were worked out by hand. A second method counts 10 m grid
 cells and is compared with the main calculation in 30 random cases. The exported map is read back and
 its areas are compared with the table. In the Rio Claro study, the
-areas were also compared with QGIS: the largest difference in a class was 0.1 ha out of 16,615.
+areas were also compared with QGIS: the largest difference in a class was 0.1 ha out of 16,594.
 
 GeoAnalyzer does not replace a field survey or an environmental or legal opinion.
 
