@@ -1,4 +1,4 @@
-"""Tela do GeoAnalyzer. Para abrir:  python -m streamlit run app.py
+"""Tela do programa. Para abrir:  python -m streamlit run app.py
 
 A tela só pede os arquivos, chama o núcleo e mostra o resultado. Nenhuma conta é feita aqui.
 """
@@ -58,8 +58,8 @@ class Baixavel:
 
 
 def main() -> None:
-    st.set_page_config(page_title="GeoAnalyzer", layout="wide")
-    st.title("GeoAnalyzer")
+    st.set_page_config(page_title="Uso do Solo Rio Claro", layout="wide")
+    st.title("Uso do Solo Rio Claro")
     st.write("Calcula a área de cada classe de um mapa dentro de um limite.")
 
     area, camada = escolher_arquivos()

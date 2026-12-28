@@ -1,4 +1,4 @@
-"""Classifica Rio Claro (SP) inteiro e mede as áreas com o GeoAnalyzer.
+"""Classifica Rio Claro (SP) inteiro e mede as áreas com o programa.
 
 Usa as mesmas medidas do passo 1, agora em todos os pixels do município.
 """

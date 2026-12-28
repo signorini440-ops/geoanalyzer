@@ -1,4 +1,4 @@
-"""Refaz as áreas de Rio Claro com o QGIS e compara com a tabela do GeoAnalyzer.
+"""Refaz as áreas de Rio Claro com o QGIS e compara com a tabela do programa.
 
 Roda com o Python que vem com o QGIS, depois do passo 3. No Linux:
 QT_QPA_PLATFORM=offscreen python3 estudo_satelite/conferir_qgis.py
@@ -42,7 +42,7 @@ def main() -> None:
     tabela = next((AQUI / "resultados/geoanalyzer").glob("*_tabela.csv"))
     with tabela.open(encoding="utf-8-sig", newline="") as arquivo:
         linhas = [x for x in csv.DictReader(arquivo, delimiter=";") if x["tipo"] == "classe"]
-    print(f"{'classe':<30}{'QGIS (ha)':>14}{'GeoAnalyzer':>14}{'diferença':>12}")
+    print(f"{'classe':<30}{'QGIS (ha)':>14}{'Programa':>14}{'diferença':>12}")
     for linha in linhas:
         nosso, dele = float(linha["area_ha"].replace(",", ".")), qgis[linha["classe"]]
         print(f"{linha['classe']:<30}{dele:>14.3f}{nosso:>14.3f}{nosso - dele:>12.3f}")

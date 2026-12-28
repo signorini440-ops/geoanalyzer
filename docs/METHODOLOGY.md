@@ -85,7 +85,7 @@ Além das respostas à mão, os testes sorteiam retângulos em uma grade de 10 m
 São 30 casos, com até três polígonos na AOI, doze na camada e classes sobrepostas. A contagem é
 independente do código do cálculo. O mapa de Rio Claro também foi
 medido no QGIS 3.34, com `estudo_satelite/conferir_qgis.py`. A maior diferença em uma classe foi de 0,1
-hectare em 16.594. No município inteiro foi de 0,18 hectare, porque o GeoAnalyzer põe pontos no meio das
+hectare em 16.594. No município inteiro foi de 0,18 hectare, porque o programa põe pontos no meio das
 linhas longas antes de trocar de projeção e o QGIS troca só os cantos.
 
 ## Arquivos exportados

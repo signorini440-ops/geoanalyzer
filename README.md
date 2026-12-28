@@ -1,4 +1,4 @@
-# GeoAnalyzer
+# Uso do Solo Rio Claro
 
 [English version](README.en.md)
 
@@ -7,7 +7,7 @@
 Mapa de uso do solo de Rio Claro (SP) feito com imagens do Sentinel-2, e o programa em Python que mede
 quantos hectares cada classe ocupa.
 
-## Uso do solo em Rio Claro (SP)
+## O mapa
 
 ![Imagem de satélite e mapa de uso do solo de Rio Claro](estudo_satelite/resultados/mapa_rio_claro.png)
 
@@ -110,7 +110,7 @@ As regras e as fórmulas estão em [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 ## Pastas
 
-- `geoanalyzer/`: leitura, validação, cálculo e exportação.
+- `geoanalyzer/`: código do programa, com leitura, validação, cálculo e exportação.
 - `app.py`: a tela.
 - `examples/`: comandos de terminal e dados de exemplo.
 - `estudo_satelite/`: o estudo de Rio Claro.
