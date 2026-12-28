@@ -1,19 +1,20 @@
 # Decisões
 
-## Rumo do projeto
+O rumo do projeto foi decidido por mim. As escolhas técnicas partiram de sugestões do Claude Code e foram
+aprovadas por mim em cada etapa.
 
-Decisões do autor.
+## Rumo do projeto
 
 | Data | Decisão | Por quê |
 |---|---|---|
-| 25/12/2026 | Fazer uma etapa por vez e só seguir depois de aprovar a anterior | Ter tempo de revisar e aprender |
-| 25/12/2026 | Incluir um estudo com satélite logo depois da primeira versão | Área de interesse profissional |
-| 27/12/2026 | Revisar tudo antes de publicar | Achar e corrigir erros antes de mostrar o projeto |
+| 25/12/2026 | Fazer uma etapa por vez | Ter tempo de revisar e aprender |
+| 25/12/2026 | Incluir um estudo com satélite logo depois da primeira versão | É a área em que quero trabalhar |
+| 27/12/2026 | Revisar tudo antes de publicar | Achar e corrigir erros |
 | 27/12/2026 | Abrir o repositório, com licença MIT | Usar como portfólio |
 
 ## Escolhas técnicas
 
-Propostas pela IA e aprovadas junto com cada etapa. Estão listadas só as que afetam o resultado.
+Só as que afetam o resultado.
 
 | Escolha | Por quê |
 |---|---|
