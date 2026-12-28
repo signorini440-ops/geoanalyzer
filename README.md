@@ -2,7 +2,7 @@
 
 [English version](README.en.md)
 
-[![Testes](https://github.com/signorini440-ops/geoanalyzer/actions/workflows/testes.yml/badge.svg)](https://github.com/signorini440-ops/geoanalyzer/actions/workflows/testes.yml)
+[![Testes](https://github.com/signorini440-ops/uso-do-solo-rio-claro/actions/workflows/testes.yml/badge.svg)](https://github.com/signorini440-ops/uso-do-solo-rio-claro/actions/workflows/testes.yml)
 
 Mapa de uso do solo de Rio Claro (SP) feito com imagens do Sentinel-2, e o programa em Python que mede
 quantos hectares cada classe ocupa.
