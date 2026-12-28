@@ -4,18 +4,15 @@
 
 [![Testes](https://github.com/signorini440-ops/geoanalyzer/actions/workflows/testes.yml/badge.svg)](https://github.com/signorini440-ops/geoanalyzer/actions/workflows/testes.yml)
 
-Programa em Python que calcula quantos hectares cada classe de um mapa de uso do solo ocupa dentro de
-uma área. A entrada são dois arquivos GeoJSON, o limite da área e o mapa. O resultado sai em mapa,
-tabela e gráfico, com arquivos que abrem no Excel e no QGIS.
-
-Projeto de estudo em geoprocessamento e sensoriamento remoto.
+Mapa de uso do solo de Rio Claro (SP) feito com imagens do Sentinel-2, e o programa em Python que mede
+quantos hectares cada classe ocupa.
 
 ## Uso do solo em Rio Claro (SP)
 
 ![Imagem de satélite e mapa de uso do solo de Rio Claro](estudo_satelite/resultados/mapa_rio_claro.png)
 
-Classificação de imagens Sentinel-2 de 2022 com Random Forest, usando como referência os pontos de
-validação do MapBiomas. As áreas do mapa foram calculadas no GeoAnalyzer.
+O mapa foi classificado com Random Forest em imagens de 2022, usando como referência os pontos de
+validação do MapBiomas.
 
 - Acurácia global de 71% em 786 pontos, com validação cruzada em blocos separados.
 - As melhores classes foram água, cana e floresta. A pior foi "outras lavouras", com 34% dos pontos
@@ -24,13 +21,16 @@ validação do MapBiomas. As áreas do mapa foram calculadas no GeoAnalyzer.
 
 A matriz de confusão, o método e as limitações estão no [relatório](estudo_satelite/README.md).
 
+## O programa
+
+Recebe dois arquivos GeoJSON, o limite da área e o mapa de uso do solo. Devolve mapa, tabela e gráfico,
+com arquivos que abrem no Excel e no QGIS. Serve para qualquer mapa em polígonos.
+
 ## Como foi feito
 
-Defini o objetivo e as etapas do projeto e aprovei cada uma antes da seguinte. O estudo com satélite foi
-incluído por ser minha área de interesse profissional.
-
-O código foi escrito com o Claude Code (assistente de IA), seguindo as regras do
-[CLAUDE.md](CLAUDE.md). As decisões, minhas e da IA, estão em [docs/DECISIONS.md](docs/DECISIONS.md).
+Defini o objetivo e as etapas e aprovei cada uma antes de começar a seguinte. O código foi escrito com o
+Claude Code, seguindo as regras do [CLAUDE.md](CLAUDE.md). As decisões que afetam o resultado estão em
+[docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Tela do programa
 
@@ -61,8 +61,8 @@ python3 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-O último comando roda os testes e deve terminar com `202 passed, 1 skipped`. O teste pulado é o do
-estudo com satélite, pois precisa de outras bibliotecas.
+O último comando roda os testes. Um deles é pulado, o do estudo com satélite, pois precisa de outras
+bibliotecas.
 
 ## Uso
 
@@ -73,8 +73,7 @@ Os comandos abaixo são para Linux e macOS. No Windows, troque `.venv/bin/python
 .venv/bin/python -m streamlit run app.py
 ```
 
-A tela abre no navegador e funciona localmente, sem enviar os arquivos para a internet. Para
-testar, ligue "Usar o exemplo inventado".
+A tela abre no navegador e os arquivos não saem do computador. Para testar, ligue "Usar o exemplo inventado".
 
 Depois do cálculo é possível baixar três arquivos:
 

@@ -8,18 +8,18 @@
 |---|---|
 | Arquivo que não é `.geojson` ou `.json`, passa de 20 MB ou tem mais de 20 mil feições | Protege a memória do computador |
 | JSON quebrado, texto fora de UTF-8, coordenada que não é número | O arquivo não pode ser lido |
-| Contorno que não fecha | A biblioteca fecharia sozinha, sem avisar |
-| CRS declarado que não se reconhece | O programa não adivinha CRS |
+| Contorno que não fecha | A biblioteca fecharia o contorno sem avisar |
+| CRS declarado que não se reconhece | Sem o CRS não dá para medir a área |
 | Longitude além de 180 ou latitude além de 90 | Quase sempre é arquivo em metros sem CRS |
 | Dados longe da região do CRS declarado | O CRS deve estar errado |
 | Camada vazia, feição sem geometria, ponto ou linha | A conta é de área |
-| Polígono inválido, como um contorno que cruza a si mesmo | A área sairia errada. O usuário precisa corrigir |
+| Polígono inválido, como um contorno que cruza a si mesmo | A área sairia errada |
 | Campo de classe que não existe, ou que guarda listas | Não há como agrupar |
 
 ### O que só gera aviso
 
 - O arquivo declara outro CRS conhecido. O GeoJSON atual (RFC 7946) só prevê WGS84, mas arquivos
-  antigos podem declarar. O programa usa o que está escrito e avisa.
+  antigos podem declarar. O programa usa o CRS declarado.
 - Parte dos dados está fora da região indicada para o CRS.
 - Há altitude. Ela é descartada.
 - Há feições sem classe. Campo nulo e texto em branco contam como sem classe.
@@ -67,8 +67,8 @@ vizinhos.
 ### Interpretação do resultado
 
 - Os percentuais são sobre a área inteira, incluindo a parte sem dados.
-- Se há sobreposição, a soma das classes passa da parte coberta. O programa avisa e não escolhe qual
-  classe vale. O gráfico só aparece se a sobreposição for de até 0,01% da área, com um aviso. Isso é
+- Se há sobreposição, a soma das classes passa da parte coberta. O programa só
+  avisa. O gráfico aparece apenas se a sobreposição for de até 0,01% da área, o que é
   comum em mapas gravados com poucas casas decimais.
 - "Sem classe" quer dizer que há polígono, mas o campo está vazio. "Sem dados" quer dizer que não há
   polígono.
@@ -121,5 +121,5 @@ O programa usou no máximo 318 MB de memória, contando a criação da camada de
 
 ## Mapa
 
-O mapa é desenhado no mesmo CRS do cálculo. O desenho ignora detalhes menores que 1/1500 da largura
-do mapa, para abrir rápido. Os números vêm do cálculo e não do desenho.
+O mapa é desenhado no mesmo CRS do cálculo. Para abrir rápido, ele ignora detalhes menores que
+1/1500 da largura do mapa. Isso não altera os números.
