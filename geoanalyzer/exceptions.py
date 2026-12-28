@@ -1,4 +1,4 @@
-"""Erros que o GeoAnalyzer mostra ao usuário. A mensagem diz o que houve e o que corrigir."""
+"""Erros que o programa mostra ao usuário. A mensagem diz o que houve e o que corrigir."""
 
 
 class GeoAnalyzerError(Exception):

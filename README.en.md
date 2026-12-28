@@ -1,4 +1,4 @@
-# GeoAnalyzer
+# Uso do Solo Rio Claro
 
 [Versão em português](README.md)
 
@@ -7,7 +7,7 @@ many hectares each class covers.
 
 The interface and the other documents are in Portuguese.
 
-## Land use in Rio Claro
+## The map
 
 ![Satellite image and land use map of Rio Claro](estudo_satelite/resultados/mapa_rio_claro.png)
 
@@ -86,7 +86,7 @@ You get three files:
 The expected answers in the tests were worked out by hand. A second method counts 10 m grid cells and is
 compared with the main calculation in 30 random cases.
 
-GeoAnalyzer does not replace a field survey or an environmental or legal opinion.
+The result does not replace a field survey or an environmental or legal opinion.
 
 ## License
 

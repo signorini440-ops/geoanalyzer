@@ -1,7 +1,7 @@
 # Uso do solo em Rio Claro (SP) com imagens de satélite
 
 Classificação de imagens Sentinel-2 de 2022, com avaliação da acurácia e cálculo da área de cada classe
-no GeoAnalyzer.
+no programa deste projeto.
 
 A acurácia global foi de **71% em 786 pontos** fora do treino, com intervalo de 95% entre 68% e 74%.
 Nos 361 pontos em que os três analistas concordaram e que ficam longe da divisa entre classes, foi de
@@ -75,7 +75,7 @@ cada 100 km²).
    quintos dos blocos e foi testado no restante, em cinco rodadas.
 6. **Mapa.** O modelo final usou todos os pontos e classificou o município inteiro. Manchas menores que
    meio hectare foram unidas à vizinha.
-7. **Áreas.** O mapa virou 3.679 polígonos e entrou no GeoAnalyzer com o limite do IBGE. A
+7. **Áreas.** O mapa virou 3.679 polígonos e entrou no programa com o limite do IBGE. A
    contagem direta dos pixels deu os mesmos percentuais até a segunda casa, e a conferência no QGIS
    ([conferir_qgis.py](conferir_qgis.py)) teve diferença máxima de 0,1 hectare. O cálculo usa a zona UTM
    23S, do município, pois a 22S das imagens aumentaria as áreas em 0,2%. O total ficou em 49.886
@@ -103,7 +103,7 @@ o pixel mais escuro de cada imagem antes de decidir se desconta.
 
 ## Como reproduzir
 
-Instale o GeoAnalyzer como está no [README principal](../README.md) e acrescente as bibliotecas do
+Instale o programa como está no [README principal](../README.md) e acrescente as bibliotecas do
 estudo:
 
 ```bash

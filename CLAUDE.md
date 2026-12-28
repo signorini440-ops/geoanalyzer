@@ -1,6 +1,6 @@
 # Instruções para o Claude Code
 
-O GeoAnalyzer calcula quanto cada classe de um mapa ocupa dentro de uma área. O método está em
+O programa calcula quanto cada classe de um mapa ocupa dentro de uma área. O método está em
 `docs/METHODOLOGY.md` e as decisões em `docs/DECISIONS.md`. Leia os dois antes de propor mudanças.
 
 ## Regras do cálculo
